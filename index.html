@@ -1,1 +1,276 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101B35">
+<title>GARIA | Golf Car Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#101b35;
+ --navy2:#19294a;
+ --blue:#168bd5;
+ --cyan:#65d9f2;
+ --orange:#ff895c;
+ --white:#fff;
+ --ice:#f2f5fa;
+ --muted:#75849b;
+ --line:#e4eaf2;
+ --text:#17233d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--ice);color:var(--text);
+ font-family:Outfit,sans-serif;padding-bottom:90px;
+}
+header{
+ background:var(--navy);color:white;padding:18px 20px;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:26px;font-weight:800;letter-spacing:5px}
+.logo span{color:var(--cyan)}
+.user{
+ width:42px;height:42px;border-radius:15px;
+ background:#ffffff17;border:1px solid #ffffff35;
+ display:grid;place-items:center;font-size:20px;
+}
+.hero{
+ margin:18px;border-radius:25px;overflow:hidden;
+ min-height:235px;position:relative;color:white;
+ background:linear-gradient(90deg,#101b35ed,#101b3570),
+ url('https://www.garia.com/download-gallery/studio-pictures/assets/Download-gallery-images/Studio-Pictures/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/2020-10-05-GARIA-Studie0731.jpg') center/cover;
+ display:flex;flex-direction:column;justify-content:end;padding:24px;
+}
+.hero small{color:var(--cyan);font-weight:700;letter-spacing:3px}
+.hero h1{font-size:31px;margin:10px 0 5px}
+.hero p{margin:0;color:#e0eaf6;font-size:14px}
+.hero button{
+ margin-top:18px;width:max-content;padding:12px 21px;
+ border:0;border-radius:12px;background:var(--cyan);
+ color:var(--navy);font-weight:800;font-family:inherit;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin:18px;
+}
+.stat{
+ background:white;border:1px solid var(--line);
+ border-radius:18px;padding:17px;
+ box-shadow:0 5px 18px #15274709;
+}
+.stat small{color:var(--muted);font-size:12px}
+.stat h2{margin:8px 0 0;font-size:21px;color:var(--navy)}
+.stat-icon{float:right;font-size:22px}
+.heading{
+ margin:26px 19px 13px;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.heading h2{margin:0;font-size:21px}
+.heading span{color:var(--blue);font-size:12px;font-weight:700}
+.packages{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;margin:0 15px;
+}
+.package{
+ background:white;border-radius:21px;overflow:hidden;
+ border:1px solid var(--line);
+ box-shadow:0 7px 22px #1527470b;
+ animation:rise .6s ease both;
+}
+@keyframes rise{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.car{
+ width:100%;height:155px;object-fit:cover;
+ display:block;background:#dce5ef;
+}
+.package-body{padding:14px}
+.package h3{margin:0;font-size:17px;color:var(--navy)}
+.pill{
+ display:inline-block;margin:7px 0 12px;
+ background:#e6f5fd;color:#0877bd;
+ padding:5px 9px;border-radius:20px;
+ font-size:10px;font-weight:800;
+}
+.details{
+ background:#f5f8fc;border-radius:13px;padding:10px;
+}
+.detail{
+ display:flex;justify-content:space-between;gap:5px;
+ padding:7px 0;border-bottom:1px solid #e2e9f1;
+ font-size:12px;
+}
+.detail:last-child{border:0}
+.detail span{color:var(--muted)}
+.detail b{text-align:right;color:var(--navy)}
+.invest{
+ margin-top:12px;width:100%;padding:13px 8px;
+ background:linear-gradient(110deg,#168bd5,#65d9f2);
+ border:0;border-radius:12px;color:#09203c;
+ font:800 14px Outfit,sans-serif;
+}
+.invest:active{transform:scale(.97)}
+.note{font-size:11px;color:var(--muted);text-align:center}
+.quick{
+ margin:22px 17px;background:var(--navy);
+ border-radius:20px;padding:19px;color:white;
+}
+.quick h3{margin:0 0 15px}
+.quicklinks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quicklinks a{
+ text-align:center;text-decoration:none;color:white;
+ background:#ffffff12;border:1px solid #ffffff22;
+ border-radius:13px;padding:14px 5px;font-size:12px;
+}
+.quicklinks b{display:block;font-size:22px;margin-bottom:5px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:white;border-top:1px solid var(--line);
+ display:flex;justify-content:space-around;
+ padding:11px 4px calc(11px + env(safe-area-inset-bottom));
+ z-index:10;
+}
+nav a{
+ color:#8b98a9;text-decoration:none;text-align:center;
+ font-size:10px;flex:1;
+}
+nav b{display:block;font-size:21px;margin-bottom:4px}
+nav a.active{color:var(--blue);font-weight:800}
+@media(max-width:380px){
+ .packages{grid-template-columns:1fr}
+ .car{height:195px}
+ .hero h1{font-size:26px}
+}
+@media(min-width:700px){
+ .hero{margin:25px auto;max-width:1100px;min-height:300px}
+ .stats,.heading{max-width:1060px;margin-left:auto;margin-right:auto}
+ .packages{max-width:1060px;margin:auto}
+ .stat{padding:23px}
+ .car{height:190px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">GARIA<span>.</span></div>
+ <div class="user">♙</div>
+</header>
+
+<section class="hero">
+ <small>THE GARIA CLUB</small>
+ <h1>Drive Into Luxury.</h1>
+ <p>Explore exclusive golf-car packages and experiences.</p>
+ <button onclick="document.getElementById('cars').scrollIntoView({behavior:'smooth'})">
+ EXPLORE PACKAGES →
+ </button>
+</section>
+
+<section class="stats">
+ <div class="stat">
+  <span class="stat-icon">◈</span>
+  <small>Wallet Balance</small>
+  <h2>UGX 0</h2>
+ </div>
+ <div class="stat">
+  <span class="stat-icon">🚘</span>
+  <small>My Packages</small>
+  <h2>0</h2>
+ </div>
+ <div class="stat">
+  <span class="stat-icon">↗</span>
+  <small>Daily Earnings</small>
+  <h2>UGX 0</h2>
+ </div>
+ <div class="stat">
+  <span class="stat-icon">♧</span>
+  <small>My Team</small>
+  <h2>0 Members</h2>
+ </div>
+</section>
+
+<div class="heading" id="cars">
+ <h2>Discover Golf Cars</h2>
+ <span>VIEW ALL</span>
+</div>
+
+<section class="packages">
+
+ <article class="package">
+  <img class="car" src="https://www.garia.com/download-gallery/studio-pictures/assets/Download-gallery-images/Studio-Pictures/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/2020-10-05-GARIA-Studie0731.jpg" alt="GARIA luxury golf car">
+  <div class="package-body">
+   <h3>GARIA CLASSIC</h3>
+   <span class="pill">LUXURY SERIES</span>
+   <div class="details">
+    <div class="detail"><span>Amount</span><b>UGX —</b></div>
+    <div class="detail"><span>Daily Return</span><b>UGX —</b></div>
+    <div class="detail"><span>Total Return</span><b>UGX —</b></div>
+    <div class="detail"><span>Duration</span><b>— Days</b></div>
+   </div>
+   <button class="invest" onclick="selectPackage('GARIA CLASSIC')">INVEST NOW →</button>
+   <p class="note">Package details pending</p>
+  </div>
+ </article>
+
+ <article class="package">
+  <img class="car" src="https://www.garia.com/download-gallery/off-x/assets/Download-gallery-images/OFF-X/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/Garia-OFF-X-Launch-Edition-front.jpg" alt="GARIA OFF-X golf car">
+  <div class="package-body">
+   <h3>GARIA OFF-X</h3>
+   <span class="pill">ADVENTURE SERIES</span>
+   <div class="details">
+    <div class="detail"><span>Amount</span><b>UGX —</b></div>
+    <div class="detail"><span>Daily Return</span><b>UGX —</b></div>
+    <div class="detail"><span>Total Return</span><b>UGX —</b></div>
+    <div class="detail"><span>Duration</span><b>— Days</b></div>
+   </div>
+   <button class="invest" onclick="selectPackage('GARIA OFF-X')">INVEST NOW →</button>
+   <p class="note">Package details pending</p>
+  </div>
+ </article>
+
+ <article class="package">
+  <img class="car" src="https://www.garia.com/download-gallery/studio-pictures/assets/Download-gallery-images/Studio-Pictures/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20230523-5013-Edit.jpg" alt="GARIA golf car">
+  <div class="package-body">
+   <h3>GARIA SIGNATURE</h3>
+   <span class="pill">SIGNATURE SERIES</span>
+   <div class="details">
+    <div class="detail"><span>Amount</span><b>UGX —</b></div>
+    <div class="detail"><span>Daily Return</span><b>UGX —</b></div>
+    <div class="detail"><span>Total Return</span><b>UGX —</b></div>
+    <div class="detail"><span>Duration</span><b>— Days</b></div>
+   </div>
+   <button class="invest" onclick="selectPackage('GARIA SIGNATURE')">INVEST NOW →</button>
+   <p class="note">Package details pending</p>
+  </div>
+ </article>
+
+</section>
+
+<section class="quick">
+ <h3>Quick Access</h3>
+ <div class="quicklinks">
+  <a href="#wallet"><b>◈</b>Wallet</a>
+  <a href="#team"><b>♧</b>My Team</a>
+  <a href="#history"><b>▤</b>History</a>
+ </div>
+</section>
+
+<nav>
+ <a class="active" href="#"><b>⌂</b>Home</a>
+ <a href="#cars"><b>🚘</b>Cars</a>
+ <a href="#wallet"><b>◈</b>Wallet</a>
+ <a href="#team"><b>♧</b>Team</a>
+ <a href="#profile"><b>♙</b>Profile</a>
+</nav>
+
+<script>
+function selectPackage(name){
+ alert(name + " selected. Investment processing is not connected yet.");
+}
+</script>
+</body>
+</html>
+
