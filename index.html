@@ -1,1 +1,226 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07150f">
+<title>GARIA | Luxury Golf Cars</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#07150f;
+  --panel:#10251a;
+  --panel2:#183626;
+  --gold:#d9b45b;
+  --cream:#f5f0df;
+  --muted:#a9b9aa;
+  --green:#2d7549;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:white;
+  font-family:'Outfit',sans-serif;
+  padding-bottom:100px;
+}
+header{
+  padding:22px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff16;
+}
+.logo{
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:5px;
+  color:var(--gold);
+}
+.avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--panel2);
+  border:1px solid var(--gold);
+  display:grid;place-items:center;
+}
+.hero{
+  margin:20px;
+  padding:25px;
+  border-radius:25px;
+  min-height:190px;
+  background:linear-gradient(100deg,#07150feF,#07150f55),
+  url('https://www.garia.com/download-gallery/studio-pictures/assets/Download-gallery-images/Studio-Pictures/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/2020-10-05-GARIA-Studie0731.jpg') center/cover;
+  border:1px solid #d9b45b55;
+  display:flex;
+  flex-direction:column;
+  justify-content:end;
+}
+.hero small{color:var(--gold);letter-spacing:3px}
+.hero h1{font-size:30px;margin:9px 0}
+.hero p{color:#e2e7df;margin:0}
+.section-title{
+  padding:8px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.section-title h2{font-size:21px;margin:10px 0}
+.section-title span{color:var(--gold);font-size:12px}
+.packages{padding:0 16px}
+.package{
+  background:linear-gradient(145deg,#193827,#0e2117);
+  border:1px solid #d9b45b55;
+  border-radius:24px;
+  padding:17px;
+  margin:18px 0 24px;
+  box-shadow:0 12px 30px #0005;
+}
+.package-head{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:14px;
+}
+.package-head h3{margin:0;color:var(--gold);font-size:19px}
+.tag{
+  background:#d9b45b20;color:var(--gold);
+  border:1px solid #d9b45b66;
+  border-radius:30px;padding:6px 11px;font-size:11px;
+}
+.car-photo{
+  width:100%;height:205px;object-fit:cover;
+  border-radius:17px;
+  background:#263b2c;
+}
+.details{
+  background:#07150f88;
+  border:1px solid #ffffff18;
+  border-radius:16px;
+  padding:14px;
+  margin-top:14px;
+}
+.detail{
+  display:flex;justify-content:space-between;
+  gap:10px;padding:8px 0;
+  border-bottom:1px solid #ffffff12;
+  font-size:14px;
+}
+.detail:last-child{border:0}
+.detail span{color:var(--muted)}
+.detail b{color:var(--cream);text-align:right}
+.invest{
+  width:100%;margin-top:16px;
+  padding:15px;border:0;border-radius:15px;
+  background:linear-gradient(100deg,#b68b36,#f1d58b);
+  color:#152217;font-size:16px;
+  font-weight:800;font-family:inherit;
+}
+.invest:active{transform:scale(.98)}
+.note{text-align:center;color:var(--muted);font-size:12px;margin:10px}
+nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#0d2418;
+  border-top:1px solid #d9b45b55;
+  display:flex;justify-content:space-around;
+  padding:12px 5px calc(12px + env(safe-area-inset-bottom));
+  z-index:5;
+}
+nav a{
+  color:#aebcaf;text-decoration:none;
+  font-size:11px;text-align:center;
+}
+nav a b{display:block;font-size:21px;margin-bottom:4px}
+nav a.active{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">GARIA</div>
+  <div class="avatar">♙</div>
+</header>
+
+<section class="hero">
+  <small>THE LUXURY COLLECTION</small>
+  <h1>Welcome to GARIA</h1>
+  <p>Discover premium golf-car investment packages.</p>
+</section>
+
+<div class="section-title">
+  <h2>Golf Car Packages</h2>
+  <span>EXPLORE COLLECTION</span>
+</div>
+
+<div class="packages">
+
+  <article class="package">
+    <div class="package-head">
+      <h3>GARIA CLASSIC</h3>
+      <span class="tag">PREMIUM</span>
+    </div>
+    <img class="car-photo"
+    src="https://www.garia.com/download-gallery/studio-pictures/assets/Download-gallery-images/Studio-Pictures/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/2020-10-05-GARIA-Studie0731.jpg"
+    alt="GARIA luxury golf car">
+    <div class="details">
+      <div class="detail"><span>Investment Amount</span><b>UGX —</b></div>
+      <div class="detail"><span>Daily Return</span><b>UGX —</b></div>
+      <div class="detail"><span>Total Return</span><b>UGX —</b></div>
+      <div class="detail"><span>Duration</span><b>— Days</b></div>
+    </div>
+    <button class="invest" onclick="invest('GARIA CLASSIC')">INVEST NOW →</button>
+    <p class="note">Package details to be confirmed</p>
+  </article>
+
+  <article class="package">
+    <div class="package-head">
+      <h3>GARIA OFF-X</h3>
+      <span class="tag">EXCLUSIVE</span>
+    </div>
+    <img class="car-photo"
+    src="https://www.garia.com/download-gallery/off-x/assets/Download-gallery-images/OFF-X/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/Garia-OFF-X-Launch-Edition-front.jpg"
+    alt="GARIA OFF-X golf car">
+    <div class="details">
+      <div class="detail"><span>Investment Amount</span><b>UGX —</b></div>
+      <div class="detail"><span>Daily Return</span><b>UGX —</b></div>
+      <div class="detail"><span>Total Return</span><b>UGX —</b></div>
+      <div class="detail"><span>Duration</span><b>— Days</b></div>
+    </div>
+    <button class="invest" onclick="invest('GARIA OFF-X')">INVEST NOW →</button>
+    <p class="note">Package details to be confirmed</p>
+  </article>
+
+  <article class="package">
+    <div class="package-head">
+      <h3>GARIA LUXURY</h3>
+      <span class="tag">SIGNATURE</span>
+    </div>
+    <img class="car-photo"
+    src="https://www.garia.com/download-gallery/studio-pictures/assets/Download-gallery-images/Studio-Pictures/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20230523-5013-Edit.jpg"
+    alt="GARIA luxury golf car">
+    <div class="details">
+      <div class="detail"><span>Investment Amount</span><b>UGX —</b></div>
+      <div class="detail"><span>Daily Return</span><b>UGX —</b></div>
+      <div class="detail"><span>Total Return</span><b>UGX —</b></div>
+      <div class="detail"><span>Duration</span><b>— Days</b></div>
+    </div>
+    <button class="invest" onclick="invest('GARIA LUXURY')">INVEST NOW →</button>
+    <p class="note">Package details to be confirmed</p>
+  </article>
+
+</div>
+
+<nav>
+  <a class="active" href="#"><b>⌂</b>Home</a>
+  <a href="#packages"><b>🚘</b>Cars</a>
+  <a href="#wallet"><b>◈</b>Wallet</a>
+  <a href="#team"><b>♧</b>Team</a>
+  <a href="#profile"><b>♙</b>Profile</a>
+</nav>
+
+<script>
+function invest(name){
+  alert(name + " package selected. Investment setup is not connected yet.");
+}
+</script>
+</body>
+</html>
+
