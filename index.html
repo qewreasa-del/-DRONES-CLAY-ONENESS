@@ -1,1 +1,578 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08091b">
+<title>DION | Space Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#08091b;
+  --panel:rgba(17,22,49,.88);
+  --line:rgba(130,143,255,.18);
+  --blue:#42caff;
+  --purple:#a56bff;
+  --pink:#ef68dc;
+  --white:#f5f7ff;
+  --muted:#929bbd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Inter,sans-serif;
+  color:var(--white);
+  background:#08091b;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.space-bg{
+  position:fixed;inset:0;z-index:-3;
+  background:
+   radial-gradient(ellipse at 15% 15%,rgba(87,47,170,.35),transparent 38%),
+   radial-gradient(ellipse at 85% 35%,rgba(0,124,211,.22),transparent 40%),
+   radial-gradient(ellipse at 50% 100%,rgba(116,40,180,.23),transparent 45%),
+   linear-gradient(145deg,#08091b,#10102d 55%,#08091b);
+}
+.stars,.stars:before,.stars:after{
+  position:fixed;inset:0;content:"";pointer-events:none;
+  background-image:
+   radial-gradient(2px 2px at 40px 70px,#fff,transparent),
+   radial-gradient(1px 1px at 130px 190px,#9deaff,transparent),
+   radial-gradient(2px 2px at 250px 110px,#fff,transparent),
+   radial-gradient(1px 1px at 330px 260px,#fff,transparent),
+   radial-gradient(2px 2px at 490px 80px,#b9a1ff,transparent),
+   radial-gradient(1px 1px at 590px 220px,#fff,transparent);
+  background-size:650px 320px;
+  opacity:.65;z-index:-2;
+}
+.stars:before{transform:translate(180px,130px);opacity:.45}
+.stars:after{transform:translate(320px,40px);opacity:.35}
+.planet{
+  position:fixed;z-index:-1;border-radius:50%;
+  pointer-events:none;filter:blur(.2px);
+}
+.planet.one{
+  width:270px;height:270px;right:-105px;top:105px;
+  background:radial-gradient(circle at 30% 30%,#b5a2ff,#5442a6 40%,#17163f 72%);
+  box-shadow:0 0 90px rgba(117,91,255,.3);
+  opacity:.45;
+}
+.planet.two{
+  width:120px;height:120px;left:-65px;bottom:90px;
+  background:radial-gradient(circle at 30% 30%,#8be8ff,#155c9a 60%,#101b40);
+  box-shadow:0 0 70px rgba(66,202,255,.3);
+  opacity:.38;
+}
+header{
+  height:76px;padding:0 5%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
+  background:rgba(7,9,25,.72);backdrop-filter:blur(18px);
+  position:sticky;top:0;z-index:10;
+}
+.brand{
+  font-family:Orbitron,sans-serif;font-weight:800;
+  letter-spacing:4px;font-size:23px;
+}
+.brand span{color:var(--blue)}
+.header-right{display:flex;align-items:center;gap:16px}
+.status{
+  font-size:11px;color:#73f6c3;border:1px solid #286d62;
+  padding:7px 11px;border-radius:20px;background:#12302d;
+}
+.avatar{
+  width:37px;height:37px;border-radius:50%;
+  display:grid;place-items:center;font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+}
+.layout{display:flex;min-height:calc(100vh - 76px)}
+.sidebar{
+  width:235px;flex-shrink:0;padding:25px 15px;
+  background:rgba(8,11,30,.74);
+  border-right:1px solid var(--line);
+}
+.side-label{
+  font-size:10px;color:#687399;letter-spacing:2px;
+  margin:18px 12px 10px;font-weight:700;
+}
+.nav{
+  width:100%;display:flex;align-items:center;gap:12px;
+  padding:13px 14px;border:1px solid transparent;
+  background:transparent;color:#aab3d1;border-radius:12px;
+  margin:4px 0;text-align:left;cursor:pointer;
+  font-size:13px;font-weight:600;transition:.2s;
+}
+.nav:hover,.nav.active{
+  color:white;background:linear-gradient(90deg,rgba(66,202,255,.16),rgba(165,107,255,.12));
+  border-color:rgba(66,202,255,.2);
+}
+.nav.active{box-shadow:inset 3px 0 var(--blue)}
+.nav .ico{font-size:17px;width:22px;text-align:center}
+main{flex:1;min-width:0;padding:30px 4.5% 110px}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{
+  color:var(--blue);font-size:10px;letter-spacing:3px;
+  font-weight:800;margin-bottom:10px;
+}
+h1,h2,h3{font-family:Orbitron,sans-serif}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.3}
+.sub{color:var(--muted);font-size:13px;line-height:1.7;margin-top:8px}
+.hero{
+  position:relative;overflow:hidden;border:1px solid rgba(120,140,255,.25);
+  border-radius:23px;padding:32px;
+  background:linear-gradient(110deg,rgba(18,27,67,.96),rgba(40,24,79,.76));
+  box-shadow:0 20px 65px rgba(0,0,0,.2);
+  min-height:235px;display:flex;align-items:center;
+}
+.hero-copy{position:relative;z-index:2;max-width:540px}
+.hero h1{font-size:clamp(25px,4vw,42px);letter-spacing:1px}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--blue),#c19aff);
+  -webkit-background-clip:text;color:transparent;
+}
+.hero p{color:#bac5e4;font-size:13px;line-height:1.8;margin:13px 0 20px;max-width:450px}
+.ship-art{
+  position:absolute;right:3%;top:8%;width:38%;height:85%;
+  display:grid;place-items:center;opacity:.92;
+}
+.ship-art svg{width:100%;max-width:340px;filter:drop-shadow(0 0 24px rgba(66,202,255,.55))}
+.btn{
+  border:0;border-radius:10px;padding:12px 18px;
+  color:#07111e;background:linear-gradient(100deg,var(--blue),#8be6ff);
+  font-weight:800;font-size:12px;cursor:pointer;
+  box-shadow:0 5px 22px rgba(66,202,255,.2);
+}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.secondary{
+  color:white;background:rgba(255,255,255,.07);
+  border:1px solid var(--line);box-shadow:none;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:14px;margin:22px 0 30px;
+}
+.stat,.panel,.ship-card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:19px;
+  box-shadow:0 12px 35px rgba(0,0,0,.13);
+  backdrop-filter:blur(12px);
+}
+.stat-icon{font-size:20px;margin-bottom:13px}
+.stat-name{font-size:11px;color:var(--muted)}
+.stat-value{font-family:Orbitron,sans-serif;font-size:19px;font-weight:700;margin-top:8px}
+.stat small{font-size:10px;color:#7c88aa}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:25px 0 15px;
+}
+.section-head h2{font-size:16px}
+.section-head span{font-size:11px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ship-card{padding:0;overflow:hidden}
+.ship-image{
+  height:155px;position:relative;display:grid;place-items:center;
+  overflow:hidden;background:
+   radial-gradient(circle at 50% 60%,rgba(66,202,255,.28),transparent 50%),
+   linear-gradient(135deg,#111d48,#24174a);
+}
+.ship-image svg{width:85%;height:130px;filter:drop-shadow(0 0 14px rgba(66,202,255,.4))}
+.ship-tag{
+  position:absolute;top:12px;left:12px;padding:6px 9px;
+  background:rgba(6,12,31,.75);border:1px solid var(--line);
+  border-radius:20px;font-size:9px;color:#9eeaff;
+}
+.ship-info{padding:17px}
+.ship-info h3{font-size:14px}
+.ship-info p{color:var(--muted);font-size:11px;margin-top:7px;line-height:1.6}
+.ship-data{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin:15px 0;padding:12px 0;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.ship-data span{display:block;color:var(--muted);font-size:9px;margin-bottom:5px}
+.ship-data strong{font-size:12px}
+.ship-info .btn{width:100%}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick{
+  border:1px solid var(--line);border-radius:13px;padding:16px;
+  background:rgba(19,25,56,.8);cursor:pointer;color:white;text-align:left;
+}
+.quick:hover{border-color:var(--blue);background:rgba(35,49,91,.8)}
+.quick b{display:block;font-size:12px;margin-top:10px}
+.quick span{font-size:20px}
+.content-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.panel h3{font-size:13px;margin-bottom:15px}
+.panel p{font-size:12px;color:var(--muted);line-height:1.7}
+.big-number{font:700 27px Orbitron;margin:12px 0}
+.field{margin:13px 0}
+.field label{display:block;color:#aab5d5;font-size:11px;margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px;border-radius:10px;
+  border:1px solid var(--line);background:#0c1230;
+  color:white;outline:none;font:13px Inter;
+}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.field select option{background:#101630}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:11px}
+th{color:#8c9abb;font-weight:600}
+td{color:#e0e6fa}
+.empty{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{
+  padding:18px;border:1px solid var(--line);border-radius:13px;
+  background:rgba(28,31,73,.7)
+}
+.level strong{font:700 22px Orbitron;color:var(--blue)}
+.level p{font-size:11px;color:var(--muted);margin-top:7px}
+.mobile-nav{display:none}
+footer{text-align:center;color:#687397;font-size:10px;padding:30px 0 10px}
+.modal{
+  display:none;position:fixed;inset:0;z-index:30;
+  background:rgba(2,4,15,.8);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:18px;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:100%;max-width:420px;padding:24px;
+  background:#111832;border:1px solid rgba(66,202,255,.3);
+  border-radius:18px;box-shadow:0 20px 80px #000;
+}
+.modal-box h3{font-size:16px;margin-bottom:10px}
+.modal-box p{font-size:12px;color:var(--muted);line-height:1.7}
+.close{float:right;background:none;color:white;border:0;font-size:23px;cursor:pointer}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+  background:#17264a;border:1px solid var(--blue);color:white;
+  padding:13px 18px;border-radius:12px;font-size:12px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:50;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .sidebar{width:205px}
+}
+@media(max-width:650px){
+ header{height:65px;padding:0 18px}
+ .brand{font-size:19px}
+ .status{display:none}
+ .layout{display:block}
+ .sidebar{display:none}
+ main{padding:20px 15px 100px}
+ .hero{padding:24px 20px;min-height:290px;align-items:flex-start}
+ .hero-copy{max-width:100%}
+ .hero p{max-width:85%}
+ .ship-art{width:55%;height:43%;top:auto;bottom:0;right:0;opacity:.65}
+ .stats{gap:10px;margin:15px 0 25px}
+ .stat{padding:14px}
+ .stat-value{font-size:15px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .ship-image{height:115px}
+ .ship-info{padding:12px}
+ .ship-info h3{font-size:11px}
+ .ship-data{gap:6px}
+ .ship-data strong{font-size:10px}
+ .ship-info .btn{padding:10px 5px;font-size:10px}
+ .quick-grid{grid-template-columns:repeat(2,1fr)}
+ .content-grid{grid-template-columns:1fr}
+ .levels{grid-template-columns:1fr}
+ .section-head h2{font-size:14px}
+ .mobile-nav{
+   display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;
+   justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+   background:rgba(8,10,29,.96);backdrop-filter:blur(18px);
+   border-top:1px solid var(--line);
+ }
+ .mobile-nav button{
+   border:0;background:none;color:#929bbd;font-size:9px;
+   display:flex;flex-direction:column;align-items:center;gap:5px;
+ }
+ .mobile-nav button span{font-size:19px}
+ .mobile-nav button.active{color:var(--blue)}
+}
+@media(max-width:370px){
+ .grid{grid-template-columns:1fr}
+ .hero p{max-width:100%}
+}
+</style>
+</head>
+
+<body>
+<div class="space-bg"></div>
+<div class="stars"></div>
+<div class="planet one"></div>
+<div class="planet two"></div>
+
+<header>
+  <div class="brand">DI<span>O</span>N</div>
+  <div class="header-right">
+    <div class="status">● SYSTEM ONLINE</div>
+    <div class="avatar">D</div>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-label">MAIN MENU</div>
+  <button class="nav active" data-page="home"><span class="ico">⌂</span> Dashboard</button>
+  <button class="nav" data-page="ships"><span class="ico">🚀</span> Spacecraft</button>
+  <button class="nav" data-page="myships"><span class="ico">🛰️</span> My Ships</button>
+  <button class="nav" data-page="missions"><span class="ico">🌌</span> Missions</button>
+  <div class="side-label">MY ACCOUNT</div>
+  <button class="nav" data-page="wallet"><span class="ico">◈</span> My Wallet</button>
+  <button class="nav" data-page="deposit"><span class="ico">＋</span> Deposit</button>
+  <button class="nav" data-page="withdraw"><span class="ico">↗</span> Withdraw</button>
+  <button class="nav" data-page="history"><span class="ico">◷</span> Transaction History</button>
+  <div class="side-label">COMMUNITY</div>
+  <button class="nav" data-page="team"><span class="ico">♧</span> Referral Team</button>
+  <button class="nav" data-page="profile"><span class="ico">◎</span> My Profile</button>
+  <button class="nav" data-page="support"><span class="ico">✉</span> Support</button>
+</aside>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="hero-copy">
+   <div class="eyebrow">WELCOME TO THE FUTURE</div>
+   <h1>EXPLORE THE <span>UNIVERSE</span></h1>
+   <p>Welcome aboard DION. Discover your spacecraft collection, explore missions and manage your space account from one command center.</p>
+   <button class="btn" onclick="showPage('ships')">EXPLORE SPACECRAFT →</button>
+  </div>
+  <div class="ship-art">
+   <svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M65 155 Q145 50 305 77 L355 120 L300 162 Q180 205 65 155Z" fill="#a9dfff" fill-opacity=".17" stroke="#75dcff" stroke-width="2"/>
+    <path d="M165 119 Q220 77 284 102 L308 121 L255 142 L165 119Z" fill="#8b9eff" fill-opacity=".5" stroke="#a9eaff"/>
+    <path d="M95 153 L25 190 L120 171Z" fill="#6f7fff" stroke="#76ddff"/>
+    <path d="M290 159 L365 190 L315 138Z" fill="#7164db" stroke="#76ddff"/>
+    <path d="M50 155 L10 155 L0 170 L70 169Z" fill="#43d9ff"/>
+    <path d="M70 155 Q150 120 295 122" stroke="#fff" stroke-opacity=".65" stroke-width="3"/>
+    <circle cx="205" cy="116" r="12" fill="#83eaff" fill-opacity=".7"/>
+    <path d="M0 180 L80 180" stroke="#4bdfff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M5 194 L75 194" stroke="#b36bff" stroke-width="3" stroke-linecap="round"/>
+   </svg>
+  </div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><div class="stat-icon">◈</div><div class="stat-name">Wallet Balance</div><div class="stat-value">UGX 0</div><small>Available balance</small></div>
+  <div class="stat"><div class="stat-icon">🚀</div><div class="stat-name">My Spacecraft</div><div class="stat-value">0</div><small>Ships owned</small></div>
+  <div class="stat"><div class="stat-icon">✦</div><div class="stat-name">Daily Earnings</div><div class="stat-value">UGX 0</div><small>Current earnings</small></div>
+  <div class="stat"><div class="stat-icon">♧</div><div class="stat-name">My Team</div><div class="stat-value">0</div><small>Team members</small></div>
+ </div>
+
+ <div class="section-head"><h2>FEATURED SPACECRAFT</h2><span onclick="showPage('ships')" style="cursor:pointer">VIEW ALL →</span></div>
+ <div class="grid">
+  <article class="ship-card">
+   <div class="ship-image"><span class="ship-tag">EXPLORER CLASS</span>
+    <svg viewBox="0 0 300 150"><path d="M35 90 Q110 20 255 60 L280 82 L240 105 Q120 135 35 90Z" fill="#91dfff" fill-opacity=".3" stroke="#73dfff" stroke-width="2"/><path d="M120 68 Q180 40 230 69 L245 82 L185 94Z" fill="#91aaff" stroke="#fff"/><path d="M60 91 L10 125 L105 105Z" fill="#8a75ff" stroke="#7de6ff"/><path d="M45 91 L5 91" stroke="#47dcff" stroke-width="5"/></svg>
+   </div>
+   <div class="ship-info"><h3>DION EXPLORER</h3><p>A compact spacecraft designed for deep-space exploration.</p><div class="ship-data"><div><span>PACKAGE PRICE</span><strong>UGX —</strong></div><div><span>DURATION</span><strong>— Days</strong></div></div><button class="btn" onclick="openShip('DION EXPLORER')">VIEW SPACECRAFT</button></div>
+  </article>
+  <article class="ship-card">
+   <div class="ship-image"><span class="ship-tag">GALAXY CLASS</span>
+    <svg viewBox="0 0 300 150"><path d="M20 85 Q100 15 265 55 L290 83 L240 110 Q100 135 20 85Z" fill="#c19aff" fill-opacity=".28" stroke="#b69aff" stroke-width="2"/><path d="M120 64 Q185 35 240 68 L255 82 L175 98Z" fill="#6ddfff" fill-opacity=".5" stroke="#fff"/><path d="M60 87 L15 130 L115 103Z" fill="#6f5dd8" stroke="#9feaff"/><path d="M30 85 L0 85" stroke="#d278ff" stroke-width="5"/></svg>
+   </div>
+   <div class="ship-info"><h3>DION GALAXY</h3><p>A powerful vessel built for long-distance missions.</p><div class="ship-data"><div><span>PACKAGE PRICE</span><strong>UGX —</strong></div><div><span>DURATION</span><strong>— Days</strong></div></div><button class="btn" onclick="openShip('DION GALAXY')">VIEW SPACECRAFT</button></div>
+  </article>
+  <article class="ship-card">
+   <div class="ship-image"><span class="ship-tag">ELITE CLASS</span>
+    <svg viewBox="0 0 300 150"><path d="M25 88 Q110 5 270 58 L295 85 L240 115 Q100 140 25 88Z" fill="#72dcff" fill-opacity=".23" stroke="#76e5ff" stroke-width="2"/><path d="M120 65 Q180 30 248 68 L258 85 L180 100Z" fill="#a4aaff" stroke="#fff"/><path d="M60 90 L10 125 L120 105Z" fill="#a06aff" stroke="#9feaff"/><path d="M30 88 L0 88" stroke="#65e8ff" stroke-width="6"/></svg>
+   </div>
+   <div class="ship-info"><h3>DION ELITE</h3><p>Our premium spacecraft for advanced space travel.</p><div class="ship-data"><div><span>PACKAGE PRICE</span><strong>UGX —</strong></div><div><span>DURATION</span><strong>— Days</strong></div></div><button class="btn" onclick="openShip('DION ELITE')">VIEW SPACECRAFT</button></div>
+  </article>
+ </div>
+
+ <div class="section-head"><h2>COMMAND CENTER</h2></div>
+ <div class="quick-grid">
+  <button class="quick" onclick="showPage('wallet')"><span>◈</span><b>My Wallet</b></button>
+  <button class="quick" onclick="showPage('deposit')"><span>＋</span><b>Deposit</b></button>
+  <button class="quick" onclick="showPage('withdraw')"><span>↗</span><b>Withdraw</b></button>
+  <button class="quick" onclick="showPage('team')"><span>♧</span><b>My Team</b></button>
+ </div>
+</section>
+
+<!-- SPACECRAFT -->
+<section class="page" id="ships">
+ <div class="eyebrow">FLEET MANAGEMENT</div><h1>SPACECRAFT</h1>
+ <p class="sub">Explore the DION spacecraft collection.</p>
+ <div class="section-head"><h2>AVAILABLE VESSELS</h2></div>
+ <div class="grid">
+  <article class="ship-card"><div class="ship-image">🚀</div><div class="ship-info"><h3>DION EXPLORER</h3><p>Explorer-class spacecraft.</p><div class="ship-data"><div><span>PRICE</span><strong>UGX —</strong></div><div><span>DURATION</span><strong>— Days</strong></div></div><button class="btn" onclick="openShip('DION EXPLORER')">SELECT SHIP</button></div></article>
+  <article class="ship-card"><div class="ship-image">🛸</div><div class="ship-info"><h3>DION GALAXY</h3><p>Galaxy-class spacecraft.</p><div class="ship-data"><div><span>PRICE</span><strong>UGX —</strong></div><div><span>DURATION</span><strong>— Days</strong></div></div><button class="btn" onclick="openShip('DION GALAXY')">SELECT SHIP</button></div></article>
+  <article class="ship-card"><div class="ship-image">🛰️</div><div class="ship-info"><h3>DION ELITE</h3><p>Elite-class spacecraft.</p><div class="ship-data"><div><span>PRICE</span><strong>UGX —</strong></div><div><span>DURATION</span><strong>— Days</strong></div></div><button class="btn" onclick="openShip('DION ELITE')">SELECT SHIP</button></div></article>
+ </div>
+</section>
+
+<!-- MY SHIPS -->
+<section class="page" id="myships">
+ <div class="eyebrow">PERSONAL FLEET</div><h1>MY SPACECRAFT</h1>
+ <p class="sub">Manage the spacecraft assigned to your account.</p>
+ <div class="panel empty">🚀<br><br>No spacecraft in your fleet yet.<br>Your purchased spacecraft will appear here.</div>
+</section>
+
+<!-- MISSIONS -->
+<section class="page" id="missions">
+ <div class="eyebrow">SPACE OPERATIONS</div><h1>MISSIONS</h1>
+ <p class="sub">Your mission control center.</p>
+ <div class="grid">
+  <div class="panel"><h3>🌑 LUNAR EXPLORATION</h3><p>Explore the lunar frontier and discover new destinations.</p><br><span class="status">COMING SOON</span></div>
+  <div class="panel"><h3>🪐 PLANET DISCOVERY</h3><p>Prepare for a journey across distant planetary systems.</p><br><span class="status">COMING SOON</span></div>
+  <div class="panel"><h3>🌌 GALAXY EXPEDITION</h3><p>Enter the unknown and explore the galaxy.</p><br><span class="status">COMING SOON</span></div>
+ </div>
+</section>
+
+<!-- WALLET -->
+<section class="page" id="wallet">
+ <div class="eyebrow">FINANCIAL COMMAND</div><h1>MY WALLET</h1>
+ <p class="sub">Your DION account balance overview.</p>
+ <div class="content-grid">
+  <div class="panel"><h3>AVAILABLE BALANCE</h3><div class="big-number">UGX 0</div><p>Wallet connection is not yet configured.</p><br><button class="btn" onclick="showPage('deposit')">ADD FUNDS</button></div>
+  <div class="panel"><h3>WALLET SUMMARY</h3><p>Total deposits <b style="float:right;color:white">UGX 0</b></p><br><p>Total withdrawals <b style="float:right;color:white">UGX 0</b></p><br><p>Total earnings <b style="float:right;color:white">UGX 0</b></p></div>
+ </div>
+</section>
+
+<!-- DEPOSIT -->
+<section class="page" id="deposit">
+ <div class="eyebrow">ACCOUNT FUNDING</div><h1>DEPOSIT</h1>
+ <p class="sub">Prepare a deposit request for your DION account.</p>
+ <div class="panel" style="max-width:520px">
+  <h3>NEW DEPOSIT REQUEST</h3>
+  <div class="field"><label>AMOUNT (UGX)</label><input id="depositAmount" type="number" min="1" placeholder="Enter amount"></div>
+  <div class="field"><label>PAYMENT METHOD</label><select id="depositMethod"><option value="">Select payment method</option><option>MTN Mobile Money</option><option>Airtel Money</option><option>Bank Transfer</option></select></div>
+  <div class="field"><label>TRANSACTION REFERENCE</label><input id="depositReference" placeholder="Enter payment reference"></div>
+  <button class="btn" onclick="requestAction('deposit')">SUBMIT DEPOSIT REQUEST</button>
+  <p style="margin-top:14px">Payment processing must be connected before real deposits can be accepted.</p>
+ </div>
+</section>
+
+<!-- WITHDRAW -->
+<section class="page" id="withdraw">
+ <div class="eyebrow">ACCOUNT PAYOUT</div><h1>WITHDRAW</h1>
+ <p class="sub">Prepare a withdrawal request.</p>
+ <div class="panel" style="max-width:520px">
+  <h3>WITHDRAWAL REQUEST</h3>
+  <div class="field"><label>AMOUNT (UGX)</label><input id="withdrawAmount" type="number" min="1" placeholder="Enter amount"></div>
+  <div class="field"><label>PAYMENT METHOD</label><select id="withdrawMethod"><option value="">Select method</option><option>MTN Mobile Money</option><option>Airtel Money</option><option>Bank Transfer</option></select></div>
+  <div class="field"><label>PHONE NUMBER OR ACCOUNT DETAILS</label><input id="withdrawDetails" placeholder="Enter your details"></div>
+  <button class="btn" onclick="requestAction('withdraw')">SUBMIT WITHDRAWAL REQUEST</button>
+  <p style="margin-top:14px">Withdrawal processing must be connected before real payouts are possible.</p>
+ </div>
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="history">
+ <div class="eyebrow">ACCOUNT ACTIVITY</div><h1>TRANSACTION HISTORY</h1>
+ <p class="sub">Review your account activity.</p>
+ <div class="panel table-wrap"><table><thead><tr><th>DATE</th><th>TYPE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody><tr><td colspan="4" class="empty">No transactions available.</td></tr></tbody></table></div>
+</section>
+
+<!-- TEAM -->
+<section class="page" id="team">
+ <div class="eyebrow">DION COMMUNITY</div><h1>REFERRAL TEAM</h1>
+ <p class="sub">Your team overview and referral information.</p>
+ <div class="levels">
+  <div class="level"><strong>0</strong><p>LEVEL 1 MEMBERS</p></div>
+  <div class="level"><strong>0</strong><p>LEVEL 2 MEMBERS</p></div>
+  <div class="level"><strong>0</strong><p>LEVEL 3 MEMBERS</p></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>YOUR REFERRAL LINK</h3><p>Your personal referral link will appear after account registration is connected.</p></div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+ <div class="eyebrow">PERSONAL SETTINGS</div><h1>MY PROFILE</h1>
+ <div class="panel" style="max-width:520px">
+  <div class="field"><label>FULL NAME</label><input placeholder="Your full name"></div>
+  <div class="field"><label>USERNAME</label><input placeholder="Your username"></div>
+  <div class="field"><label>EMAIL ADDRESS</label><input type="email" placeholder="Your email"></div>
+  <div class="field"><label>PHONE NUMBER</label><input placeholder="Your phone number"></div>
+  <button class="btn" onclick="notify('Profile saving will be enabled after backend setup.')">SAVE PROFILE</button>
+ </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="page" id="support">
+ <div class="eyebrow">HELP CENTER</div><h1>SUPPORT</h1>
+ <div class="panel" style="max-width:520px">
+  <h3>CONTACT DION SUPPORT</h3>
+  <p>Need assistance with your account? Send a support message.</p>
+  <div class="field"><label>SUBJECT</label><input id="supportSubject" placeholder="How can we help?"></div>
+  <div class="field"><label>MESSAGE</label><textarea id="supportMessage" rows="4" placeholder="Write your message"></textarea></div>
+  <button class="btn" onclick="notify('Support messaging will be enabled after backend setup.')">SEND MESSAGE</button>
+ </div>
+</section>
+
+<footer>DION SPACE PLATFORM · EXPLORE BEYOND LIMITS</footer>
+</main>
+</div>
+
+<nav class="mobile-nav">
+ <button class="active" data-page="home"><span>⌂</span>Home</button>
+ <button data-page="ships"><span>🚀</span>Ships</button>
+ <button data-page="wallet"><span>◈</span>Wallet</button>
+ <button data-page="team"><span>♧</span>Team</button>
+ <button data-page="profile"><span>◎</span>Profile</button>
+</nav>
+
+<div class="modal" id="shipModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">×</button>
+  <div class="eyebrow">SPACECRAFT DETAILS</div>
+  <h3 id="shipTitle">DION SPACECRAFT</h3>
+  <p>Explore this spacecraft and review its package details. Pricing and purchase processing will be configured when the platform backend is ready.</p>
+  <br><button class="btn" onclick="closeModal();notify('Spacecraft purchasing is not connected yet.')">CONTINUE</button>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const navButtons=[...document.querySelectorAll('[data-page]')];
+
+function showPage(id){
+  pages.forEach(p=>p.classList.toggle('active',p.id===id));
+  navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+navButtons.forEach(btn=>{
+  btn.addEventListener('click',()=>showPage(btn.dataset.page));
+});
+
+function openShip(name){
+  document.getElementById('shipTitle').textContent=name;
+  document.getElementById('shipModal').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('shipModal').classList.remove('show');
+}
+document.getElementById('shipModal').addEventListener('click',e=>{
+  if(e.target.id==='shipModal')closeModal();
+});
+
+let toastTimer;
+function notify(message){
+  const toast=document.getElementById('toast');
+  toast.textContent=message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),3000);
+}
+function requestAction(type){
+  const amount=document.getElementById(type==='deposit'?'depositAmount':'withdrawAmount').value;
+  const method=document.getElementById(type==='deposit'?'depositMethod':'withdrawMethod').value;
+  if(!amount||Number(amount)<=0){notify('Please enter a valid amount.');return;}
+  if(!method){notify('Please select a payment method.');return;}
+  notify('This is a visual preview. Connect the secure payment backend first.');
+}
+</script>
+</body>
+</html>
+
