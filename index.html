@@ -1,1 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251f">
+<title>GARIA | Luxury Golf Cars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#10251f;--forest2:#1d4032;--green:#477454;--gold:#c6a66b;--gold2:#ead6a8;--cream:#f4f0e7;--paper:#fffdf8;--ink:#20342b;--muted:#7c887e;--line:#e7e1d4;--red:#a33d35;--shadow:0 14px 40px #18352812}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;transition:.2s}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c6a66b66;outline-offset:2px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:254px;background:linear-gradient(165deg,#0d211b,#244b39 75%,#173528);color:#fff;padding:27px 17px;display:flex;flex-direction:column;z-index:20;box-shadow:8px 0 30px #0b21151c}
+.brand{padding:5px 14px 30px}.brand h1{font-size:31px;letter-spacing:8px;color:var(--gold2);font-weight:800}.brand p{font-size:9px;letter-spacing:3.4px;color:#c4d0c6;margin-top:6px}
+.nav-caption{font-size:9px;letter-spacing:2px;color:#9eafa3;padding:10px 14px 12px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;border:1px solid transparent;border-radius:12px;background:transparent;color:#dce5dd;text-align:left;font-size:12px;font-weight:700}.nav button .ico{width:22px;font-size:18px;text-align:center}.nav button.active,.nav button:hover{background:#ffffff12;border-color:#c6a66b55;color:var(--gold2)}
+.sidebar-foot{margin-top:auto;border-top:1px solid #ffffff20;padding:18px 13px;color:#bdc9bf;font-size:10px;line-height:1.8}.sidebar-foot b{color:var(--gold2);letter-spacing:1px}
+.main{margin-left:254px;padding:25px 32px 65px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:25px}.crumb{font-size:11px;color:var(--muted)}.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:12px 17px;width:min(390px,48vw);box-shadow:0 5px 18px #15291e08}.search input{border:0;outline:0;width:100%;font-size:12px;background:transparent}.userbox{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:700}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--gold2);border:2px solid var(--gold)}
+.page{display:none}.page.active{display:block}.heading{margin:7px 0 23px}.eyebrow{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#9a8050;font-weight:800;margin-bottom:8px}.heading h2{font:700 31px "Playfair Display",serif;color:var(--forest)}.heading p{font-size:12px;color:var(--muted);margin-top:7px}
+.hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:34px 36px;border-radius:23px;background:radial-gradient(circle at 85% 15%,#527b5e 0,transparent 30%),linear-gradient(115deg,#10251f,#28523d);color:white;box-shadow:0 17px 40px #142b2722;border:1px solid #c6a66b66;margin-bottom:23px}.hero:after{content:"G";position:absolute;right:9%;top:-72px;font:800 260px Georgia;color:#ffffff09}.hero-copy{position:relative;z-index:1;max-width:570px}.hero h2{font:700 clamp(26px,3vw,39px) "Playfair Display",serif;color:var(--gold2);line-height:1.15}.hero p{font-size:12px;line-height:1.9;color:#d9e2da;margin-top:12px}.hero-art{font-size:76px;filter:drop-shadow(0 14px 13px #0005);z-index:1}.gold-btn,.primary{border:1px solid var(--gold2);background:linear-gradient(135deg,#ead5a4,#bd9858);color:#193328;border-radius:30px;padding:13px 22px;font-size:11px;font-weight:900;letter-spacing:.5px;box-shadow:0 7px 18px #080f0b26}.gold-btn{margin-top:20px}.gold-btn:hover,.primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 27px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:65px;height:65px;border-radius:50%;background:#c6a66b12;right:-18px;top:-20px}.stat-icon{font-size:20px}.stat small{display:block;color:var(--muted);font-size:10px;margin:12px 0 7px}.stat strong{font-size:18px;color:var(--forest)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 15px}.section-head h3{font-size:16px;color:var(--forest)}.section-head .sub{font-size:10px;color:var(--muted);margin-top:4px}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.product{background:var(--paper);border:1px solid #e6dece;border-radius:19px;overflow:hidden;box-shadow:0 9px 26px #172b1b0c;transition:.25s}.product:hover{transform:translateY(-4px);box-shadow:0 16px 34px #172b1b18}.product-photo{height:205px;position:relative;background:#dfe4d9;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.product:hover .product-photo img{transform:scale(1.04)}.category-tag{position:absolute;left:14px;top:14px;background:#10251fdf;color:var(--gold2);border:1px solid #c6a66b88;padding:7px 11px;border-radius:30px;font-size:9px;letter-spacing:1px;font-weight:800}.availability{position:absolute;right:13px;top:13px;padding:7px 10px;border-radius:30px;font-size:9px;font-weight:900;letter-spacing:.7px;background:#e9f1e7;color:#315d45}.availability.off{background:#f8e9e5;color:#963f35}.product-content{padding:17px}.product-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.product-title h3{font-size:14px;letter-spacing:.4px;color:var(--forest)}.product-title small{font-size:9px;color:var(--muted);white-space:nowrap}.price{font:700 21px "Playfair Display",serif;color:#9b783e;margin:13px 0 12px}.package-details{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.metric{background:#f1f1e9;border:1px solid #e4e5d9;border-radius:10px;padding:10px}.metric span{display:block;font-size:9px;color:var(--muted);margin-bottom:5px}.metric b{font-size:11px;color:var(--forest)}.product-actions{margin-top:14px}.order-btn{width:100%;border:1px solid #b9975d;background:linear-gradient(120deg,#e8d4a7,#c3a064);color:#1b3429;border-radius:11px;padding:13px;font-size:11px;font-weight:900;letter-spacing:1px}.order-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}.order-btn:disabled{cursor:not-allowed;background:#e8e7e0;border-color:#d4d1c7;color:#88877f;box-shadow:none;transform:none}.section-chip{font-size:10px;color:#6f7d70;background:#edf0e8;border-radius:30px;padding:8px 12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 17px}.filters button{border:1px solid #d9cfba;background:#fffdf8;color:var(--forest);border-radius:30px;padding:10px 16px;font-size:10px;font-weight:800}.filters button.active,.filters button:hover{background:var(--forest);border-color:var(--gold);color:var(--gold2)}
+.notice{background:#f6f0df;border:1px solid #e4d4ae;padding:13px 15px;border-radius:12px;font-size:10px;line-height:1.7;color:#665333;margin:16px 0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:17px;box-shadow:var(--shadow)}.panel h3{font-size:14px;margin-bottom:16px;color:var(--forest)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{margin-bottom:14px}.field label{display:block;font-size:10px;color:#657168;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:white;font-size:12px;color:var(--ink)}.primary{width:100%;border-radius:11px;padding:14px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px;font-size:11px}th,td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--line)}th{background:#f4f0e7;color:#526c58;font-size:10px}td{color:#4d5b50}.pill{display:inline-block;border-radius:30px;padding:6px 9px;background:#edf2e9;color:#416747;font-size:9px;font-weight:800}.empty{text-align:center;padding:28px;color:var(--muted)}.profile-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:12px}
+.modal-backdrop{position:fixed;inset:0;background:#07130fba;display:none;align-items:center;justify-content:center;padding:18px;z-index:60}.modal-backdrop.show{display:flex}.modal{width:min(440px,100%);background:var(--paper);border-radius:20px;padding:25px;box-shadow:0 25px 80px #0005;border:1px solid var(--gold)}.modal h3{font:700 23px "Playfair Display",serif;color:var(--forest);margin-bottom:7px}.modal p{font-size:11px;color:var(--muted);line-height:1.7}.confirm-summary{margin:17px 0;padding:15px;background:#f1f1e9;border-radius:12px}.confirm-summary div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:11px;border-bottom:1px solid #dedfd4}.confirm-summary div:last-child{border:0}.confirm-summary b{color:var(--forest);text-align:right}.modal-actions{display:flex;gap:10px}.modal-actions button{flex:1}.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:13px;font-size:11px;font-weight:800}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--forest);color:#fff;padding:13px 19px;border:1px solid var(--gold);border-radius:12px;font-size:11px;display:none;z-index:80;box-shadow:0 10px 30px #0003;max-width:90%;text-align:center}
+.mobile-nav{display:none}
+@media(max-width:1000px){.sidebar{width:220px}.main{margin-left:220px;padding:22px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{display:none}.main{margin:0;padding:15px 13px 100px}.topbar{margin-bottom:18px}.search{width:64%;padding:11px 13px}.crumb{display:none}.userbox{font-size:10px}.avatar{width:35px;height:35px}.hero{padding:24px 21px;border-radius:18px}.hero-art{font-size:53px}.hero h2{font-size:26px}.stats{gap:9px;margin:15px 0 23px}.stat{padding:14px;border-radius:14px}.stat strong{font-size:15px}.product-grid{grid-template-columns:1fr;gap:14px}.product-photo{height:215px}.heading h2{font-size:27px}.section-head{margin-top:22px}.form-grid{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:72px;padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(110deg,#10251f,#244b39);border-top:1px solid #c6a66b66;z-index:30;box-shadow:0 -7px 24px #10251f22}.mobile-nav button{flex:1;border:0;background:transparent;color:#dce5dd;font-size:9px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.mobile-nav button span{font-size:19px}.mobile-nav button.active{color:var(--gold2)}.toast{bottom:85px}}
+@media(min-width:761px){.product-grid.featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+ <div class="brand"><h1>GARIA</h1><p>LUXURY GOLF CARS</p></div>
+ <div class="nav-caption">MAIN MENU</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
+  <button data-page="team"><span class="ico">♧</span>My Team</button>
+  <button data-page="products"><span class="ico">🚘</span>Golf Cars</button>
+  <button data-page="wallet"><span class="ico">▣</span>My Wallet</button>
+  <button data-page="deposit"><span class="ico">＋</span>Deposit</button>
+  <button data-page="withdraw"><span class="ico">↗</span>Withdraw</button>
+  <button data-page="statement"><span class="ico">▤</span>Statement</button>
+  <button data-page="orders"><span class="ico">🛒</span>My Orders</button>
+  <button data-page="profile"><span class="ico">♙</span>My Profile</button>
+  <button data-page="admin"><span class="ico">⚙</span>Admin Panel</button>
+ </nav>
+ <div class="sidebar-foot"><b>GARIA PRIVATE COLLECTION</b><br>Crafted for exceptional journeys.<br>Premium mobility experience.</div>
+</aside>
+<main class="main">
+<header class="topbar">
+ <div><div class="crumb">GARIA / MEMBER PORTAL</div><div class="search">⌕ <input id="search" placeholder="Search cars and packages..." oninput="searchCars()"></div></div>
+ <div class="userbox"><span id="topUsername">Member</span><div class="avatar">G</div></div>
+</header>
 
+<section class="page active" id="home">
+ <div class="hero"><div class="hero-copy"><div class="eyebrow" style="color:#e4d0a1">THE GARIA EXPERIENCE</div><h2>Luxury in every journey.</h2><p>Explore our curated collection of premium golf cars and discover a more refined way to move.</p><button class="gold-btn" onclick="showPage('products')">EXPLORE COLLECTION　→</button></div><div class="hero-art">🚘</div></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-icon">💳</div><small>Available Balance</small><strong id="balance">UGX 0</strong></div>
+  <div class="stat"><div class="stat-icon">📥</div><small>Total Deposits</small><strong id="deposits">UGX 0</strong></div>
+  <div class="stat"><div class="stat-icon">📤</div><small>Total Withdrawals</small><strong id="withdrawals">UGX 0</strong></div>
+  <div class="stat"><div class="stat-icon">🚘</div><small>My Orders</small><strong id="myPackages">0</strong></div>
+ </div>
+ <div class="section-head"><div><h3>Featured Golf Cars</h3><div class="sub">A selection from the GARIA collection</div></div><span class="section-chip">CURATED COLLECTION</span></div>
+ <div class="product-grid featured" id="homeProducts"></div>
+ <div class="notice">Package figures are demonstration settings supplied for this prototype. They are not verified GARIA vehicle prices or guaranteed returns. Confirm the business model and applicable terms before accepting real payments.</div>
+</section>
+
+<section class="page" id="products">
+ <div class="heading"><div class="eyebrow">THE COLLECTION</div><h2>GARIA Golf Cars</h2><p>Explore the collection and choose a package.</p></div>
+ <div class="filters"><button class="active" onclick="filterCars('All',this)">All Cars</button><button onclick="filterCars('Golf',this)">Golf</button><button onclick="filterCars('Street Legal',this)">Street Legal</button><button onclick="filterCars('OFF-X',this)">OFF-X</button></div>
+ <div class="product-grid" id="allProducts"></div>
+ <div class="notice">OFF-X packages and two additional Street Legal packages are currently unavailable. Order buttons remain disabled until activated.</div>
+</section>
+
+<section class="page" id="wallet">
+ <div class="heading"><div class="eyebrow">ACCOUNT</div><h2>My Wallet</h2><p>Your balance and wallet activity.</p></div>
+ <div class="hero"><div class="hero-copy"><div class="eyebrow" style="color:#e4d0a1">AVAILABLE BALANCE</div><h2 id="walletBalance">UGX 0</h2><p>Your available account balance.</p></div><div class="hero-art">💳</div></div>
+ <div class="stats"><div class="stat"><small>Total Deposits</small><strong id="walletDeposits">UGX 0</strong></div><div class="stat"><small>Total Withdrawals</small><strong id="walletWithdrawals">UGX 0</strong></div></div>
+ <div class="panel"><h3>Wallet Actions</h3><button class="primary" onclick="showPage('deposit')">＋　ADD MONEY / DEPOSIT</button><br><br><button class="primary" onclick="showPage('withdraw')">↗　WITHDRAW MONEY</button></div>
+</section>
+
+<section class="page" id="deposit">
+ <div class="heading"><div class="eyebrow">WALLET</div><h2>Deposit Funds</h2><p>Submit your deposit payment details.</p></div>
+ <div class="panel"><h3>New Deposit Request</h3><form id="depositForm">
+  <div class="field"><label>Deposit Amount (UGX)</label><input type="number" id="depositAmount" min="1" required placeholder="Enter amount"></div>
+  <div class="field"><label>Payment Method</label><select id="depositMethod"><option>MTN Mobile Money</option><option>Airtel Money</option><option>USDT</option></select></div>
+  <div class="field"><label>Payment Reference / Transaction ID</label><input id="depositReference" required placeholder="Enter transaction reference"></div>
+  <button class="primary">SUBMIT DEPOSIT REQUEST</button></form></div>
+ <div class="notice">Deposits must be independently verified before funds are credited. This front-end prototype does not transfer or receive real money.</div>
+</section>
+
+<section class="page" id="withdraw">
+ <div class="heading"><div class="eyebrow">WALLET</div><h2>Withdraw Money</h2><p>Request payment to your preferred account.</p></div>
+ <div class="panel"><h3>Withdrawal Request</h3><form id="withdrawForm">
+  <div class="field"><label>Amount (UGX)</label><input type="number" id="withdrawAmount" min="1" required placeholder="Enter amount"></div>
+  <div class="field"><label>Payment Method</label><select id="withdrawMethod"><option>MTN Mobile Money</option><option>Airtel Money</option><option>USDT</option></select></div>
+  <div class="field"><label>Account Number / Wallet Address</label><input id="withdrawAccount" required placeholder="Enter payment account"></div>
+  <button class="primary">SUBMIT WITHDRAWAL REQUEST</button></form></div>
+ <div class="notice">Withdrawals remain pending until reviewed. Never enter your mobile money PIN or password here.</div>
+</section>
+
+<section class="page" id="team">
+ <div class="heading"><div class="eyebrow">COMMUNITY</div><h2>My Team</h2><p>Referral members and team activity.</p></div>
+ <div class="panel"><h3>My Referral Link</h3><input id="refLink" readonly style="width:100%;padding:13px;border:1px solid var(--line);border-radius:10px"><br><br><button class="primary" onclick="copyReferral()">COPY REFERRAL LINK</button></div>
+ <div class="stats"><div class="stat"><small>Total Members</small><strong id="teamCount">0</strong></div><div class="stat"><small>Team Income</small><strong>UGX 0</strong></div></div>
+ <div class="panel"><h3>Referral Members</h3><div class="empty">No team members available yet.</div></div>
+</section>
+
+<section class="page" id="statement">
+ <div class="heading"><div class="eyebrow">ACCOUNT ACTIVITY</div><h2>Statement</h2><p>View your account transactions.</p></div>
+ <div class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="transactions"><tr><td colspan="4" class="empty">No transactions yet.</td></tr></tbody></table></div></div>
+</section>
+
+<section class="page" id="orders">
+ <div class="heading"><div class="eyebrow">PURCHASE HISTORY</div><h2>My Orders</h2><p>Your golf car package requests.</p></div>
+ <div class="panel"><div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Package</th><th>Amount</th><th>Status</th></tr></thead><tbody id="orderList"><tr><td colspan="4" class="empty">No orders yet.</td></tr></tbody></table></div></div>
+</section>
+
+<section class="page" id="profile">
+ <div class="heading"><div class="eyebrow">YOUR ACCOUNT</div><h2>My Profile</h2><p>Manage your account information.</p></div>
+ <div class="panel"><h3>Personal Information</h3><div class="field"><label>Full Name</label><input id="fullName" placeholder="Your name"></div><div class="field"><label>Email Address</label><input id="email" type="email" placeholder="Your email"></div><div class="field"><label>Phone Number</label><input id="phone" placeholder="Your phone number"></div><button class="primary" onclick="saveProfile()">SAVE PROFILE</button></div>
+</section>
+
+<section class="page" id="admin">
+ <div class="heading"><div class="eyebrow">MANAGEMENT</div><h2>Admin Panel</h2><p>Administration and platform management.</p></div>
+ <div class="notice">Prototype administration only. Real administrator access requires secure server-side authentication and role permissions.</div>
+ <div class="stats"><div class="stat"><small>Deposit Requests</small><strong id="adminDeposits">0</strong></div><div class="stat"><small>Withdrawal Requests</small><strong id="adminWithdrawals">0</strong></div><div class="stat"><small>Orders</small><strong id="adminOrders">0</strong></div><div class="stat"><small>Products</small><strong id="adminProducts">15</strong></div></div>
+ <div class="panel"><h3>Deposit Requests</h3><div class="table-wrap"><table><thead><tr><th>Amount</th><th>Method</th><th>Reference</th><th>Status</th></tr></thead><tbody id="adminDepositList"><tr><td colspan="4">No requests</td></tr></tbody></table></div></div>
+ <div class="panel"><h3>Withdrawal Requests</h3><div class="table-wrap"><table><thead><tr><th>Amount</th><th>Method</th><th>Account</th><th>Status</th></tr></thead><tbody id="adminWithdrawList"><tr><td colspan="4">No requests</td></tr></tbody></table></div></div>
+ <div class="panel"><h3>Add Demonstration Product</h3><div class="field"><label>New Product Name</label><input id="newProductName" placeholder="Product name"></div><div class="field"><label>Product Price (UGX)</label><input type="number" id="newProductPrice" placeholder="Price"></div><button class="primary" onclick="addProduct()">＋ ADD PRODUCT</button></div>
+</section>
+</main>
+
+<nav class="mobile-nav">
+ <button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="team"><span>♧</span>Team</button><button data-page="products"><span>🚘</span>Cars</button><button data-page="statement"><span>▤</span>Statement</button><button data-page="wallet"><span>◉</span>Wallet</button><button data-page="profile"><span>♙</span>Profile</button>
+</nav>
+
+<div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal"><div class="eyebrow">ORDER CONFIRMATION</div><h3 id="modalTitle">Confirm your package</h3><p>Please review the package details before submitting your order request.</p>
+  <div class="confirm-summary" id="confirmSummary"></div>
+  <div class="modal-actions"><button class="secondary" onclick="closeOrder()">CANCEL</button><button class="primary" id="confirmOrderBtn" onclick="confirmOrder()">CONFIRM ORDER</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const roadsterBase="https://www.garia.com/download-gallery/garia-2-10/assets/Download-gallery-images/Garia-Roadster/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDI0XQ/";
+const offBase="https://www.garia.com/assets/Download-gallery-images/Off-X/_resampled/ScaleWidthWyIxMDI0Il0/";
+const photos={
+ road0:roadsterBase+"GariaRoadster00.jpg",
+ road1:roadsterBase+"GariaRoadster01.jpg",
+ road2:roadsterBase+"GariaRoadster02.jpg",
+ road3:roadsterBase+"GariaRoadster03.jpg",
+ offFront:offBase+"Garia-OFF-X-Launch-Edition-front.jpg",
+ offRear:offBase+"Garia-OFF-X-Launch-Edition-rear.jpg"
+};
+const products=[
+ {name:"GARIA ROADSTER",category:"Golf",price:5000,earning:500,period:"Daily",days:3,image:photos.road0,available:true},
+ {name:"GARIA ROADSTER SPORT",category:"Golf",price:7000,earning:800,period:"Daily",days:7,image:photos.road1,available:true},
+ {name:"GARIA ROADSTER +2",category:"Golf",price:30000,earning:2200,period:"Daily",days:15,image:photos.road2,available:true},
+ {name:"GARIA GOLF PREMIUM",category:"Golf",price:50000,earning:2500,period:"Daily",days:30,image:photos.road3,available:true},
+ {name:"GARIA GOLF ELITE",category:"Golf",price:100000,earning:6000,period:"Daily",days:40,image:photos.road0,available:true},
+ {name:"GARIA MONACO",category:"Street Legal",price:200000,earning:50000,period:"Weekly",days:60,image:photos.road1,available:true},
+ {name:"GARIA MONACO 2+2",category:"Street Legal",price:300000,earning:75000,period:"Weekly",days:80,image:photos.road2,available:true},
+ {name:"GARIA STREET TOURER",category:"Street Legal",price:500000,earning:95000,period:"Weekly",days:100,image:photos.road3,available:true},
+ {name:"GARIA STREET LUXE",category:"Street Legal",price:650000,earning:0,period:"Weekly",days:120,image:photos.road0,available:false},
+ {name:"GARIA STREET GRAND",category:"Street Legal",price:800000,earning:0,period:"Weekly",days:150,image:photos.road1,available:false},
+ {name:"GARIA OFF-X TRAIL",category:"OFF-X",price:700000,earning:120000,period:"Weekly",days:100,image:photos.offFront,available:false},
+ {name:"GARIA OFF-X SPORT",category:"OFF-X",price:1000000,earning:180000,period:"Weekly",days:120,image:photos.offRear,available:false},
+ {name:"GARIA OFF-X ELITE",category:"OFF-X",price:1500000,earning:250000,period:"Weekly",days:150,image:photos.offFront,available:false},
+ {name:"GARIA OFF-X XTREME",category:"OFF-X",price:2000000,earning:350000,period:"Weekly",days:180,image:photos.offRear,available:false},
+ {name:"GARIA OFF-X SIGNATURE",category:"OFF-X",price:3000000,earning:500000,period:"Weekly",days:200,image:photos.offFront,available:false}
+];
+let balance=0,deposits=0,withdrawals=0,transactions=[],orders=[],depositRequests=[],withdrawRequests=[],selectedProduct=null,activeFilter="All";
+const money=n=>"UGX "+Number(n).toLocaleString("en-US");
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2800)}
+function showPage(page){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));const el=document.getElementById(page);if(!el)return;el.classList.add("active");document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function card(p,idx){const unavailable=!p.available;const earningLabel=p.earning?money(p.earning)+" / "+p.period.toLowerCase():"Not announced";return `<article class="product"><div class="product-photo"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${photos.road0}'"><span class="category-tag">${p.category.toUpperCase()}</span><span class="availability ${unavailable?"off":""}">${unavailable?"UNAVAILABLE":"AVAILABLE"}</span></div><div class="product-content"><div class="product-title"><h3>${p.name}</h3><small>GARIA COLLECTION</small></div><div class="price">${money(p.price)}</div><div class="package-details"><div class="metric"><span>Package earnings</span><b>${earningLabel}</b></div><div class="metric"><span>Duration</span><b>${p.days} days</b></div></div><div class="product-actions"><button class="order-btn" ${unavailable?"disabled":""} onclick="openOrder(${idx})">${unavailable?"CURRENTLY UNAVAILABLE":"ORDER NOW　→"}</button></div></div></article>`}
+function renderProducts(){document.getElementById("homeProducts").innerHTML=products.slice(0,4).map(p=>card(p,products.indexOf(p))).join("");renderAll();document.getElementById("adminProducts").textContent=products.length}
+function renderAll(){const list=products.map((p,i)=>({p,i})).filter(x=>activeFilter==="All"||x.p.category===activeFilter);document.getElementById("allProducts").innerHTML=list.map(x=>card(x.p,x.i)).join("")||'<div class="empty">No packages found.</div>'}
+function filterCars(category,btn){activeFilter=category;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderAll()}
+function searchCars(){const q=document.getElementById("search").value.trim().toLowerCase();showPage("products");activeFilter="All";document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("active",b.textContent==="All Cars"));const list=products.map((p,i)=>({p,i})).filter(x=>(x.p.name+" "+x.p.category).toLowerCase().includes(q));document.getElementById("allProducts").innerHTML=list.map(x=>card(x.p,x.i)).join("")||'<div class="empty">No matching cars or packages.</div>'}
+function openOrder(i){const p=products[i];if(!p||!p.available){toast("This package is currently unavailable.");return}selectedProduct={...p,index:i};document.getElementById("confirmSummary").innerHTML=`<div><span>Selected car</span><b>${p.name}</b></div><div><span>Category</span><b>${p.category}</b></div><div><span>Package price</span><b>${money(p.price)}</b></div><div><span>Package earnings</span><b>${money(p.earning)} / ${p.period.toLowerCase()}</b></div><div><span>Duration</span><b>${p.days} days</b></div>`;document.getElementById("orderModal").classList.add("show")}
+function closeOrder(){document.getElementById("orderModal").classList.remove("show");selectedProduct=null}
+function confirmOrder(){if(!selectedProduct)return;const p=selectedProduct;const id="GR-"+Date.now().toString().slice(-8);orders.unshift({id,name:p.name,amount:p.price,status:"Pending"});transactions.push({date:new Date().toLocaleDateString(),type:"Order request",amount:p.price,status:"Pending"});closeOrder();update();toast("Order request submitted. Await administrator review.");showPage("orders")}
+function update(){["balance","walletBalance"].forEach(id=>document.getElementById(id).textContent=money(balance));["deposits","walletDeposits"].forEach(id=>document.getElementById(id).textContent=money(deposits));["withdrawals","walletWithdrawals"].forEach(id=>document.getElementById(id).textContent=money(withdrawals));document.getElementById("myPackages").textContent=orders.length;document.getElementById("transactions").innerHTML=transactions.slice().reverse().map(t=>`<tr><td>${t.date}</td><td>${t.type}</td><td>${money(t.amount)}</td><td><span class="pill">${t.status}</span></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No transactions yet.</td></tr>';document.getElementById("orderList").innerHTML=orders.map(o=>`<tr><td>${o.id}</td><td>${o.name}</td><td>${money(o.amount)}</td><td><span class="pill">${o.status}</span></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No orders yet.</td></tr>';document.getElementById("adminDeposits").textContent=depositRequests.length;document.getElementById("adminWithdrawals").textContent=withdrawRequests.length;document.getElementById("adminOrders").textContent=orders.length;document.getElementById("adminDepositList").innerHTML=depositRequests.map(r=>`<tr><td>${money(r.amount)}</td><td>${r.method}</td><td>${r.ref}</td><td>${r.status}</td></tr>`).join("")||'<tr><td colspan="4">No requests</td></tr>';document.getElementById("adminWithdrawList").innerHTML=withdrawRequests.map(r=>`<tr><td>${money(r.amount)}</td><td>${r.method}</td><td>${r.account}</td><td>${r.status}</td></tr>`).join("")||'<tr><td colspan="4">No requests</td></tr>'}
+document.getElementById("depositForm").addEventListener("submit",e=>{e.preventDefault();const amount=Number(depositAmount.value),method=depositMethod.value,ref=depositReference.value.trim();if(amount<=0||!ref){toast("Enter valid deposit details.");return}depositRequests.push({amount,method,ref,status:"Pending"});transactions.push({date:new Date().toLocaleDateString(),type:"Deposit",amount,status:"Pending"});update();e.target.reset();toast("Deposit request submitted for review.")});
+document.getElementById("withdrawForm").addEventListener("submit",e=>{e.preventDefault();const amount=Number(withdrawAmount.value),method=withdrawMethod.value,account=withdrawAccount.value.trim();if(amount<=0||!account){toast("Enter valid withdrawal details.");return}if(amount>balance){toast("Insufficient available balance.");return}withdrawRequests.push({amount,method,account,status:"Pending"});transactions.push({date:new Date().toLocaleDateString(),type:"Withdrawal request",amount,status:"Pending"});update();e.target.reset();toast("Withdrawal request submitted for review.")});
+function saveProfile(){const name=document.getElementById("fullName").value.trim();if(!name){toast("Enter your name.");return}document.getElementById("topUsername").textContent=name;toast("Profile updated in this demonstration.")}
+document.getElementById("refLink").value=window.location.origin+window.location.pathname+"?ref=GARIA001";
+function copyReferral(){const el=document.getElementById("refLink");el.select();el.setSelectionRange(0,99999);if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.value).then(()=>toast("Referral link copied")).catch(()=>toast("Copy the referral link manually."))}else{try{document.execCommand("copy");toast("Referral link copied")}catch(e){toast("Copy the referral link manually.")}}}
+function addProduct(){const name=document.getElementById("newProductName").value.trim(),price=Number(document.getElementById("newProductPrice").value);if(!name||price<=0){toast("Enter product name and valid price.");return}products.push({name:name.toUpperCase(),category:"Golf",price,earning:0,period:"Daily",days:30,image:photos.road0,available:true});document.getElementById("newProductName").value="";document.getElementById("newProductPrice").value="";renderProducts();toast("Demonstration product added.");showPage("products")}
+document.getElementById("orderModal").addEventListener("click",e=>{if(e.target.id==="orderModal")closeOrder()});
+renderProducts();update();
+</script>
+</body>
+</html>
