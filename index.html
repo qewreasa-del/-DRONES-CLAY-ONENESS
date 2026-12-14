@@ -97,6 +97,140 @@ main{padding:13px;max-width:750px;margin:auto}
  padding:12px 18px;
  font-weight:900;
 }
+ 
+/* GARIA AUTOMATIC HOME BANNER */
+.home-slider{
+ position:relative;
+ height:350px;
+ overflow:hidden;
+ border-radius:18px;
+ margin-bottom:18px;
+ background:#414817;
+ color:white;
+ box-shadow:0 6px 18px #41481725;
+}
+.home-slider img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ transition:opacity .5s ease;
+}
+.slider-shade{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,#17200bdc,#17200b65 65%,#17200b20);
+}
+.slider-content{
+ position:absolute;
+ left:20px;
+ right:20px;
+ bottom:48px;
+ z-index:2;
+}
+.slider-content small{
+ color:#E7E99A;
+ font-weight:bold;
+ letter-spacing:2px;
+ font-size:10px;
+}
+.slider-content h2{
+ font-size:29px;
+ line-height:1.15;
+ margin:12px 0;
+ max-width:300px;
+}
+.slider-content p{
+ font-size:12px;
+ line-height:1.6;
+ max-width:270px;
+ color:#f1f1df;
+}
+.slider-content button{
+ background:#E9E51D;
+ color:#414817;
+ border:0;
+ border-radius:7px;
+ padding:13px 19px;
+ font-weight:900;
+ margin-top:8px;
+}
+.slider-dots{
+ position:absolute;
+ bottom:17px;
+ right:18px;
+ display:flex;
+ gap:7px;
+ z-index:3;
+}
+.slider-dots button{
+ width:9px;
+ height:9px;
+ border:0;
+ border-radius:50%;
+ padding:0;
+ background:#ffffff80;
+}
+.slider-dots button.active{
+ background:#E9E51D;
+ width:23px;
+ border-radius:8px;
+}
+.slider-arrow{
+ position:absolute;
+ top:15px;
+ right:15px;
+ z-index:3;
+ display:flex;
+ gap:7px;
+}
+.slider-arrow button{
+ width:34px;
+ height:34px;
+ border:1px solid #ffffff80;
+ border-radius:50%;
+ background:#41481799;
+ color:white;
+ font-size:18px;
+}
+
+/* MOVING ALL SERIES STRIP */
+.series-marquee{
+ overflow:hidden;
+ background:#414817;
+ border-radius:10px;
+ padding:14px 0;
+ margin-bottom:20px;
+ white-space:nowrap;
+}
+.series-track{
+ display:flex;
+ width:max-content;
+ animation:seriesMove 19s linear infinite;
+}
+.series-track button{
+ flex-shrink:0;
+ border:1px solid #E7E99A70;
+ border-radius:25px;
+ background:#596324;
+ color:#FFFFD5;
+ padding:10px 17px;
+ margin:0 7px;
+ font-size:11px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.series-track button:active{
+ background:#83b92e;
+}
+@keyframes seriesMove{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+.series-marquee:hover .series-track{
+ animation-play-state:paused;
+}
+
 .heading{
  display:flex;
  justify-content:space-between;
@@ -367,31 +501,113 @@ main{padding:13px;max-width:750px;margin:auto}
 
 <main>
 
+
 <!-- HOME -->
 <section class="page" id="home">
- <div class="hero">
-  <small>THE GARIA COLLECTION</small>
-  <h2>Luxury in Every Drive.</h2>
-  <p>Explore our Golf, Street and OFF-X collections.</p>
-  <button onclick="go('product')">EXPLORE COLLECTION</button>
+
+ <div class="home-slider">
+
+  <img id="heroSlideImage" src="" alt="GARIA luxury golf car">
+
+  <div class="slider-shade"></div>
+
+  <div class="slider-arrow">
+   <button onclick="changeHeroSlide(-1)">‹</button>
+   <button onclick="changeHeroSlide(1)">›</button>
+  </div>
+
+  <div class="slider-content">
+   <small id="heroSlideLabel">THE GARIA COLLECTION</small>
+   <h2 id="heroSlideTitle">DISCOVER GARIA</h2>
+   <p id="heroSlideDescription">
+    Discover luxury in every drive.
+   </p>
+   <button onclick="exploreHeroSeries()">EXPLORE NOW →</button>
+  </div>
+
+  <div class="slider-dots" id="heroDots"></div>
+ </div>
+
+ <div class="heading">
+  <h3>ALL SERIES</h3>
+  <small>Explore GARIA</small>
+ </div>
+
+ <div class="series-marquee">
+  <div class="series-track">
+
+   <button onclick="openHeroCategory('A-Series')">
+    A-SERIES →
+   </button>
+   <button onclick="openHeroCategory('Golf')">
+    GOLF SERIES →
+   </button>
+   <button onclick="openHeroCategory('Street')">
+    STREET SERIES →
+   </button>
+   <button onclick="openHeroCategory('OFF-X')">
+    OFF-X SERIES →
+   </button>
+
+   <button onclick="openHeroCategory('A-Series')">
+    A-SERIES →
+   </button>
+   <button onclick="openHeroCategory('Golf')">
+    GOLF SERIES →
+   </button>
+   <button onclick="openHeroCategory('Street')">
+    STREET SERIES →
+   </button>
+   <button onclick="openHeroCategory('OFF-X')">
+    OFF-X SERIES →
+   </button>
+
+  </div>
+ </div>
+
+ <div class="heading">
+  <h3>OUR COLLECTIONS</h3>
+  <small>Premium GARIA models</small>
  </div>
 
  <div class="panel">
   <h3>GARIA A-Series</h3>
-  <p>Explore the A-Series package options and their published terms.</p>
-  <button class="primary" onclick="filterCategory('A-Series');go('product')">
+  <p>Discover the A-Series collection.</p>
+  <button class="primary"
+   onclick="openHeroCategory('A-Series')">
    EXPLORE A-SERIES
   </button>
  </div>
 
  <div class="panel">
-  <h3>Our Collections</h3>
-  <p>GARIA Golf Series</p>
-  <p>GARIA Street Series</p>
-  <p>GARIA OFF-X Series</p>
-  <button class="primary" onclick="go('product')">VIEW COLLECTIONS</button>
+  <h3>GARIA Golf Series</h3>
+  <p>Explore our Golf collection.</p>
+  <button class="primary"
+   onclick="openHeroCategory('Golf')">
+   EXPLORE GOLF SERIES
+  </button>
  </div>
+
+ <div class="panel">
+  <h3>GARIA Street Series</h3>
+  <p>Discover the Street collection.</p>
+  <button class="primary"
+   onclick="openHeroCategory('Street')">
+   EXPLORE STREET SERIES
+  </button>
+ </div>
+
+ <div class="panel">
+  <h3>GARIA OFF-X Series</h3>
+  <p>Discover the OFF-X collection.</p>
+  <button class="primary"
+   onclick="openHeroCategory('OFF-X')">
+   EXPLORE OFF-X
+  </button>
+ </div>
+
 </section>
+
 
 <!-- PRODUCTS -->
 <section class="page active" id="product">
@@ -882,7 +1098,101 @@ function showNotice(message){
  },3500);
 }
 
+
+// GARIA HOME BANNER SLIDES
+
+const heroSlides = [
+ {
+  category:"A-Series",
+  label:"GARIA A-SERIES",
+  title:"ELEGANCE IN EVERY DRIVE.",
+  description:"Discover the GARIA A-Series collection."
+ },
+ {
+  category:"Golf",
+  label:"GARIA GOLF SERIES",
+  title:"REDEFINE YOUR GOLF EXPERIENCE.",
+  description:"Explore premium golf car collections."
+ },
+ {
+  category:"Street",
+  label:"GARIA STREET SERIES",
+  title:"LUXURY MEETS THE ROAD.",
+  description:"Discover the GARIA Street collection."
+ },
+ {
+  category:"OFF-X",
+  label:"GARIA OFF-X SERIES",
+  title:"BUILT FOR ADVENTURE.",
+  description:"Explore the GARIA OFF-X collection."
+ }
+];
+
+let heroSlideIndex=0;
+
+function showHeroSlide(index){
+
+ heroSlideIndex=
+  (index+heroSlides.length)%heroSlides.length;
+
+ const slide=heroSlides[heroSlideIndex];
+
+ const vehicle=products.find(
+  p=>p.category===slide.category
+ );
+
+ if(!vehicle)return;
+
+ const image=document.getElementById("heroSlideImage");
+
+ image.style.opacity="0";
+
+ setTimeout(()=>{
+  image.src=vehicle.image;
+  image.alt=vehicle.name;
+  image.style.opacity="1";
+ },200);
+
+ document.getElementById("heroSlideLabel").textContent=
+  slide.label;
+
+ document.getElementById("heroSlideTitle").textContent=
+  slide.title;
+
+ document.getElementById("heroSlideDescription").textContent=
+  slide.description;
+
+ document.getElementById("heroDots").innerHTML=
+  heroSlides.map((s,i)=>`
+   <button class="${i===heroSlideIndex?'active':''}"
+    onclick="showHeroSlide(${i})"
+    aria-label="Show ${s.label}">
+   </button>
+  `).join("");
+}
+
+function changeHeroSlide(direction){
+ showHeroSlide(heroSlideIndex+direction);
+}
+
+function exploreHeroSeries(){
+ openHeroCategory(heroSlides[heroSlideIndex].category);
+}
+
+function openHeroCategory(value){
+ filterCategory(value);
+ go("product");
+}
+
+// Start banner and automatic rotation
+showHeroSlide(0);
+
+setInterval(()=>{
+ showHeroSlide(heroSlideIndex+1);
+},4000);
+
 renderProducts();
+
 
 </script>
 </body>
