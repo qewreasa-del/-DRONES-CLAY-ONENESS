@@ -468,6 +468,196 @@ main{padding:13px;max-width:750px;margin:auto}
  header{padding-left:max(18px,calc((100% - 714px)/2))}
  .car-photo{height:260px}
 }
+ 
+/* ===== GARIA PREMIUM HOME DESIGN ===== */
+
+/* Luxury banner */
+.home-slider{
+ height:360px;
+ border-radius:20px;
+ overflow:hidden;
+ position:relative;
+ background:#263016;
+ box-shadow:0 10px 25px #41481730;
+ margin-bottom:22px;
+}
+
+.home-slider img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.slider-shade{
+ background:linear-gradient(
+  0deg,
+  rgba(25,32,12,.96) 0%,
+  rgba(25,32,12,.55) 48%,
+  rgba(25,32,12,.08) 100%
+ );
+}
+
+.slider-content{
+ left:22px;
+ right:22px;
+ bottom:48px;
+}
+
+.slider-content small{
+ color:#E9E51D;
+ font-size:10px;
+ letter-spacing:3px;
+ font-weight:900;
+}
+
+.slider-content h2{
+ color:#fff;
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:.5px;
+ text-transform:uppercase;
+ max-width:290px;
+ margin:13px 0 8px;
+}
+
+.slider-content p{
+ color:#f1f1df;
+ font-size:13px;
+ line-height:1.7;
+}
+
+.slider-content button{
+ background:linear-gradient(135deg,#E9E51D,#d4b936);
+ color:#414817;
+ padding:14px 22px;
+ border-radius:8px;
+ font-weight:900;
+ letter-spacing:1px;
+ box-shadow:0 5px 15px #0004;
+}
+
+.slider-arrow button{
+ backdrop-filter:blur(8px);
+ background:#414817aa;
+ border:1px solid #ffffff70;
+}
+
+/* Banner indicators */
+.slider-dots button{
+ transition:all .3s ease;
+}
+
+/* ALL SERIES heading */
+.heading h3{
+ font-size:17px;
+ letter-spacing:1.5px;
+ font-weight:900;
+}
+
+.heading small{
+ letter-spacing:.5px;
+}
+
+/* Moving series bar */
+.series-marquee{
+ background:linear-gradient(120deg,#303812,#596324,#414817);
+ border:1px solid #87934b;
+ border-radius:13px;
+ padding:16px 0;
+ box-shadow:0 6px 15px #41481720;
+}
+
+.series-track button{
+ background:linear-gradient(135deg,#68752a,#414817);
+ color:#FFFFD5;
+ border:1px solid #c1c77b;
+ padding:12px 20px;
+ font-size:11px;
+ letter-spacing:1px;
+ box-shadow:0 3px 8px #0002;
+ transition:.3s;
+}
+
+.series-track button:active{
+ background:#83b92e;
+ transform:scale(.96);
+}
+
+/* Collections panels */
+#home .panel{
+ background:linear-gradient(135deg,#f3f0bd,#E7E99A);
+ border:1px solid #d4d99a;
+ border-radius:15px;
+ padding:19px;
+ box-shadow:0 5px 14px #41481712;
+}
+
+#home .panel h3{
+ font-size:17px;
+ font-weight:900;
+ letter-spacing:.3px;
+}
+
+#home .panel p{
+ color:#68704d;
+ line-height:1.7;
+}
+
+#home .primary{
+ background:linear-gradient(120deg,#414817,#68752a);
+ color:#E9E51D;
+ border-radius:9px;
+ padding:15px;
+ letter-spacing:1px;
+ box-shadow:0 4px 10px #41481725;
+}
+
+/* Premium bottom navigation */
+.nav{
+ height:78px;
+ background:rgba(255,255,213,.97);
+ backdrop-filter:blur(14px);
+ border-top:1px solid #d9dda9;
+ box-shadow:0 -5px 20px #41481712;
+ padding-bottom:env(safe-area-inset-bottom);
+}
+
+.nav button{
+ flex:1;
+ height:100%;
+ justify-content:center;
+ color:#85866c;
+ font-size:10px;
+ font-weight:600;
+ letter-spacing:.3px;
+ transition:.25s;
+}
+
+.nav button span{
+ font-size:23px;
+ transition:.25s;
+}
+
+.nav button.active{
+ color:#414817;
+ font-weight:900;
+}
+
+.nav button.active span{
+ color:#83b92e;
+ transform:translateY(-3px);
+}
+
+.nav button:active{
+ transform:scale(.94);
+}
+
+@media(max-width:380px){
+ .home-slider{height:330px}
+ .slider-content h2{font-size:25px}
+ .slider-content{left:17px;right:17px}
+}
+
 </style>
 </head>
 
