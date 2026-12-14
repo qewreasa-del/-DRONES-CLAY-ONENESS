@@ -1,1 +1,975 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#414817">
+<title>GARIA | Luxury Collection</title>
+
+<style>
+:root{
+ --olive:#414817;
+ --olive2:#596324;
+ --lime:#83b92e;
+ --pale:#E7E99A;
+ --cream:#FFFFD5;
+ --yellow:#E9E51D;
+ --white:#fff;
+ --text:#333b25;
+ --muted:#77805d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--cream);
+ color:var(--text);
+ padding-bottom:85px;
+}
+header{
+ background:linear-gradient(135deg,#414817,#68752a);
+ color:white;
+ padding:18px;
+}
+.top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.logo{
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:5px;
+}
+.logo small{
+ display:block;
+ font-size:9px;
+ letter-spacing:3px;
+ color:var(--pale);
+ margin-top:5px;
+}
+.avatar{
+ width:42px;height:42px;
+ display:grid;place-items:center;
+ background:#ffffff25;
+ border-radius:50%;
+ font-size:21px;
+}
+.welcome{margin-top:20px}
+.welcome h3{margin:0 0 6px}
+.welcome p{margin:0;color:#e3e7bf;font-size:12px}
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:17px;
+}
+.stat{
+ background:#ffffff16;
+ border:1px solid #ffffff24;
+ border-radius:11px;
+ padding:13px;
+}
+.stat small{color:#e2e6bf;font-size:10px}
+.stat strong{display:block;margin-top:8px;font-size:17px}
+main{padding:13px;max-width:750px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+
+.hero{
+ position:relative;
+ min-height:180px;
+ border-radius:15px;
+ overflow:hidden;
+ margin-bottom:17px;
+ background:linear-gradient(120deg,#414817,#82913b);
+ color:white;
+ padding:23px;
+}
+.hero h2{font-size:24px;margin:12px 0}
+.hero p{font-size:12px;line-height:1.6;max-width:270px}
+.hero button{
+ border:0;
+ background:var(--yellow);
+ color:var(--olive);
+ border-radius:7px;
+ padding:12px 18px;
+ font-weight:900;
+}
+.heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:8px 2px 14px;
+}
+.heading h3{margin:0;font-size:18px;color:var(--olive)}
+.heading small{font-size:11px;color:var(--muted)}
+
+.categories{
+ display:flex;
+ overflow-x:auto;
+ gap:9px;
+ padding:7px 0 16px;
+ scrollbar-width:none;
+}
+.categories::-webkit-scrollbar{display:none}
+.categories button{
+ flex-shrink:0;
+ background:var(--cream);
+ color:var(--olive);
+ border:1px solid #a4ad65;
+ border-radius:25px;
+ padding:12px 17px;
+ font-size:11px;
+ font-weight:bold;
+}
+.categories button.active{
+ background:var(--lime);
+ border-color:var(--lime);
+ color:white;
+}
+.search{
+ width:100%;
+ padding:14px;
+ border:1px solid #d8dba9;
+ border-radius:10px;
+ background:white;
+ outline:none;
+ margin-bottom:15px;
+ font-size:14px;
+}
+.products{display:flex;flex-direction:column;gap:16px}
+.product{
+ background:var(--pale);
+ padding:12px;
+ border-radius:14px;
+ overflow:hidden;
+ box-shadow:0 3px 10px #41481713;
+}
+.car-photo{
+ width:100%;
+ height:205px;
+ border-radius:11px;
+ overflow:hidden;
+ background:#596324;
+}
+.car-photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+.labels{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ margin:13px 0;
+}
+.model{
+ background:var(--lime);
+ color:white;
+ padding:9px 13px;
+ border-radius:6px 22px 6px 6px;
+ font-size:11px;
+ font-weight:bold;
+}
+.series{
+ background:var(--olive);
+ color:var(--yellow);
+ padding:9px 13px;
+ border-radius:6px 6px 6px 22px;
+ font-size:10px;
+ font-weight:bold;
+}
+.product h3{color:var(--olive);margin:5px 0;font-size:17px}
+.description{font-size:12px;color:var(--muted);margin:7px 0 13px}
+.features{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+ margin-top:12px;
+}
+.feature{
+ background:var(--cream);
+ border-radius:10px;
+ padding:13px 7px;
+ text-align:center;
+}
+.feature small{
+ font-size:10px;
+ color:var(--muted);
+ font-weight:bold;
+}
+.feature strong{
+ display:block;
+ font-size:14px;
+ margin-top:8px;
+ color:var(--olive);
+}
+.order{
+ width:100%;
+ border:0;
+ background:var(--olive);
+ color:var(--yellow);
+ padding:15px;
+ margin-top:13px;
+ border-radius:9px;
+ font-weight:900;
+ letter-spacing:1px;
+ font-size:14px;
+ cursor:pointer;
+}
+.order:active{background:var(--lime)}
+.empty{
+ padding:30px;
+ text-align:center;
+ background:white;
+ border-radius:12px;
+ color:var(--muted);
+}
+.panel{
+ background:var(--pale);
+ padding:17px;
+ border-radius:13px;
+ margin-bottom:14px;
+}
+.panel h3{margin:0 0 13px;color:var(--olive)}
+.panel p{font-size:13px;line-height:1.6}
+.field{
+ display:block;
+ width:100%;
+ padding:13px;
+ margin:9px 0;
+ border:1px solid #c4cb89;
+ border-radius:9px;
+ background:white;
+ font-size:14px;
+}
+.primary{
+ width:100%;
+ background:var(--olive);
+ color:var(--yellow);
+ padding:14px;
+ border:0;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.nav{
+ position:fixed;
+ bottom:0;left:0;right:0;
+ height:73px;
+ background:var(--cream);
+ border-top:1px solid #e2e2b8;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ z-index:10;
+}
+.nav button{
+ background:none;
+ border:0;
+ color:#85866c;
+ font-size:10px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:4px;
+}
+.nav button span{font-size:23px}
+.nav button.active{color:var(--olive);font-weight:bold}
+.nav button.active span{color:var(--lime)}
+
+.modal{
+ position:fixed;
+ inset:0;
+ background:#0009;
+ z-index:30;
+ display:none;
+ justify-content:center;
+ align-items:center;
+ padding:18px;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:100%;
+ max-width:410px;
+ max-height:90vh;
+ overflow-y:auto;
+ background:var(--cream);
+ border-radius:16px;
+ padding:20px;
+}
+.modal-box h3{color:var(--olive)}
+.modal-close{
+ float:right;
+ background:none;
+ border:0;
+ font-size:25px;
+ color:var(--olive);
+}
+.notice{
+ display:none;
+ position:fixed;
+ bottom:85px;
+ left:15px;right:15px;
+ z-index:40;
+ padding:14px;
+ background:var(--olive);
+ color:var(--yellow);
+ border-radius:10px;
+ text-align:center;
+ font-size:13px;
+}
+.notice.show{display:block}
+.disclaimer{
+ font-size:10px;
+ color:var(--muted);
+ line-height:1.5;
+ margin-top:12px;
+}
+@media(min-width:650px){
+ main{padding:18px}
+ header{padding-left:max(18px,calc((100% - 714px)/2))}
+ .car-photo{height:260px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="top">
+  <div class="logo">
+   GARIA
+   <small>LUXURY COLLECTION</small>
+  </div>
+  <div class="avatar">♙</div>
+ </div>
+
+ <div class="welcome">
+  <h3>Welcome to GARIA</h3>
+  <p>Experience luxury. Discover your perfect drive.</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <small>AVAILABLE BALANCE</small>
+   <strong id="headerBalance">UGX 0</strong>
+  </div>
+  <div class="stat">
+   <small>MY ORDERS</small>
+   <strong id="headerOrders">0 Orders</strong>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page" id="home">
+ <div class="hero">
+  <small>THE GARIA COLLECTION</small>
+  <h2>Luxury in Every Drive.</h2>
+  <p>Explore our Golf, Street and OFF-X collections.</p>
+  <button onclick="go('product')">EXPLORE COLLECTION</button>
+ </div>
+
+ <div class="panel">
+  <h3>GARIA A-Series</h3>
+  <p>Explore the A-Series package options and their published terms.</p>
+  <button class="primary" onclick="filterCategory('A-Series');go('product')">
+   EXPLORE A-SERIES
+  </button>
+ </div>
+
+ <div class="panel">
+  <h3>Our Collections</h3>
+  <p>GARIA Golf Series</p>
+  <p>GARIA Street Series</p>
+  <p>GARIA OFF-X Series</p>
+  <button class="primary" onclick="go('product')">VIEW COLLECTIONS</button>
+ </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="page active" id="product">
+
+ <div class="categories">
+  <button class="active" onclick="filterCategory('All',this)">All</button>
+  <button onclick="filterCategory('A-Series',this)">A-Series</button>
+  <button onclick="filterCategory('Golf',this)">Golf Series</button>
+  <button onclick="filterCategory('Street',this)">Street Series</button>
+  <button onclick="filterCategory('OFF-X',this)">OFF-X Series</button>
+ </div>
+
+ <div class="heading">
+  <h3>Our Collection</h3>
+  <small id="productCount">19 Models</small>
+ </div>
+
+ <input class="search" id="search"
+ placeholder="Search GARIA products..."
+ oninput="renderProducts()">
+
+ <div class="products" id="products"></div>
+</section>
+
+<!-- MESSAGES -->
+<section class="page" id="message">
+ <div class="heading"><h3>Messages</h3></div>
+ <div class="panel">
+  <h3>GARIA Customer Support</h3>
+  <p>Contact our customer support team for product and order enquiries.</p>
+  <button class="primary" onclick="showNotice('Add your official support contact.')">
+   CONTACT SUPPORT
+  </button>
+ </div>
+</section>
+
+<!-- WALLET -->
+<section class="page" id="wallet">
+ <div class="heading"><h3>My Wallet</h3></div>
+
+ <div class="panel">
+  <small>AVAILABLE BALANCE</small>
+  <h2 id="walletBalance">UGX 0</h2>
+ </div>
+
+ <div class="panel">
+  <h3>Deposit Money</h3>
+  <input class="field" id="depositAmount" type="number"
+  min="0" placeholder="Enter deposit amount">
+  <select class="field" id="depositMethod">
+   <option value="">Choose payment method</option>
+   <option>MTN Mobile Money</option>
+   <option>Airtel Money</option>
+   <option>Bank Transfer</option>
+  </select>
+  <button class="primary" onclick="deposit()">DEPOSIT NOW</button>
+ </div>
+
+ <div class="panel">
+  <h3>Withdraw Money</h3>
+  <input class="field" id="withdrawAmount" type="number"
+  min="0" placeholder="Enter withdrawal amount">
+  <input class="field" id="withdrawPhone"
+  placeholder="Mobile Money number">
+  <button class="primary" onclick="withdraw()">WITHDRAW NOW</button>
+ </div>
+
+ <div class="panel">
+  <h3>Transaction History</h3>
+  <div id="transactions">No transactions yet.</div>
+ </div>
+ <p class="disclaimer">
+  Wallet transactions are not active. A secure payment provider
+  and verified backend must be connected before accepting money.
+ </p>
+</section>
+
+<!-- MY ACCOUNT -->
+<section class="page" id="my">
+ <div class="heading"><h3>My Account</h3></div>
+
+ <div class="panel">
+  <h3>My Profile</h3>
+  <input class="field" placeholder="Full name">
+  <input class="field" placeholder="Phone number">
+  <input class="field" placeholder="Email address">
+  <button class="primary" onclick="showNotice('Profile backend not connected.')">
+   SAVE PROFILE
+  </button>
+ </div>
+
+ <div class="panel">
+  <h3>My Orders</h3>
+  <div id="myOrders">No orders yet.</div>
+ </div>
+
+ <div class="panel">
+  <h3>Settings & Support</h3>
+  <p>GARIA account settings and customer assistance.</p>
+ </div>
+</section>
+
+</main>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+ <button onclick="go('home',this)">
+  <span>⌂</span>Home
+ </button>
+ <button class="active" onclick="go('product',this)">
+  <span>◈</span>Products
+ </button>
+ <button onclick="go('message',this)">
+  <span>☏</span>Message
+ </button>
+ <button onclick="go('wallet',this)">
+  <span>▣</span>Wallet
+ </button>
+ <button onclick="go('my',this)">
+  <span>♙</span>My
+ </button>
+</nav>
+
+<!-- ORDER MODAL -->
+<div class="modal" id="orderModal">
+ <div class="modal-box">
+  <button class="modal-close" onclick="closeOrder()">×</button>
+  <h3>GARIA ORDER</h3>
+  <div id="orderDetails"></div>
+
+  <input class="field" id="customerName" placeholder="Your full name">
+  <input class="field" id="customerPhone" placeholder="Your phone number">
+  <input class="field" id="customerLocation" placeholder="Your location">
+
+  <button class="primary" onclick="submitOrder()">SUBMIT ENQUIRY</button>
+  <button class="primary"
+  style="margin-top:9px;background:#d8dba9;color:#414817"
+  onclick="closeOrder()">CANCEL</button>
+ </div>
+</div>
+
+<div class="notice" id="notice"></div>
+
+<script>
+
+/*
+  GARIA COLLECTION
+
+  Add the individual image files inside an "images" folder
+  next to index.html.
+
+  All 19 cards have separate image filenames.
+*/
+
+const products=[
+
+ // A-SERIES PACKAGES
+ {
+  name:"GARIA A-Series A1",
+  model:"A1",
+  category:"A-Series",
+  type:"Package 1",
+  image:"images/garia-a1.jpg",
+  investment:5000,
+  daily:500,
+  days:3
+ },
+ {
+  name:"GARIA A-Series A2",
+  model:"A2",
+  category:"A-Series",
+  type:"Package 2",
+  image:"images/garia-a2.jpg",
+  investment:7000,
+  daily:900,
+  days:7
+ },
+ {
+  name:"GARIA A-Series A3",
+  model:"A3",
+  category:"A-Series",
+  type:"Package 3",
+  image:"images/garia-a3.jpg",
+  investment:30000,
+  daily:2200,
+  days:15
+ },
+ {
+  name:"GARIA A-Series A4",
+  model:"A4",
+  category:"A-Series",
+  type:"Package 4",
+  image:"images/garia-a4.jpg",
+  investment:50000,
+  daily:3200,
+  days:30
+ },
+
+ // GOLF SERIES
+ {
+  name:"GARIA Golf Classic",
+  model:"G-1",
+  category:"Golf",
+  type:"Classic Golf",
+  image:"images/garia-golf-1.jpg"
+ },
+ {
+  name:"GARIA Golf Premium",
+  model:"G-2",
+  category:"Golf",
+  type:"Premium Golf",
+  image:"images/garia-golf-2.jpg"
+ },
+ {
+  name:"GARIA Golf Elite",
+  model:"G-3",
+  category:"Golf",
+  type:"Elite Golf",
+  image:"images/garia-golf-3.jpg"
+ },
+ {
+  name:"GARIA Golf Signature",
+  model:"G-4",
+  category:"Golf",
+  type:"Signature Golf",
+  image:"images/garia-golf-4.jpg"
+ },
+ {
+  name:"GARIA Golf Royal",
+  model:"G-5",
+  category:"Golf",
+  type:"Royal Golf",
+  image:"images/garia-golf-5.jpg"
+ },
+
+ // STREET SERIES
+ {
+  name:"GARIA Street Classic",
+  model:"S-1",
+  category:"Street",
+  type:"Street Legal",
+  image:"images/garia-street-1.jpg"
+ },
+ {
+  name:"GARIA Street Premium",
+  model:"S-2",
+  category:"Street",
+  type:"Street Premium",
+  image:"images/garia-street-2.jpg"
+ },
+ {
+  name:"GARIA Street Luxury",
+  model:"S-3",
+  category:"Street",
+  type:"Luxury Street",
+  image:"images/garia-street-3.jpg"
+ },
+ {
+  name:"GARIA Street Sport",
+  model:"S-4",
+  category:"Street",
+  type:"Sport Street",
+  image:"images/garia-street-4.jpg"
+ },
+ {
+  name:"GARIA Street Elite",
+  model:"S-5",
+  category:"Street",
+  type:"Elite Street",
+  image:"images/garia-street-5.jpg"
+ },
+
+ // OFF-X SERIES
+ {
+  name:"GARIA OFF-X Explorer",
+  model:"X-1",
+  category:"OFF-X",
+  type:"Explorer",
+  image:"images/garia-offx-1.jpg"
+ },
+ {
+  name:"GARIA OFF-X Adventure",
+  model:"X-2",
+  category:"OFF-X",
+  type:"Adventure",
+  image:"images/garia-offx-2.jpg"
+ },
+ {
+  name:"GARIA OFF-X Sport",
+  model:"X-3",
+  category:"OFF-X",
+  type:"Sport Edition",
+  image:"images/garia-offx-3.jpg"
+ },
+ {
+  name:"GARIA OFF-X Premium",
+  model:"X-4",
+  category:"OFF-X",
+  type:"Premium Edition",
+  image:"images/garia-offx-4.jpg"
+ },
+ {
+  name:"GARIA OFF-X Elite",
+  model:"X-5",
+  category:"OFF-X",
+  type:"Elite Edition",
+  image:"images/garia-offx-5.jpg"
+ }
+];
+
+let category="All";
+let selected=null;
+let orders=[];
+let balance=0;
+let transactions=[];
+
+function money(value){
+ return "UGX "+Number(value).toLocaleString("en-US");
+}
+
+function renderProducts(){
+
+ const container=document.getElementById("products");
+ const search=document.getElementById("search").value.toLowerCase();
+
+ const list=products.filter(p=>{
+  return (category==="All"||p.category===category)&&
+  (p.name+" "+p.model+" "+p.type)
+  .toLowerCase().includes(search);
+ });
+
+ document.getElementById("productCount").textContent=
+ list.length+" Products";
+
+ if(!list.length){
+  container.innerHTML=
+  '<div class="empty">No products found.</div>';
+  return;
+ }
+
+ container.innerHTML=list.map(p=>{
+
+  const index=products.indexOf(p);
+
+  let features="";
+
+  if(p.category==="A-Series"){
+   features=`
+    <div class="features">
+     <div class="feature">
+      <small>PACKAGE AMOUNT</small>
+      <strong>${money(p.investment)}</strong>
+     </div>
+     <div class="feature">
+      <small>PROPOSED DAILY REWARD</small>
+      <strong>${money(p.daily)}</strong>
+     </div>
+     <div class="feature">
+      <small>DURATION</small>
+      <strong>${p.days} Days</strong>
+     </div>
+     <div class="feature">
+      <small>INDICATIVE TOTAL REWARDS</small>
+      <strong>${money(p.daily*p.days)}</strong>
+     </div>
+    </div>
+    <p class="disclaimer">
+     Proposed package figures only. Rewards are not guaranteed.
+     Confirm the legal terms, business model and payout conditions
+     before accepting customer funds.
+    </p>
+   `;
+  }else{
+   features=`
+    <div class="features">
+     <div class="feature">
+      <small>VEHICLE SERIES</small>
+      <strong>${p.category}</strong>
+     </div>
+     <div class="feature">
+      <small>MODEL TYPE</small>
+      <strong>${p.type}</strong>
+     </div>
+    </div>
+   `;
+  }
+
+  return `
+   <article class="product">
+
+    <div class="car-photo">
+     <img src="${p.image}"
+      alt="${p.name}"
+      onerror="this.onerror=null;this.style.display='none';
+      this.parentElement.innerHTML=
+      '<div style=&quot;color:#ffffd5;text-align:center;padding:85px 10px;font-size:13px&quot;>ADD VEHICLE PHOTO</div>'">
+    </div>
+
+    <div class="labels">
+     <div class="model">${p.model}</div>
+     <div class="series">${p.category}</div>
+    </div>
+
+    <h3>${p.name}</h3>
+    <p class="description">${p.type}</p>
+
+    ${features}
+
+    <button class="order" onclick="openOrder(${index})">
+     ${p.category==="A-Series"?"VIEW PACKAGE":"ENQUIRE NOW"}
+    </button>
+
+   </article>
+  `;
+ }).join("");
+}
+
+function filterCategory(value,button){
+
+ category=value;
+
+ document.querySelectorAll(".categories button")
+ .forEach(b=>b.classList.remove("active"));
+
+ if(button){
+  button.classList.add("active");
+ }else{
+  document.querySelectorAll(".categories button")
+  .forEach(b=>{
+   if(
+    (value==="All"&&b.textContent==="All")||
+    (value==="A-Series"&&b.textContent==="A-Series")||
+    (value==="Golf"&&b.textContent==="Golf Series")||
+    (value==="Street"&&b.textContent==="Street Series")||
+    (value==="OFF-X"&&b.textContent==="OFF-X Series")
+   )b.classList.add("active");
+  });
+ }
+
+ document.getElementById("search").value="";
+ renderProducts();
+}
+
+function go(id,button){
+
+ document.querySelectorAll(".page")
+ .forEach(p=>p.classList.remove("active"));
+
+ document.getElementById(id).classList.add("active");
+
+ document.querySelectorAll(".nav button")
+ .forEach(b=>b.classList.remove("active"));
+
+ if(button){
+  button.classList.add("active");
+ }else{
+  const indexes={
+   home:0,product:1,message:2,wallet:3,my:4
+  };
+  document.querySelectorAll(".nav button")
+  [indexes[id]].classList.add("active");
+ }
+
+ window.scrollTo(0,0);
+}
+
+function openOrder(index){
+
+ selected=products[index];
+
+ let details="";
+
+ if(selected.category==="A-Series"){
+  details=`
+   <div class="panel">
+    <strong>${selected.name}</strong>
+    <p>Package: ${selected.model}</p>
+    <p>Amount: ${money(selected.investment)}</p>
+    <p>Proposed daily reward: ${money(selected.daily)}</p>
+    <p>Duration: ${selected.days} days</p>
+   </div>
+  `;
+ }else{
+  details=`
+   <div class="panel">
+    <strong>${selected.name}</strong>
+    <p>Model: ${selected.model}</p>
+    <p>Series: ${selected.category}</p>
+    <p>Price: Contact for quotation</p>
+   </div>
+  `;
+ }
+
+ document.getElementById("orderDetails").innerHTML=details;
+ document.getElementById("orderModal").classList.add("show");
+}
+
+function closeOrder(){
+ document.getElementById("orderModal").classList.remove("show");
+}
+
+function submitOrder(){
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const location=document.getElementById("customerLocation").value.trim();
+
+ if(!name||!phone||!location){
+  showNotice("Please complete all order details.");
+  return;
+ }
+
+ orders.push({
+  name:selected.name,
+  model:selected.model,
+  customer:name,
+  phone:phone,
+  location:location
+ });
+
+ document.getElementById("headerOrders").textContent=
+ orders.length+" Orders";
+
+ document.getElementById("myOrders").innerHTML=
+ orders.map(o=>`
+  <div class="panel">
+   <strong>${o.name}</strong>
+   <p>${o.model}</p>
+   <p>${o.customer} - ${o.phone}</p>
+   <p>${o.location}</p>
+  </div>
+ `).join("");
+
+ closeOrder();
+ showNotice("Enquiry recorded on this device. Backend not connected.");
+}
+
+/* DEMONSTRATION WALLET ONLY */
+
+function deposit(){
+ const amount=Number(document.getElementById("depositAmount").value);
+ const method=document.getElementById("depositMethod").value;
+
+ if(!amount||amount<=0||!method){
+  showNotice("Enter a valid amount and payment method.");
+  return;
+ }
+
+ showNotice("Payment provider and secure backend are not connected.");
+}
+
+function withdraw(){
+
+ const amount=Number(document.getElementById("withdrawAmount").value);
+ const phone=document.getElementById("withdrawPhone").value.trim();
+
+ if(!amount||amount<=0||!phone){
+  showNotice("Enter an amount and mobile money number.");
+  return;
+ }
+
+ showNotice("Withdrawal backend is not connected.");
+}
+
+function showNotice(message){
+
+ const el=document.getElementById("notice");
+ el.textContent=message;
+ el.classList.add("show");
+
+ setTimeout(()=>{
+  el.classList.remove("show");
+ },3500);
+}
+
+renderProducts();
+
+</script>
+</body>
+</html>
+
