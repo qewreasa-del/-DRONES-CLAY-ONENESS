@@ -546,161 +546,38 @@ main{padding:13px;max-width:750px;margin:auto}
   All 19 cards have separate image filenames.
 */
 
-const products=[
 
- // A-SERIES PACKAGES
- {
-  name:"GARIA A-Series A1",
-  model:"A1",
-  category:"A-Series",
-  type:"Package 1",
-  image:"images/garia-a1.jpg",
-  investment:5000,
-  daily:500,
-  days:3
- },
- {
-  name:"GARIA A-Series A2",
-  model:"A2",
-  category:"A-Series",
-  type:"Package 2",
-  image:"images/garia-a2.jpg",
-  investment:7000,
-  daily:900,
-  days:7
- },
- {
-  name:"GARIA A-Series A3",
-  model:"A3",
-  category:"A-Series",
-  type:"Package 3",
-  image:"images/garia-a3.jpg",
-  investment:30000,
-  daily:2200,
-  days:15
- },
- {
-  name:"GARIA A-Series A4",
-  model:"A4",
-  category:"A-Series",
-  type:"Package 4",
-  image:"images/garia-a4.jpg",
-  investment:50000,
-  daily:3200,
-  days:30
- },
+const GALLERY = "https://www.garia.com/assets/Download-gallery-images/";
+
+const products = [
+ // A-SERIES
+ {name:"GARIA A-Series A1",model:"A1",category:"A-Series",type:"Package 1",image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsIngiLDEwXQ/RB-20240728-9324-Edit.jpg",investment:5000,daily:500,days:3},
+ {name:"GARIA A-Series A2",model:"A2",category:"A-Series",type:"Package 2",image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20240728-9325-Edit.jpg",investment:7000,daily:900,days:7},
+ {name:"GARIA A-Series A3",model:"A3",category:"A-Series",type:"Package 3",image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20240728-9332-Edit.jpg",investment:30000,daily:2200,days:15},
+ {name:"GARIA A-Series A4",model:"A4",category:"A-Series",type:"Package 4",image:"https://www.garia.com/download-gallery/garia-street-legal-2022/assets/Download-gallery-images/garia-street-legal-2022/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/garia-street-legal-20211013-0001.jpg",investment:50000,daily:3200,days:30},
 
  // GOLF SERIES
- {
-  name:"GARIA Golf Classic",
-  model:"G-1",
-  category:"Golf",
-  type:"Classic Golf",
-  image:"images/garia-golf-1.jpg"
- },
- {
-  name:"GARIA Golf Premium",
-  model:"G-2",
-  category:"Golf",
-  type:"Premium Golf",
-  image:"images/garia-golf-2.jpg"
- },
- {
-  name:"GARIA Golf Elite",
-  model:"G-3",
-  category:"Golf",
-  type:"Elite Golf",
-  image:"images/garia-golf-3.jpg"
- },
- {
-  name:"GARIA Golf Signature",
-  model:"G-4",
-  category:"Golf",
-  type:"Signature Golf",
-  image:"images/garia-golf-4.jpg"
- },
- {
-  name:"GARIA Golf Royal",
-  model:"G-5",
-  category:"Golf",
-  type:"Royal Golf",
-  image:"images/garia-golf-5.jpg"
- },
+ {name:"GARIA Golf Classic",model:"G-1",category:"Golf",type:"Classic Golf",price:250000,image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsIngiLDEwXQ/RB-20240728-9324-Edit.jpg"},
+ {name:"GARIA Golf Premium",model:"G-2",category:"Golf",type:"Premium Golf",price:500000,image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20240728-9325-Edit.jpg"},
+ {name:"GARIA Golf Elite",model:"G-3",category:"Golf",type:"Elite Golf",price:750000,image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20240728-9332-Edit.jpg"},
+ {name:"GARIA Golf Signature",model:"G-4",category:"Golf",type:"Signature Golf",price:1000000,image:"https://www.garia.com/download-gallery/garia-street-legal-2022/assets/Download-gallery-images/garia-street-legal-2022/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/garia-street-legal-20211013-0005.jpg"},
+ {name:"GARIA Golf Royal",model:"G-5",category:"Golf",type:"Royal Golf",price:1500000,image:"https://www.garia.com/download-gallery/garia-street-legal-2022/assets/Download-gallery-images/garia-street-legal-2022/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/garia-street-legal-20211013-0009.jpg"},
 
  // STREET SERIES
- {
-  name:"GARIA Street Classic",
-  model:"S-1",
-  category:"Street",
-  type:"Street Legal",
-  image:"images/garia-street-1.jpg"
- },
- {
-  name:"GARIA Street Premium",
-  model:"S-2",
-  category:"Street",
-  type:"Street Premium",
-  image:"images/garia-street-2.jpg"
- },
- {
-  name:"GARIA Street Luxury",
-  model:"S-3",
-  category:"Street",
-  type:"Luxury Street",
-  image:"images/garia-street-3.jpg"
- },
- {
-  name:"GARIA Street Sport",
-  model:"S-4",
-  category:"Street",
-  type:"Sport Street",
-  image:"images/garia-street-4.jpg"
- },
- {
-  name:"GARIA Street Elite",
-  model:"S-5",
-  category:"Street",
-  type:"Elite Street",
-  image:"images/garia-street-5.jpg"
- },
+ {name:"GARIA Street Classic",model:"S-1",category:"Street",type:"Street Legal",price:750000,image:"https://www.garia.com/download-gallery/garia-street-legal-2022/assets/Download-gallery-images/garia-street-legal-2022/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/garia-street-legal-20211013-0116.jpg"},
+ {name:"GARIA Street Premium",model:"S-2",category:"Street",type:"Street Premium",price:1000000,image:"https://www.garia.com/download-gallery/garia-street-legal-2022/assets/Download-gallery-images/garia-street-legal-2022/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/garia-street-legal-20211013-0133.jpg"},
+ {name:"GARIA Street Luxury",model:"S-3",category:"Street",type:"Luxury Street",price:1500000,image:"https://www.garia.com/download-gallery/garia-street-legal-2022/assets/Download-gallery-images/garia-street-legal-2022/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/garia-street-legal-20211013-0152.jpg"},
+ {name:"GARIA Street Sport",model:"S-4",category:"Street",type:"Sport Street",price:2000000,image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20240728-9327-Edit.jpg"},
+ {name:"GARIA Street Elite",model:"S-5",category:"Street",type:"Elite Street",price:2500000,image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20240728-9329-Edit.jpg"},
 
  // OFF-X SERIES
- {
-  name:"GARIA OFF-X Explorer",
-  model:"X-1",
-  category:"OFF-X",
-  type:"Explorer",
-  image:"images/garia-offx-1.jpg"
- },
- {
-  name:"GARIA OFF-X Adventure",
-  model:"X-2",
-  category:"OFF-X",
-  type:"Adventure",
-  image:"images/garia-offx-2.jpg"
- },
- {
-  name:"GARIA OFF-X Sport",
-  model:"X-3",
-  category:"OFF-X",
-  type:"Sport Edition",
-  image:"images/garia-offx-3.jpg"
- },
- {
-  name:"GARIA OFF-X Premium",
-  model:"X-4",
-  category:"OFF-X",
-  type:"Premium Edition",
-  image:"images/garia-offx-4.jpg"
- },
- {
-  name:"GARIA OFF-X Elite",
-  model:"X-5",
-  category:"OFF-X",
-  type:"Elite Edition",
-  image:"images/garia-offx-5.jpg"
- }
+ {name:"GARIA OFF-X Explorer",model:"X-1",category:"OFF-X",type:"Explorer",price:1500000,image:GALLERY+"Off-X/_resampled/CroppedFocusedImageWzYwMCw0MDAsMF0/Garia-OFF-X-Launch-Edition-front.jpg"},
+ {name:"GARIA OFF-X Adventure",model:"X-2",category:"OFF-X",type:"Adventure",price:2000000,image:GALLERY+"Off-X/_resampled/CroppedFocusedImageWzYwMCw0MDAsZmFsc2UsMF0/2020-05-05-Garia-Offroad-Tisvilde-Kasper-0009-copy.jpg"},
+ {name:"GARIA OFF-X Sport",model:"X-3",category:"OFF-X",type:"Sport Edition",price:3000000,image:GALLERY+"Off-X/_resampled/CroppedFocusedImageWzYwMCw0MDAsZmFsc2UsMF0/2020-05-05-Garia-Offroad-Tisvilde-Kasper-0023-copy.jpg"},
+ {name:"GARIA OFF-X Premium",model:"X-4",category:"OFF-X",type:"Premium Edition",price:4000000,image:GALLERY+"Off-X/_resampled/CroppedFocusedImageWzYwMCw0MDAsZmFsc2UsMF0/2020-05-05-Garia-Offroad-Tisvilde-Kasper-0037-copy.jpg"},
+ {name:"GARIA OFF-X Elite",model:"X-5",category:"OFF-X",type:"Elite Edition",price:5000000,image:GALLERY+"Off-X/_resampled/CroppedFocusedImageWzYwMCw0MDAsZmFsc2UsMF0/2020-05-05-Garia-Offroad-Tisvilde-Kasper-0051-copy.jpg"}
 ];
+
 
 let category="All";
 let selected=null;
@@ -712,6 +589,7 @@ function money(value){
  return "UGX "+Number(value).toLocaleString("en-US");
 }
 
+
 function renderProducts(){
 
  const container=document.getElementById("products");
@@ -719,21 +597,17 @@ function renderProducts(){
 
  const list=products.filter(p=>{
   return (category==="All"||p.category===category)&&
-  (p.name+" "+p.model+" "+p.type)
-  .toLowerCase().includes(search);
+  (p.name+" "+p.model+" "+p.type).toLowerCase().includes(search);
  });
 
- document.getElementById("productCount").textContent=
- list.length+" Products";
+ document.getElementById("productCount").textContent=list.length+" Products";
 
  if(!list.length){
-  container.innerHTML=
-  '<div class="empty">No products found.</div>';
+  container.innerHTML='<div class="empty">No products found.</div>';
   return;
  }
 
  container.innerHTML=list.map(p=>{
-
   const index=products.indexOf(p);
 
   let features="";
@@ -746,7 +620,7 @@ function renderProducts(){
       <strong>${money(p.investment)}</strong>
      </div>
      <div class="feature">
-      <small>PROPOSED DAILY REWARD</small>
+      <small>DAILY REWARD PROPOSAL</small>
       <strong>${money(p.daily)}</strong>
      </div>
      <div class="feature">
@@ -754,26 +628,22 @@ function renderProducts(){
       <strong>${p.days} Days</strong>
      </div>
      <div class="feature">
-      <small>INDICATIVE TOTAL REWARDS</small>
+      <small>TOTAL PROPOSED REWARDS</small>
       <strong>${money(p.daily*p.days)}</strong>
      </div>
     </div>
-    <p class="disclaimer">
-     Proposed package figures only. Rewards are not guaranteed.
-     Confirm the legal terms, business model and payout conditions
-     before accepting customer funds.
-    </p>
+    <p class="disclaimer">Proposed rewards are subject to verified terms and are not guaranteed.</p>
    `;
   }else{
    features=`
     <div class="features">
      <div class="feature">
-      <small>VEHICLE SERIES</small>
-      <strong>${p.category}</strong>
+      <small>PRODUCT PRICE</small>
+      <strong>${money(p.price)}</strong>
      </div>
      <div class="feature">
-      <small>MODEL TYPE</small>
-      <strong>${p.type}</strong>
+      <small>COLLECTION</small>
+      <strong>${p.category}</strong>
      </div>
     </div>
    `;
@@ -781,13 +651,10 @@ function renderProducts(){
 
   return `
    <article class="product">
-
     <div class="car-photo">
-     <img src="${p.image}"
-      alt="${p.name}"
-      onerror="this.onerror=null;this.style.display='none';
-      this.parentElement.innerHTML=
-      '<div style=&quot;color:#ffffd5;text-align:center;padding:85px 10px;font-size:13px&quot;>ADD VEHICLE PHOTO</div>'">
+     <img src="${p.image}" alt="${p.name}"
+      loading="lazy"
+      onerror="this.onerror=null;this.alt='GARIA photo unavailable'">
     </div>
 
     <div class="labels">
@@ -801,13 +668,13 @@ function renderProducts(){
     ${features}
 
     <button class="order" onclick="openOrder(${index})">
-     ${p.category==="A-Series"?"VIEW PACKAGE":"ENQUIRE NOW"}
+     ORDER NOW
     </button>
-
    </article>
   `;
  }).join("");
 }
+
 
 function filterCategory(value,button){
 
@@ -858,6 +725,7 @@ function go(id,button){
  window.scrollTo(0,0);
 }
 
+
 function openOrder(index){
 
  selected=products[index];
@@ -872,22 +740,21 @@ function openOrder(index){
     <p>Amount: ${money(selected.investment)}</p>
     <p>Proposed daily reward: ${money(selected.daily)}</p>
     <p>Duration: ${selected.days} days</p>
-   </div>
-  `;
+   </div>`;
  }else{
   details=`
    <div class="panel">
     <strong>${selected.name}</strong>
     <p>Model: ${selected.model}</p>
     <p>Series: ${selected.category}</p>
-    <p>Price: Contact for quotation</p>
-   </div>
-  `;
+    <h2>${money(selected.price)}</h2>
+   </div>`;
  }
 
  document.getElementById("orderDetails").innerHTML=details;
  document.getElementById("orderModal").classList.add("show");
 }
+
 
 function closeOrder(){
  document.getElementById("orderModal").classList.remove("show");
