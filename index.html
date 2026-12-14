@@ -557,11 +557,25 @@ const products = [
  {name:"GARIA A-Series A4",model:"A4",category:"A-Series",type:"Package 4",image:"https://www.garia.com/download-gallery/garia-street-legal-2022/assets/Download-gallery-images/garia-street-legal-2022/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/garia-street-legal-20211013-0001.jpg",investment:50000,daily:3200,days:30},
 
  // GOLF SERIES
- {name:"GARIA Golf Classic",model:"G-1",category:"Golf",type:"Classic Golf",price:250000,image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsIngiLDEwXQ/RB-20240728-9324-Edit.jpg"},
- {name:"GARIA Golf Premium",model:"G-2",category:"Golf",type:"Premium Golf",price:500000,image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20240728-9325-Edit.jpg"},
- {name:"GARIA Golf Elite",model:"G-3",category:"Golf",type:"Elite Golf",price:750000,image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20240728-9332-Edit.jpg"},
- {name:"GARIA Golf Signature",model:"G-4",category:"Golf",type:"Signature Golf",price:1000000,image:"https://www.garia.com/download-gallery/garia-street-legal-2022/assets/Download-gallery-images/garia-street-legal-2022/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/garia-street-legal-20211013-0005.jpg"},
- {name:"GARIA Golf Royal",model:"G-5",category:"Golf",type:"Royal Golf",price:1500000,image:"https://www.garia.com/download-gallery/garia-street-legal-2022/assets/Download-gallery-images/garia-street-legal-2022/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/garia-street-legal-20211013-0009.jpg"},
+{name:"GARIA Golf Classic",model:"G-1",category:"Golf",type:"Classic Golf",
+ price:5000,dailyReward:500,duration:3,
+ image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsIngiLDEwXQ/RB-20240728-9324-Edit.jpg"},
+
+{name:"GARIA Golf Comfort",model:"G-2",category:"Golf",type:"Comfort Golf",
+ price:25000,dailyReward:1500,duration:7,
+ image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20240728-9325-Edit.jpg"},
+
+{name:"GARIA Golf Premium",model:"G-3",category:"Golf",type:"Premium Golf",
+ price:50000,dailyReward:2500,duration:15,
+ image:GALLERY+"Golf-Italy/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/RB-20240728-9332-Edit.jpg"},
+
+{name:"GARIA Golf Luxury",model:"G-4",category:"Golf",type:"Luxury Golf",
+ price:100000,dailyReward:5000,duration:20,
+ image:"https://www.garia.com/download-gallery/garia-street-legal-2022/assets/Download-gallery-images/garia-street-legal-2022/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/garia-street-legal-20211013-0005.jpg"},
+
+{name:"GARIA Golf Royal",model:"G-5",category:"Golf",type:"Royal Golf",
+ price:250000,dailyReward:10000,duration:30,
+ image:"https://www.garia.com/download-gallery/garia-street-legal-2022/assets/Download-gallery-images/garia-street-legal-2022/_resampled/CroppedFocusedImageWzYwMCw0MDAsInkiLDBd/garia-street-legal-20211013-0009.jpg"},
 
  // STREET SERIES
 {name:"GARIA Street Classic",model:"S-1",category:"Street",type:"Street Legal",
@@ -604,6 +618,9 @@ const products = [
 {name:"GARIA OFF-X Elite",model:"X-5",category:"OFF-X",type:"Elite Edition",
  price:5000000,dailyReward:200000,duration:30,
  image:GALLERY+"Off-X/_resampled/CroppedFocusedImageWzYwMCw0MDAsZmFsc2UsMF0/2020-05-05-Garia-Offroad-Tisvilde-Kasper-0051-copy.jpg"}
+ ];
+
+let category="All";
 
 
 let category="All";
@@ -756,26 +773,34 @@ function openOrder(index){
 
  selected=products[index];
 
- let details="";
+ const amount=selected.category==="A-Series"
+  ?selected.investment:selected.price;
 
- if(selected.category==="A-Series"){
-  details=`
-   <div class="panel">
-    <strong>${selected.name}</strong>
-    <p>Package: ${selected.model}</p>
-    <p>Amount: ${money(selected.investment)}</p>
-    <p>Proposed daily reward: ${money(selected.daily)}</p>
-    <p>Duration: ${selected.days} days</p>
-   </div>`;
- }else{
-  details=`
-   <div class="panel">
-    <strong>${selected.name}</strong>
-    <p>Model: ${selected.model}</p>
-    <p>Series: ${selected.category}</p>
-    <h2>${money(selected.price)}</h2>
-   </div>`;
- }
+ const daily=selected.category==="A-Series"
+  ?selected.daily:selected.dailyReward;
+
+ const days=selected.category==="A-Series"
+  ?selected.days:selected.duration;
+
+ const total=daily*days;
+
+ const details=`
+  <div class="panel">
+   <strong>${selected.name}</strong>
+   <p>Model: ${selected.model}</p>
+   <p>Series: ${selected.category}</p>
+
+   <p>PACKAGE AMOUNT: <strong>${money(amount)}</strong></p>
+   <p>DAILY REWARD PROPOSAL: <strong>${money(daily)}</strong></p>
+   <p>DURATION: <strong>${days} Days</strong></p>
+   <p>TOTAL PROPOSED REWARDS: <strong>${money(total)}</strong></p>
+
+   <p class="disclaimer">
+    Rewards are proposals subject to verified terms.
+    They are not guaranteed.
+   </p>
+  </div>
+ `;
 
  document.getElementById("orderDetails").innerHTML=details;
  document.getElementById("orderModal").classList.add("show");
