@@ -657,150 +657,566 @@ main{padding:13px;max-width:750px;margin:auto}
  .slider-content h2{font-size:25px}
  .slider-content{left:17px;right:17px}
 }
+ /* ==================================
+   GARIA NEW LUXURY HOME DESIGN
+================================== */
+
+body{
+ background:#f5f4ec;
+}
+
+.site-header{
+ background:#252b17;
+ padding:17px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.brand-mark{
+ width:43px;
+ height:43px;
+ border:1px solid #c6b76c;
+ display:grid;
+ place-items:center;
+ color:#e7d38b;
+ font-family:Georgia,serif;
+ font-size:27px;
+}
+
+.brand-name{
+ font-family:Georgia,serif;
+ font-size:24px;
+ letter-spacing:5px;
+ font-weight:bold;
+ color:white;
+}
+
+.brand small{
+ color:#c6b76c;
+ font-size:8px;
+ letter-spacing:2px;
+}
+
+.header-profile{
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ border:1px solid #a99c60;
+ background:#ffffff12;
+ color:#e7d38b;
+ font-size:20px;
+}
+
+#home{
+ padding:0 0 20px;
+}
+
+.home-welcome{
+ padding:26px 19px 23px;
+ background:#252b17;
+ color:white;
+}
+
+.home-welcome small,
+.home-section-title small{
+ color:#a99c60;
+ letter-spacing:2px;
+ font-size:9px;
+ font-weight:bold;
+}
+
+.home-welcome h1{
+ font-family:Georgia,serif;
+ font-size:32px;
+ line-height:1.2;
+ margin:13px 0;
+ max-width:330px;
+}
+
+.home-welcome h1 span{
+ color:#d6c47e;
+}
+
+.home-welcome p{
+ font-size:12px;
+ line-height:1.7;
+ color:#d6d7c9;
+ max-width:300px;
+}
+
+/* Main featured banner */
+
+.showcase{
+ height:350px;
+ position:relative;
+ overflow:hidden;
+ background:#424a2c;
+}
+
+.showcase img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+
+.showcase-overlay{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(
+  0deg,
+  #151a10ed 0%,
+  #151a1070 48%,
+  transparent 100%
+ );
+}
+
+.showcase-content{
+ position:absolute;
+ bottom:27px;
+ left:20px;
+ right:20px;
+ color:white;
+}
+
+.showcase-content span{
+ color:#e6d48b;
+ font-size:9px;
+ letter-spacing:2px;
+ font-weight:bold;
+}
+
+.showcase-content h2{
+ font-family:Georgia,serif;
+ font-size:27px;
+ margin:12px 0 7px;
+}
+
+.showcase-content p{
+ font-size:12px;
+ line-height:1.6;
+ max-width:290px;
+ color:#eeeeDF;
+}
+
+.showcase-content button{
+ background:#d9c47a;
+ color:#292e1b;
+ border:0;
+ padding:13px 18px;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:1px;
+ margin-top:8px;
+}
+
+/* Section headings */
+
+.home-section-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:27px 17px 15px;
+}
+
+.home-section-title h2{
+ margin:6px 0 0;
+ font-family:Georgia,serif;
+ font-size:21px;
+ color:#303820;
+}
+
+.home-section-title button{
+ background:none;
+ border:0;
+ color:#6b713f;
+ font-size:11px;
+ font-weight:bold;
+}
+
+/* Account overview */
+
+.account-overview{
+ margin:0 15px;
+ background:#303820;
+ border-radius:13px;
+ padding:19px;
+ color:white;
+ display:grid;
+ grid-template-columns:1.2fr 1fr;
+ gap:12px;
+}
+
+.account-balance small,
+.account-mini small{
+ color:#d0cc9d;
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+.account-balance strong{
+ display:block;
+ font-size:21px;
+ margin:12px 0;
+}
+
+.account-balance span{
+ font-size:8px;
+ letter-spacing:2px;
+ color:#d9c47a;
+}
+
+.account-mini{
+ display:flex;
+ flex-direction:column;
+ justify-content:space-around;
+ border-left:1px solid #ffffff30;
+ padding-left:15px;
+ gap:14px;
+}
+
+.account-mini strong{
+ display:block;
+ margin-top:6px;
+ font-size:20px;
+}
+
+/* Collection grid */
+
+.collection-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:11px;
+ padding:0 14px;
+}
+
+.collection-card{
+ position:relative;
+ height:190px;
+ overflow:hidden;
+ background:#414817;
+ border-radius:11px;
+ cursor:pointer;
+}
+
+.collection-card img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:transform .4s;
+}
+
+.collection-card:active img{
+ transform:scale(1.05);
+}
+
+.collection-overlay{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(
+  0deg,
+  #14190fe8,
+  transparent 85%
+ );
+}
+
+.collection-info{
+ position:absolute;
+ bottom:13px;
+ left:12px;
+ right:8px;
+ color:white;
+}
+
+.collection-info small{
+ color:#e2d28c;
+ font-size:8px;
+ letter-spacing:1px;
+}
+
+.collection-info h3{
+ font-family:Georgia,serif;
+ font-size:16px;
+ margin:7px 0;
+}
+
+.collection-info span{
+ font-size:8px;
+ letter-spacing:1px;
+}
+
+/* Featured vehicle cards */
+
+.featured-list{
+ display:flex;
+ flex-direction:column;
+ gap:14px;
+ padding:0 14px;
+}
+
+.home-vehicle{
+ background:white;
+ border-radius:12px;
+ overflow:hidden;
+ border:1px solid #e7e4d5;
+ box-shadow:0 4px 14px #2025150c;
+}
+
+.home-vehicle img{
+ width:100%;
+ height:205px;
+ object-fit:cover;
+ display:block;
+ background:#e5e4d5;
+}
+
+.home-vehicle-info{
+ padding:15px;
+}
+
+.home-vehicle-info small{
+ color:#8a875c;
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+.home-vehicle-info h3{
+ margin:8px 0;
+ color:#303820;
+ font-family:Georgia,serif;
+ font-size:19px;
+}
+
+.home-vehicle-info p{
+ font-size:11px;
+ color:#858574;
+}
+
+.home-vehicle-price{
+ font-weight:bold;
+ color:#414817;
+ font-size:16px;
+ margin:12px 0;
+}
+
+.home-order{
+ width:100%;
+ padding:14px;
+ background:#303820;
+ border:0;
+ color:#e7d38b;
+ font-weight:bold;
+ letter-spacing:1px;
+ border-radius:6px;
+}
+
+.home-footer{
+ margin-top:30px;
+ padding:28px 15px;
+ background:#252b17;
+ color:white;
+ text-align:center;
+}
+
+.footer-logo{
+ font-family:Georgia,serif;
+ font-size:29px;
+ letter-spacing:6px;
+ color:#e7d38b;
+}
+
+.home-footer p{
+ font-size:11px;
+ color:#e0e0d1;
+}
+
+.home-footer small{
+ font-size:8px;
+ letter-spacing:2px;
+ color:#c5b778;
+}
+
+/* Bottom navigation */
+
+.nav{
+ background:#252b17;
+ border-top:1px solid #555b3b;
+ box-shadow:0 -5px 20px #0002;
+}
+
+.nav button{
+ color:#b7b9a7;
+}
+
+.nav button.active{
+ color:#e7d38b;
+}
+
+.nav button.active span{
+ color:#e7d38b;
+}
+
+@media(max-width:380px){
+ .home-welcome h1{font-size:28px}
+ .showcase{height:320px}
+ .collection-card{height:165px}
+ .collection-info h3{font-size:14px}
+ .home-vehicle img{height:180px}
+}
 
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="top">
-  <div class="logo">
-   GARIA
+<header class="site-header">
+ <div class="brand">
+  <div class="brand-mark">G</div>
+  <div>
+   <div class="brand-name">GARIA</div>
    <small>LUXURY COLLECTION</small>
   </div>
-  <div class="avatar">♙</div>
  </div>
-
- <div class="welcome">
-  <h3>Welcome to GARIA</h3>
-  <p>Experience luxury. Discover your perfect drive.</p>
- </div>
-
- <div class="stats">
-  <div class="stat">
-   <small>AVAILABLE BALANCE</small>
-   <strong id="headerBalance">UGX 0</strong>
-  </div>
-  <div class="stat">
-   <small>MY ORDERS</small>
-   <strong id="headerOrders">0 Orders</strong>
-  </div>
- </div>
+ <button class="header-profile" onclick="go('my')">♙</button>
 </header>
 
 <main>
 
 
-<!-- HOME -->
-<section class="page" id="home">
+<!-- NEW GARIA HOME -->
+<section class="page active" id="home">
 
- <div class="home-slider">
+ <!-- Luxury welcome -->
+ <div class="home-welcome">
+  <small>THE ART OF PREMIUM DRIVING</small>
+  <h1>Discover a world of <span>GARIA.</span></h1>
+  <p>Exceptional design. Premium comfort. Unforgettable journeys.</p>
+ </div>
 
-  <img id="heroSlideImage" src="" alt="GARIA luxury golf car">
+ <!-- Featured vehicle banner -->
+ <div class="showcase" id="homeShowcase">
+  <img id="showcaseImage" src="" alt="Featured GARIA golf car">
+  <div class="showcase-overlay"></div>
 
-  <div class="slider-shade"></div>
-
-  <div class="slider-arrow">
-   <button onclick="changeHeroSlide(-1)">‹</button>
-   <button onclick="changeHeroSlide(1)">›</button>
-  </div>
-
-  <div class="slider-content">
-   <small id="heroSlideLabel">THE GARIA COLLECTION</small>
-   <h2 id="heroSlideTitle">DISCOVER GARIA</h2>
-   <p id="heroSlideDescription">
-    Discover luxury in every drive.
+  <div class="showcase-content">
+   <span>FEATURED COLLECTION</span>
+   <h2 id="showcaseTitle">GARIA GOLF SERIES</h2>
+   <p id="showcaseDescription">
+    Redefine your drive with exceptional comfort and style.
    </p>
-   <button onclick="exploreHeroSeries()">EXPLORE NOW →</button>
-  </div>
-
-  <div class="slider-dots" id="heroDots"></div>
- </div>
-
- <div class="heading">
-  <h3>ALL SERIES</h3>
-  <small>Explore GARIA</small>
- </div>
-
- <div class="series-marquee">
-  <div class="series-track">
-
-   <button onclick="openHeroCategory('A-Series')">
-    A-SERIES →
-   </button>
-   <button onclick="openHeroCategory('Golf')">
-    GOLF SERIES →
-   </button>
-   <button onclick="openHeroCategory('Street')">
-    STREET SERIES →
-   </button>
-   <button onclick="openHeroCategory('OFF-X')">
-    OFF-X SERIES →
-   </button>
-
-   <button onclick="openHeroCategory('A-Series')">
-    A-SERIES →
-   </button>
-   <button onclick="openHeroCategory('Golf')">
-    GOLF SERIES →
-   </button>
-   <button onclick="openHeroCategory('Street')">
-    STREET SERIES →
-   </button>
-   <button onclick="openHeroCategory('OFF-X')">
-    OFF-X SERIES →
-   </button>
-
+   <button onclick="go('product')">EXPLORE COLLECTION →</button>
   </div>
  </div>
 
- <div class="heading">
-  <h3>OUR COLLECTIONS</h3>
-  <small>Premium GARIA models</small>
+ <!-- Account overview -->
+ <div class="home-section-title">
+  <div>
+   <small>YOUR GARIA ACCOUNT</small>
+   <h2>Account Overview</h2>
+  </div>
+  <button onclick="go('wallet')">Wallet →</button>
  </div>
 
- <div class="panel">
-  <h3>GARIA A-Series</h3>
-  <p>Discover the A-Series collection.</p>
-  <button class="primary"
-   onclick="openHeroCategory('A-Series')">
-   EXPLORE A-SERIES
-  </button>
+ <div class="account-overview">
+  <div class="account-balance">
+   <small>AVAILABLE BALANCE</small>
+   <strong id="homeBalance">UGX 0</strong>
+   <span>YOUR WALLET</span>
+  </div>
+  <div class="account-mini">
+   <div>
+    <small>MY ORDERS</small>
+    <strong id="homeOrders">0</strong>
+   </div>
+   <div>
+    <small>COLLECTIONS</small>
+    <strong>04</strong>
+   </div>
+  </div>
  </div>
 
- <div class="panel">
-  <h3>GARIA Golf Series</h3>
-  <p>Explore our Golf collection.</p>
-  <button class="primary"
-   onclick="openHeroCategory('Golf')">
-   EXPLORE GOLF SERIES
-  </button>
+ <!-- Collections -->
+ <div class="home-section-title">
+  <div>
+   <small>EXPLORE OUR WORLD</small>
+   <h2>Our Collections</h2>
+  </div>
+  <button onclick="go('product')">View all →</button>
  </div>
 
- <div class="panel">
-  <h3>GARIA Street Series</h3>
-  <p>Discover the Street collection.</p>
-  <button class="primary"
-   onclick="openHeroCategory('Street')">
-   EXPLORE STREET SERIES
-  </button>
+ <div class="collection-grid">
+
+  <div class="collection-card" onclick="openHeroCategory('Golf')">
+   <img id="collectionGolf" src="" alt="GARIA Golf car">
+   <div class="collection-overlay"></div>
+   <div class="collection-info">
+    <small>01 / COLLECTION</small>
+    <h3>Explore Golf Cars</h3>
+    <span>DISCOVER MORE →</span>
+   </div>
+  </div>
+
+  <div class="collection-card" onclick="openHeroCategory('A-Series')">
+   <img id="collectionLuxury" src="" alt="GARIA luxury car">
+   <div class="collection-overlay"></div>
+   <div class="collection-info">
+    <small>02 / COLLECTION</small>
+    <h3>Discover Luxury</h3>
+    <span>DISCOVER MORE →</span>
+   </div>
+  </div>
+
+  <div class="collection-card" onclick="openHeroCategory('Street')">
+   <img id="collectionStreet" src="" alt="GARIA Street car">
+   <div class="collection-overlay"></div>
+   <div class="collection-info">
+    <small>03 / COLLECTION</small>
+    <h3>Street Collection</h3>
+    <span>DISCOVER MORE →</span>
+   </div>
+  </div>
+
+  <div class="collection-card" onclick="openHeroCategory('OFF-X')">
+   <img id="collectionOffX" src="" alt="GARIA OFF-X car">
+   <div class="collection-overlay"></div>
+   <div class="collection-info">
+    <small>04 / COLLECTION</small>
+    <h3>OFF-X Collection</h3>
+    <span>DISCOVER MORE →</span>
+   </div>
+  </div>
+
  </div>
 
- <div class="panel">
-  <h3>GARIA OFF-X Series</h3>
-  <p>Discover the OFF-X collection.</p>
-  <button class="primary"
-   onclick="openHeroCategory('OFF-X')">
-   EXPLORE OFF-X
-  </button>
+ <!-- Featured vehicles -->
+ <div class="home-section-title">
+  <div>
+   <small>HANDPICKED FOR YOU</small>
+   <h2>Featured Vehicles</h2>
+  </div>
+  <button onclick="go('product')">All vehicles →</button>
+ </div>
+
+ <div class="featured-list" id="homeFeatured"></div>
+
+ <div class="home-footer">
+  <div class="footer-logo">GARIA</div>
+  <p>Luxury is not just a destination. It's the journey.</p>
+  <small>THE GARIA LUXURY COLLECTION</small>
  </div>
 
 </section>
 
 
 <!-- PRODUCTS -->
-<section class="page active" id="product">
+<section class="page" id="product">
 
  <div class="categories">
   <button class="active" onclick="filterCategory('All',this)">All</button>
@@ -904,7 +1320,7 @@ main{padding:13px;max-width:750px;margin:auto}
 
 <!-- NAVIGATION -->
 <nav class="nav">
- <button onclick="go('home',this)">
+ <button class="active" onclick="go('home',this)">
   <span>⌂</span>Home
  </button>
  <button class="active" onclick="go('product',this)">
@@ -1289,98 +1705,98 @@ function showNotice(message){
 }
 
 
-// GARIA HOME BANNER SLIDES
-
-const heroSlides = [
- {
-  category:"A-Series",
-  label:"GARIA A-SERIES",
-  title:"ELEGANCE IN EVERY DRIVE.",
-  description:"Discover the GARIA A-Series collection."
- },
- {
-  category:"Golf",
-  label:"GARIA GOLF SERIES",
-  title:"REDEFINE YOUR GOLF EXPERIENCE.",
-  description:"Explore premium golf car collections."
- },
- {
-  category:"Street",
-  label:"GARIA STREET SERIES",
-  title:"LUXURY MEETS THE ROAD.",
-  description:"Discover the GARIA Street collection."
- },
- {
-  category:"OFF-X",
-  label:"GARIA OFF-X SERIES",
-  title:"BUILT FOR ADVENTURE.",
-  description:"Explore the GARIA OFF-X collection."
- }
-];
-
-let heroSlideIndex=0;
-
-function showHeroSlide(index){
-
- heroSlideIndex=
-  (index+heroSlides.length)%heroSlides.length;
-
- const slide=heroSlides[heroSlideIndex];
-
- const vehicle=products.find(
-  p=>p.category===slide.category
- );
-
- if(!vehicle)return;
-
- const image=document.getElementById("heroSlideImage");
-
- image.style.opacity="0";
-
- setTimeout(()=>{
-  image.src=vehicle.image;
-  image.alt=vehicle.name;
-  image.style.opacity="1";
- },200);
-
- document.getElementById("heroSlideLabel").textContent=
-  slide.label;
-
- document.getElementById("heroSlideTitle").textContent=
-  slide.title;
-
- document.getElementById("heroSlideDescription").textContent=
-  slide.description;
-
- document.getElementById("heroDots").innerHTML=
-  heroSlides.map((s,i)=>`
-   <button class="${i===heroSlideIndex?'active':''}"
-    onclick="showHeroSlide(${i})"
-    aria-label="Show ${s.label}">
-   </button>
-  `).join("");
-}
-
-function changeHeroSlide(direction){
- showHeroSlide(heroSlideIndex+direction);
-}
-
-function exploreHeroSeries(){
- openHeroCategory(heroSlides[heroSlideIndex].category);
-}
+// ==================================
+// GARIA NEW HOME PAGE
+// ==================================
 
 function openHeroCategory(value){
  filterCategory(value);
  go("product");
 }
 
-// Start banner and automatic rotation
-showHeroSlide(0);
+function renderHomeContent(){
 
-setInterval(()=>{
- showHeroSlide(heroSlideIndex+1);
-},4000);
+ const getProduct=(cat)=>products.find(p=>p.category===cat);
 
+ const golf=getProduct("Golf");
+ const luxury=getProduct("A-Series");
+ const street=getProduct("Street");
+ const offx=getProduct("OFF-X");
+
+ if(golf){
+  document.getElementById("showcaseImage").src=golf.image;
+  document.getElementById("showcaseImage").alt=golf.name;
+  document.getElementById("collectionGolf").src=golf.image;
+ }
+
+ if(luxury){
+  document.getElementById("collectionLuxury").src=luxury.image;
+ }
+
+ if(street){
+  document.getElementById("collectionStreet").src=street.image;
+ }
+
+ if(offx){
+  document.getElementById("collectionOffX").src=offx.image;
+ }
+
+ const featured=[
+  golf,
+  luxury,
+  street,
+  offx
+ ].filter(Boolean);
+
+ document.getElementById("homeFeatured").innerHTML=
+ featured.map(p=>{
+
+  const index=products.indexOf(p);
+
+  const amount=p.category==="A-Series"
+   ?p.investment:p.price;
+
+  return `
+   <article class="home-vehicle">
+    <img src="${p.image}" alt="${p.name}" loading="lazy"
+     onerror="this.onerror=null;this.alt='GARIA image unavailable'">
+
+    <div class="home-vehicle-info">
+     <small>${p.category.toUpperCase()} COLLECTION</small>
+     <h3>${p.name}</h3>
+     <p>${p.model} · ${p.type}</p>
+     <div class="home-vehicle-price">${money(amount)}</div>
+     <button class="home-order" onclick="openOrder(${index})">
+      ORDER NOW →
+     </button>
+    </div>
+   </article>
+  `;
+ }).join("");
+
+ updateHomeAccount();
+}
+
+function updateHomeAccount(){
+
+ document.getElementById("homeBalance").textContent=
+  money(balance);
+
+ document.getElementById("homeOrders").textContent=
+  orders.length;
+
+ document.getElementById("headerOrders").textContent=
+  orders.length+" Orders";
+
+ document.getElementById("headerBalance").textContent=
+  money(balance);
+
+ document.getElementById("walletBalance").textContent=
+  money(balance);
+}
+
+// Start the new Home page
+renderHomeContent();
 renderProducts();
 
 
