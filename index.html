@@ -637,47 +637,43 @@ function renderProducts(){
  container.innerHTML=list.map(p=>{
   const index=products.indexOf(p);
 
-  let features="";
+  const amount=p.category==="A-Series"?p.investment:p.price;
+  const daily=p.category==="A-Series"?p.daily:p.dailyReward;
+  const days=p.category==="A-Series"?p.days:p.duration;
 
-  if(p.category==="A-Series"){
-   features=`
-    <div class="features">
-     <div class="feature">
-      <small>PACKAGE AMOUNT</small>
-      <strong>${money(p.investment)}</strong>
-     </div>
-     <div class="feature">
-      <small>DAILY REWARD PROPOSAL</small>
-      <strong>${money(p.daily)}</strong>
-     </div>
-     <div class="feature">
-      <small>DURATION</small>
-      <strong>${p.days} Days</strong>
-     </div>
-     <div class="feature">
-      <small>TOTAL PROPOSED REWARDS</small>
-      <strong>${money(p.daily*p.days)}</strong>
-     </div>
+  const total=daily*days;
+
+  const features=`
+   <div class="features">
+    <div class="feature">
+     <small>PACKAGE AMOUNT</small>
+     <strong>${money(amount)}</strong>
     </div>
-    <p class="disclaimer">Proposed rewards are subject to verified terms and are not guaranteed.</p>
-   `;
-  }else{
-   features=`
-    <div class="features">
-     <div class="feature">
-      <small>PRODUCT PRICE</small>
-      <strong>${money(p.price)}</strong>
-     </div>
-     <div class="feature">
-      <small>COLLECTION</small>
-      <strong>${p.category}</strong>
-     </div>
+
+    <div class="feature">
+     <small>DAILY REWARD PROPOSAL</small>
+     <strong>${money(daily)}</strong>
     </div>
-   `;
-  }
+
+    <div class="feature">
+     <small>DURATION</small>
+     <strong>${days} Days</strong>
+    </div>
+
+    <div class="feature">
+     <small>TOTAL PROPOSED REWARDS</small>
+     <strong>${money(total)}</strong>
+    </div>
+   </div>
+
+   <p class="disclaimer">
+    Proposed rewards are subject to verified terms and are not guaranteed.
+   </p>
+  `;
 
   return `
    <article class="product">
+
     <div class="car-photo">
      <img src="${p.image}" alt="${p.name}"
       loading="lazy"
@@ -697,10 +693,13 @@ function renderProducts(){
     <button class="order" onclick="openOrder(${index})">
      ORDER NOW
     </button>
+
    </article>
   `;
  }).join("");
 }
+
+
 
 
 function filterCategory(value,button){
