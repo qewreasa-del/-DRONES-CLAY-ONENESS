@@ -184,6 +184,35 @@ button:disabled{opacity:.6;cursor:not-allowed}
 #depositPage3 h3{
   margin-bottom:12px;
 }
+  
+.withdraw-progress{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin:15px 0 22px;
+}
+
+.with-step{
+  text-align:center;
+  padding:10px 3px;
+  border-radius:9px;
+  background:#dce8f5;
+  color:#53677e;
+  font-size:12px;
+  font-weight:800;
+}
+
+.with-step.active{
+  background:linear-gradient(135deg,#ff9b24,#e65a00);
+  color:white;
+}
+
+#withdrawPage1 h3,
+#withdrawPage2 h3,
+#withdrawPage3 h3{
+  margin-bottom:12px;
+}
+
 
 </style>
 </head>
@@ -415,11 +444,99 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </div>
 
 
-<div class="modal" id="withdrawModal"><div class="modal-box"><div class="modal-head"><h3>Withdrawal Request</h3><button class="close-btn" onclick="closeModal('withdrawModal')">×</button></div>
-<label>Amount (UGX)</label><input id="withdrawAmount" type="number" min="1000" step="1" placeholder="Enter amount">
-<label>Payment method</label><select id="withdrawMethod"><option value="MTN">MTN Mobile Money</option><option value="Airtel">Airtel Money</option></select>
-<label>Mobile money number</label><input id="withdrawPhone" type="tel" placeholder="Enter phone number">
-<button class="main-btn orange" id="withdrawSubmit" onclick="submitWithdrawal()">Submit Withdrawal Request</button><p class="muted">Your wallet is debited when this request is submitted. If an administrator rejects it, the database function refunds it. Approval does not make a mobile-money transfer automatically.</p></div></div>
+<div class="modal" id="withdrawModal">
+  <div class="modal-box">
+
+    <div class="modal-head">
+      <h3>PCW PPP Withdrawal</h3>
+      <button class="close-btn" onclick="closeModal('withdrawModal')">×</button>
+    </div>
+
+    <div class="withdraw-progress">
+      <div id="withStep1" class="with-step active">1. Details</div>
+      <div id="withStep2" class="with-step">2. Destination</div>
+      <div id="withStep3" class="with-step">3. Confirm</div>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div id="withdrawPage1">
+
+      <h3>Withdrawal Details</h3>
+
+      <div class="deposit-info">
+        <b>Available Balance</b>
+        <h2 id="withdrawBalance">UGX 0</h2>
+      </div>
+
+      <label>Withdrawal Amount (UGX)</label>
+      <input id="withdrawAmount" type="number"
+        min="1000" step="1" placeholder="Enter amount">
+
+      <button class="main-btn orange" onclick="withdrawNext(2)">
+        Continue →
+      </button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="withdrawPage2" style="display:none">
+
+      <h3>Payment Destination</h3>
+
+      <label>Payment Method</label>
+      <select id="withdrawMethod">
+        <option value="MTN Mobile Money">MTN Mobile Money</option>
+        <option value="Airtel Money">Airtel Money</option>
+      </select>
+
+      <label>Your Registered Phone Number</label>
+      <input id="withdrawPhone" type="tel" readonly>
+
+      <p class="muted">
+        Withdrawals are only allowed to your registered
+        phone number. Contact an administrator if your
+        number needs to be changed.
+      </p>
+
+      <button class="main-btn orange" onclick="withdrawNext(3)">
+        Continue to Confirmation →
+      </button>
+
+      <button class="main-btn secondary" onclick="withdrawNext(1)">
+        ← Back
+      </button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="withdrawPage3" style="display:none">
+
+      <h3>Confirm Withdrawal</h3>
+
+      <div class="deposit-info">
+        <p><b>Amount:</b> <span id="withFinalAmount"></span></p>
+        <p><b>Payment Method:</b> <span id="withFinalMethod"></span></p>
+        <p><b>Destination:</b> <span id="withFinalPhone"></span></p>
+      </div>
+
+      <p class="muted">
+        Your wallet will be debited when you submit.
+        If an administrator rejects the request, the
+        database function refunds your wallet.
+        Approval does not automatically send mobile money.
+      </p>
+
+      <button class="main-btn orange" id="withdrawSubmit"
+        onclick="submitWithdrawal()">
+        Confirm Withdrawal
+      </button>
+
+      <button class="main-btn secondary" onclick="withdrawNext(2)">
+        ← Edit Details
+      </button>
+    </div>
+
+  </div>
+</div>
+
 
 <div class="modal" id="purchaseModal"><div class="modal-box"><div class="modal-head"><h3>Confirm Package</h3><button class="close-btn" onclick="closeModal('purchaseModal')">×</button></div>
 <div id="purchaseDetails"></div><button class="main-btn green" id="purchaseSubmit" onclick="confirmPurchase()">Confirm Package Purchase</button><p class="muted">Purchase debits your wallet. It does not guarantee rental income or profits.</p></div></div>
@@ -614,6 +731,56 @@ function depositNext(page){
       n === page ? 'block' : 'none';
 
     $('depStep'+n).classList.toggle('active',n === page);
+  });
+}
+  
+
+function withdrawNext(page){
+
+  const amount = Number($('withdrawAmount').value);
+  const method = $('withdrawMethod').value;
+  const phone = currentProfile?.phone || '';
+
+  if(page === 2){
+
+    if(!Number.isFinite(amount) || amount < 1000){
+      alert('Minimum withdrawal is UGX 1,000.');
+      return;
+    }
+
+    $('withdrawBalance').textContent = money(
+      currentProfile?.balance || 0
+    );
+
+    $('withdrawPhone').value = phone;
+  }
+
+  if(page === 3){
+
+    if(!phone){
+      alert('Your account has no registered phone number. Contact admin.');
+      return;
+    }
+
+    if(amount > Number(currentProfile?.balance || 0)){
+      alert('Insufficient wallet balance.');
+      return;
+    }
+
+    $('withFinalAmount').textContent = money(amount);
+    $('withFinalMethod').textContent = method;
+    $('withFinalPhone').textContent = phone;
+  }
+
+  [1,2,3].forEach(n=>{
+
+    $('withdrawPage'+n).style.display =
+      n === page ? 'block' : 'none';
+
+    $('withStep'+n).classList.toggle(
+      'active', n === page
+    );
+
   });
 }
 
