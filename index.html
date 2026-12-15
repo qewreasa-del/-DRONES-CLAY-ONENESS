@@ -235,6 +235,25 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <div class="glass" style="text-align:center"><div class="profile-icon">👤</div><h2 id="profileDisplay">PCW PPP Member</h2><p class="muted" id="profileStatus">Signed in</p></div>
 <div class="glass"><label>Username</label><input id="profileUsername" readonly><label>Phone number</label><input id="profilePhone" readonly><label>Account created</label><input id="profileCreated" readonly></div>
 <div class="glass"><div class="list-row"><span>Account status</span><span class="status" id="profileStatusBadge">Active</span></div><div class="list-row"><span>Platform</span><strong>PCW PPP</strong></div><button class="main-btn light" onclick="showPage('support')">Contact Support</button><button class="main-btn orange" onclick="logout()">Logout</button></div>
+  <div class="admin-tools">
+  <h3>Admin Overview</h3>
+  <div class="admin-stats">
+    <div class="admin-stat">
+      <small>REGISTERED MEMBERS</small>
+      <strong id="adminTotalMembers">Loading...</strong>
+    </div>
+    <div class="admin-stat">
+      <small>APPROVED DEPOSITS</small>
+      <strong id="adminTotalDeposits">Loading...</strong>
+    </div>
+    <div class="admin-stat">
+      <small>APPROVED WITHDRAWALS</small>
+      <strong id="adminTotalWithdrawals">Loading...</strong>
+    </div>
+  </div>
+  <button class="main-btn" onclick="loadAdminStats()">Refresh Statistics</button>
+  <div id="adminStatsMessage" class="muted"></div>
+  </div>
 <div class="glass hidden" id="adminPanel"><h3>Admin • Member Management</h3><p class="muted">View member accounts and change account status. Admin accounts cannot be changed here.</p><div class="admin-tools"><label>Search members</label><input id="adminMemberSearch" placeholder="Search username or phone" oninput="filterAdminMembers()"><button class="main-btn" id="adminRefresh" onclick="loadAdminMembers()">Refresh Members</button><div id="adminMemberList"><div class="empty">Loading members…</div></div></div>
 <div class="admin-tools"><h3>Deposit Requests</h3><button class="main-btn light" onclick="loadAdminQueues()">Refresh Deposit Requests</button><div id="adminDepositList"><div class="empty">Loading requests…</div></div></div>
 <div class="admin-tools"><h3>Withdrawal Requests</h3><button class="main-btn light" onclick="loadAdminQueues()">Refresh Withdrawal Requests</button><div id="adminWithdrawalList"><div class="empty">Loading requests…</div></div></div>
@@ -345,7 +364,13 @@ $('profileStatusBadge').textContent=profile.account_status||'active';
 $('adminPanel').classList.toggle('hidden',profile.role!=='admin');
 $('referralCode').value=profile.username||'';
 await Promise.all([loadWalletData(),loadPackages()]);
-if(profile.role==='admin'){await Promise.all([loadAdminMembers(),loadAdminQueues()]);}
+if(profile.role==='admin'){
+  await Promise.all([
+    loadAdminMembers(),
+    loadAdminQueues(),
+    loadAdminStats()
+  ]);
+   }
 await loadMyInvestments();
 updateDashboard();
 }
@@ -490,6 +515,50 @@ const rpcName=type==='deposit'?(decision==='approve'?'approve_deposit':'reject_d
 try{const {error}=await supabaseClient.rpc(rpcName,{p_request_id:requestId});if(error)throw error;await loadAdminQueues();await refreshAccountData();alert(label+' '+(decision==='approve'?'approved':'rejected')+'.');}
 catch(err){alert('Could not '+decision+' '+label+': '+(err.message||'Please try again.'));}
 }
+  async function loadAdminStats(){
+  if(!currentProfile || currentProfile.role!=='admin') return;
+
+  $('adminStatsMessage').textContent='Loading statistics...';
+
+  try{
+    const [members,deposits,withdrawals]=await Promise.all([
+      supabaseClient.from('profiles')
+        .select('id',{count:'exact',head:true}),
+
+      supabaseClient.from('deposit_requests')
+        .select('amount')
+        .eq('status','approved')
+        .limit(10000),
+
+      supabaseClient.from('withdrawal_requests')
+        .select('amount')
+        .eq('status','approved')
+        .limit(10000)
+    ]);
+
+    if(members.error) throw members.error;
+    if(deposits.error) throw deposits.error;
+    if(withdrawals.error) throw withdrawals.error;
+
+    const depositTotal=(deposits.data||[])
+      .reduce((sum,row)=>sum+Number(row.amount||0),0);
+
+    const withdrawalTotal=(withdrawals.data||[])
+      .reduce((sum,row)=>sum+Number(row.amount||0),0);
+
+    $('adminTotalMembers').textContent=
+      Number(members.count||0).toLocaleString('en-US');
+
+    $('adminTotalDeposits').textContent=money(depositTotal);
+
+    $('adminTotalWithdrawals').textContent=money(withdrawalTotal);
+
+    $('adminStatsMessage').textContent='Statistics updated successfully.';
+  }catch(err){
+    $('adminStatsMessage').textContent=
+      'Could not load statistics: '+(err.message||'Unknown error');
+  }
+  }
 
 async function loadAdminMembers(){
 if(!currentProfile||currentProfile.role!=='admin')return;
