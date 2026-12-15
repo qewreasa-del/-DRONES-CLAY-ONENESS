@@ -21,6 +21,19 @@ button{cursor:pointer}
 .slider-dots{position:absolute;right:12px;bottom:9px;display:flex;gap:6px;z-index:2}
 .slider-dot{width:8px;height:8px;border-radius:50%;background:#ffffff80}
 .slider-dot.active{background:#fff}
+/* Package flyers are dashboard slides, not separate poster sections */
+.flyer-slide{padding:8px 10px 17px;background:linear-gradient(135deg,#0756a8,#087fce 55%,#ff8c25);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.flyer-title{text-align:center;font-size:.88rem;line-height:1.1;font-weight:1000;letter-spacing:.8px;text-shadow:0 2px 5px #002b62;margin-bottom:5px}
+.flyer-subtitle{text-align:center;font-size:.53rem;font-weight:800;margin-bottom:5px;color:#e8f7ff}
+.flyer-table{width:100%;border-collapse:collapse;background:#ffffffed;color:#07376d;border-radius:7px;overflow:hidden;font-size:.58rem;line-height:1.1}
+.flyer-table th{background:#003e87;color:#fff;padding:4px 3px;font-size:.55rem}
+.flyer-table td{padding:3px 3px;text-align:center;border-bottom:1px solid #c8e5fa;font-weight:800}
+.flyer-table tr:last-child td{border-bottom:0}
+.flyer-foot{text-align:center;font-size:.48rem;font-weight:800;margin-top:4px;color:#fff;text-shadow:0 1px 3px #002b62}
+.flyer-node-row{display:flex;align-items:center;justify-content:center;gap:9px;margin:1px 0 4px}
+.flyer-node-row img{width:34px;height:27px;object-fit:contain;filter:drop-shadow(0 2px 3px #001c45)}
+.flyer-node-row span{font-size:.65rem;font-weight:900;letter-spacing:.5px}
+@media(max-width:360px){.flyer-title{font-size:.75rem}.flyer-table{font-size:.49rem}.flyer-table th{font-size:.47rem}.flyer-table td{padding:2px 1px}.flyer-foot{font-size:.42rem}.flyer-node-row img{width:27px;height:22px}}
 .dashboard{max-width:520px;margin:auto;padding:12px 14px}
 .page{display:none}.page.active{display:block}
 .section-title{font-size:1.25rem;font-weight:900;color:#063b79;text-shadow:0 1px 5px #fff;margin:12px 0}
@@ -105,7 +118,33 @@ footer{text-align:center;color:#fff;font-size:.72rem;padding:15px;text-shadow:0 
     <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Modern corporate workspace">
     <div class="company-caption">WELCOME TO PCW PPP</div>
   </div>
-  <div class="slider-dots"><span class="slider-dot active"></span><span class="slider-dot"></span><span class="slider-dot"></span></div>
+  <div class="company-slide flyer-slide">
+    <div class="flyer-title">PCW PPP • PACKAGE RETURNS</div>
+    <div class="flyer-subtitle">ILLUSTRATIVE FULL-CYCLE PAYOUTS • UGX</div>
+    <table class="flyer-table"><thead><tr><th>PACKAGE</th><th>CAPITAL RETURNED</th><th>PROFIT EARNED</th><th>TOTAL RECEIVED</th></tr></thead><tbody>
+      <tr><td>P1</td><td>5,000</td><td>5,000</td><td>10,000</td></tr>
+      <tr><td>P2</td><td>12,000</td><td>12,000</td><td>24,000</td></tr>
+      <tr><td>P3</td><td>20,000</td><td>20,000</td><td>40,000</td></tr>
+      <tr><td>P4</td><td>30,000</td><td>30,000</td><td>60,000</td></tr>
+      <tr><td>P5</td><td>50,000</td><td>50,000</td><td>100,000</td></tr>
+      <tr><td>P6</td><td>100,000</td><td>100,000</td><td>200,000</td></tr>
+    </tbody></table>
+    <div class="flyer-foot">Illustrative figures only • Not guaranteed • Subject to actual rental revenue</div>
+  </div>
+  <div class="company-slide flyer-slide">
+    <div class="flyer-title">PCW PPP • COMPLETE PACKAGE EARNINGS</div>
+    <div class="flyer-node-row"><img src="node-01.png" alt="Computing node"><span>A-SERIES &nbsp; • &nbsp; K-SERIES</span><img src="node-03.png" alt="Computing node"></div>
+    <table class="flyer-table"><thead><tr><th>PACKAGE</th><th>INVESTMENT</th><th>CYCLE</th><th>DAILY PROFIT</th><th>TOTAL PROFIT</th></tr></thead><tbody>
+      <tr><td>P1 A</td><td>5,000</td><td>3 days</td><td>1,666.67</td><td>5,000</td></tr>
+      <tr><td>P2 A</td><td>12,000</td><td>7 days</td><td>1,714.29</td><td>12,000</td></tr>
+      <tr><td>P3 A</td><td>20,000</td><td>15 days</td><td>1,333.33</td><td>20,000</td></tr>
+      <tr><td>P4 K</td><td>30,000</td><td>20 days</td><td>1,500</td><td>30,000</td></tr>
+      <tr><td>P5 K</td><td>50,000</td><td>30 days</td><td>1,666.67</td><td>50,000</td></tr>
+      <tr><td>P6 K</td><td>100,000</td><td>45 days</td><td>2,222.22</td><td>100,000</td></tr>
+    </tbody></table>
+    <div class="flyer-foot">Illustrative figures only • Not guaranteed • Subject to actual rental revenue</div>
+  </div>
+  <div class="slider-dots"><span class="slider-dot active"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span></div>
 </div>
 
 <section class="page active" id="home">
@@ -198,12 +237,12 @@ footer{text-align:center;color:#fff;font-size:.72rem;padding:15px;text-shadow:0 
 
 <script>
 const plans=[
-{id:'P1',series:'A-Series',price:5000,days:3,profit:1500,image:'node-01.png'},
-{id:'P2',series:'A-Series',price:12000,days:7,profit:3600,image:'node-03.png'},
-{id:'P3',series:'A-Series',price:20000,days:15,profit:6000,image:'node-01.png'},
-{id:'P4',series:'K-Series',price:30000,days:20,profit:9000,image:'node-03.png'},
-{id:'P5',series:'K-Series',price:50000,days:30,profit:15000,image:'node-01.png'},
-{id:'P6',series:'K-Series',price:100000,days:45,profit:30000,image:'node-03.png'}
+{id:'P1',series:'A-Series',price:5000,days:3,profit:5000,image:'node-01.png'},
+{id:'P2',series:'A-Series',price:12000,days:7,profit:12000,image:'node-03.png'},
+{id:'P3',series:'A-Series',price:20000,days:15,profit:20000,image:'node-01.png'},
+{id:'P4',series:'K-Series',price:30000,days:20,profit:30000,image:'node-03.png'},
+{id:'P5',series:'K-Series',price:50000,days:30,profit:50000,image:'node-01.png'},
+{id:'P6',series:'K-Series',price:100000,days:45,profit:100000,image:'node-03.png'}
 ];
 let balance=25250,transactions=[],purchases=[],selectedPlan=null,totalDeposits=0,totalWithdrawals=0;
 const money=n=>Number(n).toLocaleString('en-US')+' UGX';
@@ -224,7 +263,7 @@ const daily=p.profit/p.days,card=document.createElement('div');card.className='p
 card.innerHTML=`
 <div class="powerbank-box"><img src="${p.image}" alt="${p.id} computer node"></div>
 <div class="plan-body">
-<div class="plan-top"><div class="plan-name">${p.id}</div><div class="roi-badge">30% Proposed</div></div>
+<div class="plan-top"><div class="plan-name">${p.id}</div><div class="roi-badge">100% Proposed</div></div>
 <div class="plan-info">
 <div class="row"><span class="label">PRICE</span><span class="value">${money(p.price)}</span></div>
 <div class="row"><span class="label">CYCLES</span><span class="value">${p.days} Days</span></div>
@@ -316,4 +355,3 @@ updateDashboard();
 </script>
 </body>
 </html>
-
