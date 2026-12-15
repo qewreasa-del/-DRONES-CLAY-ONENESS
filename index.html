@@ -1,1 +1,492 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0876d1">
+<title>PCW PPP - Power Bank Rental</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{
+min-height:100vh;
+background:linear-gradient(rgba(120,200,255,.25),rgba(0,90,190,.35)),url('first-image.jpg') center top/cover fixed no-repeat;
+background-color:#4db8ff;color:#fff;padding-bottom:85px
+}
+button{cursor:pointer}
+.brand-header{text-align:center;padding:20px 15px 12px}
+.brand-header h1{font-size:2rem;font-weight:900;color:#062b61;text-shadow:0 2px 10px #fff;letter-spacing:2px}
+.brand-header h1 span{color:#0a58ca}
+.subtitle{display:inline-block;margin-top:6px;padding:7px 25px;border-radius:30px;background:linear-gradient(#1e90ff,#0047ab);border:2px solid #7fd4ff;box-shadow:0 0 15px #00b4ff;font-weight:800;font-style:italic}
+.dashboard{max-width:520px;margin:auto;padding:12px 14px}
+.page{display:none}.page.active{display:block}
+.section-title{font-size:1.25rem;font-weight:900;color:#063b79;text-shadow:0 1px 5px #fff;margin:12px 0}
+.glass{
+background:rgba(255,255,255,.88);color:#07376d;border:1px solid #fff;
+border-radius:18px;padding:16px;margin-bottom:14px;
+box-shadow:0 6px 20px rgba(0,60,130,.22)
+}
+.balance-card{
+background:linear-gradient(135deg,#087fe5,#003e9c);color:white;
+border:2px solid #9be7ff;border-radius:22px;padding:20px;
+box-shadow:0 8px 25px rgba(0,60,160,.4);margin-bottom:15px
+}
+.balance-label{font-size:.85rem;font-weight:700;opacity:.9}
+.balance-amount{font-size:2rem;font-weight:900;margin:8px 0}
+.small-note{font-size:.75rem;opacity:.85}
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.quick-action{
+background:rgba(255,255,255,.94);color:#07519b;border-radius:14px;
+padding:12px 4px;text-align:center;font-weight:800;border:1px solid #b8e6ff
+}
+.quick-action span{display:block;font-size:1.5rem;margin-bottom:4px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:rgba(255,255,255,.92);color:#06427f;padding:14px;border-radius:15px}
+.stat strong{display:block;font-size:1.15rem;margin-top:5px}
+.tabs{display:flex;gap:8px;margin:12px 0 16px}
+.tabs button{
+flex:1;padding:10px 4px;border-radius:25px;border:2px solid #9be7ff;
+background:rgba(255,255,255,.3);color:#fff;font-weight:800
+}
+.tabs button.active{background:linear-gradient(#45c800,#1f8a00);border-color:#b6ff7a;box-shadow:0 0 12px #45c800}
+.plan-card{
+position:relative;display:flex;gap:12px;border-radius:20px;padding:13px;
+margin-bottom:15px;background:linear-gradient(145deg,#1e9bff,#0055cc);
+border:2px solid #9be7ff;box-shadow:0 8px 20px rgba(0,80,180,.45)
+}
+.plan-card.orange{background:linear-gradient(145deg,#ff9a2e,#d94e00);border-color:#ffd27f}
+.powerbank-box{
+width:88px;min-width:88px;height:105px;border-radius:15px;
+background:radial-gradient(circle at top,#fff,#cfe9ff 55%,#7fc4ff);
+border:2px solid #d9f2ff;display:flex;align-items:center;justify-content:center;overflow:hidden
+}
+.powerbank-box img{width:88%;height:90%;object-fit:contain;filter:drop-shadow(0 4px 6px #555)}
+.plan-body{flex:1;min-width:0}
+.plan-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:5px}
+.plan-name{font-size:1.2rem;font-weight:900;text-shadow:0 2px 4px #333}
+.roi-badge{background:#ffffff40;padding:4px 8px;border-radius:18px;font-size:.73rem;font-weight:900;white-space:nowrap}
+.plan-info{font-size:.82rem;margin-bottom:9px}
+.plan-info .row{display:flex;justify-content:space-between;gap:5px;margin-bottom:4px}
+.plan-info .label{font-weight:700;color:#e6f4ff}
+.plan-info .value{font-weight:900;text-align:right}
+.income-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.income-box{background:#fff;color:#003a8c;border-radius:10px;padding:7px 3px;text-align:center}
+.plan-card.orange .income-box{color:#8a2b00}
+.income-box .title{font-size:.61rem;font-weight:900;margin-bottom:3px}
+.income-box .amount{font-size:.79rem;font-weight:900}
+.buy-btn,.main-btn{
+width:100%;padding:12px;border:0;border-radius:12px;margin-top:10px;
+background:linear-gradient(#2fb7ff,#0076d6);color:white;font-size:.95rem;font-weight:900;
+box-shadow:0 5px 13px #004eaa55
+}
+.main-btn.green{background:linear-gradient(#45c800,#168000)}
+.main-btn.orange{background:linear-gradient(#ffae36,#d95a00)}
+.main-btn.light{background:#fff;color:#07519b;border:1px solid #80cfff}
+.two-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,select,textarea{
+width:100%;padding:12px;border:1px solid #9bcfff;border-radius:10px;
+margin:7px 0 12px;font-size:1rem;background:#fff;color:#123
+}
+label{font-weight:800;font-size:.85rem}
+.list-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #d7e9f8;color:#07376d}
+.list-row:last-child{border-bottom:0}
+.list-row strong{display:block}
+.muted{font-size:.78rem;color:#607b99;margin-top:3px}
+.amount-positive{color:#168b35;font-weight:900}
+.amount-negative{color:#d33;font-weight:900}
+.status{display:inline-block;padding:4px 9px;border-radius:20px;background:#e5f7e8;color:#168b35;font-size:.7rem;font-weight:900}
+.notice{background:#fff8d9;color:#775000;padding:12px;border-radius:12px;font-size:.82rem;margin:10px 0}
+.profile-icon{width:65px;height:65px;border-radius:50%;background:linear-gradient(#42baff,#0053ad);display:grid;place-items:center;font-size:2rem;margin:auto auto 10px}
+.bottom-nav{
+position:fixed;bottom:0;left:0;right:0;height:68px;background:rgba(255,255,255,.94);
+backdrop-filter:blur(10px);display:flex;justify-content:space-around;align-items:center;
+border-top:2px solid #8fd6ff;box-shadow:0 -4px 20px #0002;z-index:10
+}
+.nav-item{text-align:center;color:#63758a;font-size:.68rem;font-weight:800;flex:1;cursor:pointer}
+.nav-item .icon{font-size:1.35rem;display:block;margin-bottom:2px}
+.nav-item.active{color:#168e38}
+.modal{display:none;position:fixed;inset:0;background:#001c3dcc;z-index:20;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-box{background:#fff;color:#07376d;width:100%;max-width:420px;border-radius:20px;padding:20px;max-height:85vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.close-btn{border:0;background:#e8f3ff;color:#07519b;border-radius:50%;width:32px;height:32px;font-size:1.2rem}
+.empty{text-align:center;padding:25px;color:#55718d}
+footer{text-align:center;color:#fff;font-size:.72rem;padding:15px;text-shadow:0 1px 4px #003}
+@media(max-width:360px){.powerbank-box{width:72px;min-width:72px}.plan-card{gap:8px;padding:10px}.income-box .amount{font-size:.7rem}}
+</style>
+</head>
+
+<body>
+
+<header class="brand-header">
+<h1>PCW<span>PPP</span></h1>
+<div class="subtitle">Power Bank Rental</div>
+</header>
+
+<main class="dashboard">
+
+<!-- HOME -->
+<section class="page active" id="home">
+<div class="balance-card">
+<div class="balance-label">AVAILABLE BALANCE</div>
+<div class="balance-amount" id="homeBalance">25,250 UGX</div>
+<div class="small-note">Demo account balance</div>
+</div>
+
+<div class="quick-actions">
+<div class="quick-action" onclick="openModal('depositModal')"><span>➕</span>Deposit</div>
+<div class="quick-action" onclick="openModal('withdrawModal')"><span>💸</span>Withdraw</div>
+<div class="quick-action" onclick="showPage('products')"><span>🔋</span>Packages</div>
+<div class="quick-action" onclick="showPage('referrals')"><span>👥</span>Team</div>
+</div>
+
+<div class="stats-grid">
+<div class="stat">Total Deposits<strong id="totalDeposits">0 UGX</strong></div>
+<div class="stat">Total Withdrawals<strong id="totalWithdrawals">0 UGX</strong></div>
+<div class="stat">Rental Profit<strong id="totalProfit">0 UGX</strong></div>
+<div class="stat">My Packages<strong id="packageCount">0</strong></div>
+</div>
+
+<h3 class="section-title">Welcome to PCW PPP</h3>
+<div class="glass">
+<strong>Power Bank Rental Platform</strong>
+<p class="muted">Explore available packages, view your wallet and manage your demo account.</p>
+<button class="main-btn" onclick="showPage('products')">Explore Packages</button>
+</div>
+
+<div class="glass">
+<strong>Latest Activity</strong>
+<div id="homeActivity" class="empty">No transactions yet.</div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="page" id="products">
+<h3 class="section-title">Available Power Banks</h3>
+<div class="tabs">
+<button class="active" onclick="filterPlans('all',this)">All</button>
+<button onclick="filterPlans('A-Series',this)">A-Series</button>
+<button onclick="filterPlans('K-Series',this)">K-Series</button>
+</div>
+<div id="plansContainer"></div>
+<div class="notice">Package figures are proposed demonstration figures. Actual payouts depend on verified rental revenue and operating costs.</div>
+</section>
+
+<!-- WALLET -->
+<section class="page" id="wallet">
+<h3 class="section-title">My Wallet</h3>
+<div class="balance-card">
+<div class="balance-label">WALLET BALANCE</div>
+<div class="balance-amount" id="walletBalance">25,250 UGX</div>
+<div class="small-note">Demo balance – not real money</div>
+</div>
+<div class="two-buttons">
+<button class="main-btn green" onclick="openModal('depositModal')">＋ Deposit</button>
+<button class="main-btn orange" onclick="openModal('withdrawModal')">↗ Withdraw</button>
+</div>
+<div class="glass" style="margin-top:15px">
+<h3>Wallet Information</h3>
+<div class="list-row"><span>Current balance</span><strong id="walletBalance2">25,250 UGX</strong></div>
+<div class="list-row"><span>Total deposits</span><strong id="walletDeposits">0 UGX</strong></div>
+<div class="list-row"><span>Total withdrawals</span><strong id="walletWithdrawals">0 UGX</strong></div>
+</div>
+</section>
+
+<!-- TRANSACTIONS -->
+<section class="page" id="transactions">
+<h3 class="section-title">Transaction History</h3>
+<div class="glass">
+<div class="two-buttons">
+<button class="main-btn light" onclick="renderTransactions('all')">All</button>
+<button class="main-btn light" onclick="renderTransactions('deposit')">Deposits</button>
+</div>
+<div id="transactionList"><div class="empty">No transactions yet.</div></div>
+</div>
+</section>
+
+<!-- MESSAGES -->
+<section class="page" id="messages">
+<h3 class="section-title">Messages & Notifications</h3>
+<div class="glass">
+<div class="list-row">
+<div><strong>Welcome to PCW PPP</strong><div class="muted">Welcome to the Power Bank Rental dashboard.</div></div>
+<span class="status">New</span>
+</div>
+<div class="list-row">
+<div><strong>Package information</strong><div class="muted">Review package terms before making a purchase.</div></div>
+<span class="status">Info</span>
+</div>
+<div class="list-row">
+<div><strong>Demo mode</strong><div class="muted">Wallet actions currently run in your browser only.</div></div>
+<span class="status">Info</span>
+</div>
+</div>
+</section>
+
+<!-- REFERRALS -->
+<section class="page" id="referrals">
+<h3 class="section-title">Referral Team</h3>
+<div class="glass">
+<div style="text-align:center">
+<div style="font-size:2.5rem">👥</div>
+<h2>Invite Friends</h2>
+<p class="muted">Share your referral code with people you invite.</p>
+</div>
+<label>Your Demo Referral Code</label>
+<input id="referralCode" value="PCWPPP-DEMO" readonly>
+<button class="main-btn" onclick="copyReferral()">Copy Referral Code</button>
+<div class="notice">Referral tracking and commissions are not connected in this frontend demo.</div>
+<div class="list-row"><span>Team members</span><strong>0</strong></div>
+<div class="list-row"><span>Referral earnings</span><strong>0 UGX</strong></div>
+</div>
+</section>
+
+<!-- SUPPORT -->
+<section class="page" id="support">
+<h3 class="section-title">Customer Support</h3>
+<div class="glass">
+<h3>How can we help?</h3>
+<p class="muted">Send a message about your account, packages or dashboard.</p>
+<label>Your name</label>
+<input id="supportName" placeholder="Enter your name">
+<label>Your email or phone</label>
+<input id="supportContact" placeholder="Enter contact details">
+<label>Message</label>
+<textarea id="supportMessage" rows="4" placeholder="Write your message"></textarea>
+<button class="main-btn" onclick="sendSupport()">Submit Message</button>
+<div id="supportResult" class="muted"></div>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+<h3 class="section-title">My Account</h3>
+<div class="glass" style="text-align:center">
+<div class="profile-icon">👤</div>
+<h2 id="profileDisplay">PCW PPP Member</h2>
+<p class="muted">Demo profile</p>
+</div>
+<div class="glass">
+<label>Full name</label>
+<input id="profileName" placeholder="Your full name">
+<label>Email address</label>
+<input id="profileEmail" type="email" placeholder="Your email">
+<label>Phone number</label>
+<input id="profilePhone" placeholder="Your phone number">
+<button class="main-btn" onclick="saveProfile()">Save Profile</button>
+</div>
+<div class="glass">
+<div class="list-row"><span>Account status</span><span class="status">Demo</span></div>
+<div class="list-row"><span>Platform</span><strong>PCW PPP</strong></div>
+<button class="main-btn light" onclick="showPage('support')">Contact Support</button>
+</div>
+</section>
+
+<footer>PCW PPP • Power Bank Rental</footer>
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+<div class="nav-item active" data-page="home" onclick="showPage('home')"><span class="icon">🏠</span>Home</div>
+<div class="nav-item" data-page="products" onclick="showPage('products')"><span class="icon">🔋</span>Products</div>
+<div class="nav-item" data-page="wallet" onclick="showPage('wallet')"><span class="icon">👛</span>Wallet</div>
+<div class="nav-item" data-page="transactions" onclick="showPage('transactions')"><span class="icon">📋</span>History</div>
+<div class="nav-item" data-page="profile" onclick="showPage('profile')"><span class="icon">👤</span>My</div>
+</nav>
+
+<!-- DEPOSIT MODAL -->
+<div class="modal" id="depositModal">
+<div class="modal-box">
+<div class="modal-head"><h3>Deposit Funds</h3><button class="close-btn" onclick="closeModal('depositModal')">×</button></div>
+<label>Amount (UGX)</label>
+<input id="depositAmount" type="number" min="1" placeholder="Enter amount">
+<label>Payment method</label>
+<select id="depositMethod"><option>MTN Mobile Money</option><option>Airtel Money</option><option>Other</option></select>
+<button class="main-btn green" onclick="demoDeposit()">Continue Demo Deposit</button>
+<p class="muted">This is a browser demonstration. No payment will be sent or received.</p>
+</div>
+</div>
+
+<!-- WITHDRAW MODAL -->
+<div class="modal" id="withdrawModal">
+<div class="modal-box">
+<div class="modal-head"><h3>Withdraw Funds</h3><button class="close-btn" onclick="closeModal('withdrawModal')">×</button></div>
+<label>Amount (UGX)</label>
+<input id="withdrawAmount" type="number" min="1" placeholder="Enter amount">
+<label>Mobile money number</label>
+<input id="withdrawPhone" placeholder="Enter phone number">
+<button class="main-btn orange" onclick="demoWithdraw()">Submit Demo Withdrawal</button>
+<p class="muted">This only changes the sample balance in this browser. No real withdrawal is made.</p>
+</div>
+</div>
+
+<!-- PURCHASE MODAL -->
+<div class="modal" id="purchaseModal">
+<div class="modal-box">
+<div class="modal-head"><h3>Confirm Package</h3><button class="close-btn" onclick="closeModal('purchaseModal')">×</button></div>
+<div id="purchaseDetails"></div>
+<button class="main-btn green" onclick="confirmPurchase()">Confirm Demo Purchase</button>
+<p class="muted">Demo only. No real funds or power banks are exchanged.</p>
+</div>
+</div>
+
+<script>
+const plans=[
+{id:'P1',series:'A-Series',price:5000,days:3,profit:1500,image:'powerbank-blue.png'},
+{id:'P2',series:'A-Series',price:12000,days:7,profit:3600,image:'powerbank-orange.png'},
+{id:'P3',series:'A-Series',price:20000,days:15,profit:6000,image:'powerbank-blue.png'},
+{id:'P4',series:'K-Series',price:30000,days:20,profit:9000,image:'powerbank-orange.png'},
+{id:'P5',series:'K-Series',price:50000,days:30,profit:15000,image:'powerbank-blue.png'},
+{id:'P6',series:'K-Series',price:100000,days:45,profit:30000,image:'powerbank-orange.png'}
+];
+
+let balance=25250;
+let transactions=[];
+let purchases=[];
+let selectedPlan=null;
+let totalDeposits=0;
+let totalWithdrawals=0;
+
+const money=n=>Number(n).toLocaleString('en-US')+' UGX';
+
+function showPage(page){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(page).classList.add('active');
+document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+
+function renderPlans(filter='all'){
+const container=document.getElementById('plansContainer');
+container.innerHTML='';
+plans.filter(p=>filter==='all'||p.series===filter).forEach((p,i)=>{
+const daily=p.profit/p.days;
+const card=document.createElement('div');
+card.className='plan-card '+(i%2?'orange':'');
+card.innerHTML=`
+<div class="powerbank-box"><img src="${p.image}" alt="${p.id}" onerror="this.style.display='none'"></div>
+<div class="plan-body">
+<div class="plan-top"><div class="plan-name">${p.id}</div><div class="roi-badge">30% Proposed</div></div>
+<div class="plan-info">
+<div class="row"><span class="label">PRICE</span><span class="value">${money(p.price)}</span></div>
+<div class="row"><span class="label">CYCLES</span><span class="value">${p.days} Days</span></div>
+<div class="row"><span class="label">SERIES</span><span class="value">${p.series}</span></div>
+</div>
+<div class="income-row">
+<div class="income-box"><div class="title">▶ DAILY PROFIT</div><div class="amount">${money(daily)}</div></div>
+<div class="income-box"><div class="title">▶ TOTAL PROFIT</div><div class="amount">${money(p.profit)}</div></div>
+</div>
+<button class="buy-btn" onclick="selectPlan('${p.id}')">View Package</button>
+</div>`;
+container.appendChild(card);
+});
+}
+
+function filterPlans(filter,button){
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+renderPlans(filter);
+}
+
+function selectPlan(id){
+selectedPlan=plans.find(p=>p.id===id);
+document.getElementById('purchaseDetails').innerHTML=`
+<h2>${selectedPlan.id}</h2>
+<p>Package price: <strong>${money(selectedPlan.price)}</strong></p>
+<p>Duration: <strong>${selectedPlan.days} days</strong></p>
+<p>Proposed total profit: <strong>${money(selectedPlan.profit)}</strong></p>
+<p class="muted">Proposed profit is not guaranteed and must be supported by actual rental revenue.</p>`;
+openModal('purchaseModal');
+}
+
+function confirmPurchase(){
+if(!selectedPlan)return;
+if(balance<selectedPlan.price){alert('Insufficient demo balance. Please add demo funds first.');return}
+balance-=selectedPlan.price;
+purchases.push(selectedPlan.id);
+transactions.unshift({type:'Package purchase '+selectedPlan.id,amount:selectedPlan.price,date:new Date(),direction:'out'});
+closeModal('purchaseModal');
+updateDashboard();
+alert('Demo package purchase recorded.');
+}
+
+function demoDeposit(){
+const amount=Number(document.getElementById('depositAmount').value);
+if(!amount||amount<=0){alert('Enter a valid amount.');return}
+balance+=amount;totalDeposits+=amount;
+transactions.unshift({type:'Demo deposit - '+document.getElementById('depositMethod').value,amount,date:new Date(),direction:'in'});
+document.getElementById('depositAmount').value='';
+closeModal('depositModal');updateDashboard();
+alert('Demo deposit added to sample balance.');
+}
+
+function demoWithdraw(){
+const amount=Number(document.getElementById('withdrawAmount').value);
+const phone=document.getElementById('withdrawPhone').value.trim();
+if(!amount||amount<=0||!phone){alert('Enter a valid amount and phone number.');return}
+if(amount>balance){alert('Insufficient demo balance.');return}
+balance-=amount;totalWithdrawals+=amount;
+transactions.unshift({type:'Demo withdrawal to '+phone,amount,date:new Date(),direction:'out'});
+document.getElementById('withdrawAmount').value='';
+document.getElementById('withdrawPhone').value='';
+closeModal('withdrawModal');updateDashboard();
+alert('Demo withdrawal recorded. No money was sent.');
+}
+
+function updateDashboard(){
+['homeBalance','walletBalance','walletBalance2'].forEach(id=>document.getElementById(id).textContent=money(balance));
+document.getElementById('totalDeposits').textContent=money(totalDeposits);
+document.getElementById('totalWithdrawals').textContent=money(totalWithdrawals);
+document.getElementById('totalProfit').textContent='0 UGX';
+document.getElementById('packageCount').textContent=purchases.length;
+document.getElementById('walletDeposits').textContent=money(totalDeposits);
+document.getElementById('walletWithdrawals').textContent=money(totalWithdrawals);
+renderTransactions('all');
+const activity=document.getElementById('homeActivity');
+activity.innerHTML=transactions.length?transactions.slice(0,3).map(t=>`
+<div class="list-row"><span>${t.type}<div class="muted">${t.date.toLocaleString()}</div></span>
+<strong class="${t.direction==='in'?'amount-positive':'amount-negative'}">${t.direction==='in'?'+':'-'}${money(t.amount)}</strong></div>`).join(''):'<div class="empty">No transactions yet.</div>';
+}
+
+function renderTransactions(filter='all'){
+const list=document.getElementById('transactionList');
+const items=transactions.filter(t=>filter==='all'||(filter==='deposit'&&t.direction==='in'));
+if(!items.length){list.innerHTML='<div class="empty">No transactions found.</div>';return}
+list.innerHTML=items.map(t=>`
+<div class="list-row"><div><strong>${t.type}</strong><div class="muted">${t.date.toLocaleString()}</div></div>
+<strong class="${t.direction==='in'?'amount-positive':'amount-negative'}">${t.direction==='in'?'+':'-'}${money(t.amount)}</strong></div>`).join('');
+}
+
+function copyReferral(){
+const text=document.getElementById('referralCode').value;
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(()=>alert('Referral code copied!')).catch(()=>alert('Your code is '+text));
+}else{alert('Your referral code is '+text)}
+}
+
+function sendSupport(){
+const name=document.getElementById('supportName').value.trim();
+const contact=document.getElementById('supportContact').value.trim();
+const message=document.getElementById('supportMessage').value.trim();
+if(!name||!contact||!message){alert('Please complete all support fields.');return}
+document.getElementById('supportResult').textContent='Your message is shown as submitted in this demo only. It has not been sent to a support team.';
+document.getElementById('supportMessage').value='';
+}
+
+function saveProfile(){
+const name=document.getElementById('profileName').value.trim();
+if(!name){alert('Enter your name first.');return}
+document.getElementById('profileDisplay').textContent=name;
+alert('Demo profile updated.');
+}
+
+renderPlans();
+updateDashboard();
+</script>
+</body>
+</html>
+
