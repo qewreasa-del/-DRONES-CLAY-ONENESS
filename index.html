@@ -142,6 +142,49 @@ button:disabled{opacity:.6;cursor:not-allowed}
   margin-top:8px;
   overflow-wrap:anywhere;
   }
+  
+.deposit-progress{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin:15px 0 22px;
+}
+
+.dep-step{
+  text-align:center;
+  padding:10px 3px;
+  border-radius:9px;
+  background:#dce8f5;
+  color:#53677e;
+  font-size:12px;
+  font-weight:800;
+}
+
+.dep-step.active{
+  background:linear-gradient(135deg,#087fe5,#00418e);
+  color:white;
+}
+
+.deposit-info{
+  background:#eaf4ff;
+  border:1px solid #a8d4ff;
+  border-radius:12px;
+  padding:13px;
+  margin:14px 0;
+  color:#123b65;
+  overflow-wrap:anywhere;
+}
+
+.deposit-info p{
+  margin:8px 0;
+}
+
+#depositPage1 h3,
+#depositPage2 h3,
+#depositPage3 h3{
+  margin-bottom:12px;
+}
+
 </style>
 </head>
 <body>
@@ -266,11 +309,111 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </nav>
 </div>
 
-<div class="modal" id="depositModal"><div class="modal-box"><div class="modal-head"><h3>Deposit Request</h3><button class="close-btn" onclick="closeModal('depositModal')">×</button></div>
-<label>Amount (UGX)</label><input id="depositAmount" type="number" min="1000" step="1" placeholder="Enter amount">
-<label>Payment method</label><select id="depositMethod"><option value="MTN">MTN Mobile Money</option><option value="Airtel">Airtel Money</option></select>
-<label>Payment reference (optional)</label><input id="depositReference" placeholder="Transaction ID / reference">
-<button class="main-btn green" id="depositSubmit" onclick="submitDeposit()">Submit Deposit Request</button><p class="muted">This creates a pending request only. It does not send a mobile money payment or add funds until an administrator verifies and approves it.</p></div></div>
+
+<div class="modal" id="depositModal">
+  <div class="modal-box">
+
+    <div class="modal-head">
+      <h3>PCW PPP Deposit</h3>
+      <button class="close-btn" onclick="closeModal('depositModal')">×</button>
+    </div>
+
+    <div class="deposit-progress">
+      <div id="depStep1" class="dep-step active">1. Details</div>
+      <div id="depStep2" class="dep-step">2. Payment</div>
+      <div id="depStep3" class="dep-step">3. Confirm</div>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div id="depositPage1">
+
+      <h3>Deposit Details</h3>
+      <p class="muted">Choose how much you want to deposit.</p>
+
+      <label>Amount (UGX)</label>
+      <input id="depositAmount" type="number"
+        min="1000" step="1" placeholder="Enter amount">
+
+      <label>Payment Method</label>
+      <select id="depositMethod">
+        <option value="MTN Mobile Money">MTN Mobile Money</option>
+        <option value="Airtel Money">Airtel Money</option>
+      </select>
+
+      <button class="main-btn green" onclick="depositNext(2)">
+        Continue →
+      </button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="depositPage2" style="display:none">
+
+      <h3>Payment Instructions</h3>
+
+      <div class="deposit-info">
+        <p><b>Amount:</b> <span id="depReviewAmount"></span></p>
+        <p><b>Method:</b> <span id="depReviewMethod"></span></p>
+        <p><b>Registered Phone:</b>
+          <span id="depRegisteredPhone"></span>
+        </p>
+      </div>
+
+      <p>
+        Make your payment using your registered mobile money
+        number. The sender number must match your PCW PPP
+        registered phone number.
+      </p>
+
+      <label>Phone Number Used to Send Money</label>
+      <input id="depositSenderPhone" type="tel"
+        placeholder="07XXXXXXXX">
+
+      <label>Mobile Money Transaction Reference</label>
+      <input id="depositReference"
+        placeholder="Enter transaction ID">
+
+      <button class="main-btn" onclick="depositNext(3)">
+        Continue to Confirmation →
+      </button>
+
+      <button class="main-btn secondary" onclick="depositNext(1)">
+        ← Back
+      </button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="depositPage3" style="display:none">
+
+      <h3>Confirm Your Deposit</h3>
+
+      <div class="deposit-info">
+        <p><b>Amount:</b> <span id="depFinalAmount"></span></p>
+        <p><b>Payment Method:</b> <span id="depFinalMethod"></span></p>
+        <p><b>Sender Phone:</b> <span id="depFinalPhone"></span></p>
+        <p><b>Transaction Reference:</b>
+          <span id="depFinalReference"></span>
+        </p>
+      </div>
+
+      <p class="muted">
+        Please check your details carefully.
+        Your request will remain pending until an administrator
+        verifies the payment.
+      </p>
+
+      <button class="main-btn green" id="depositSubmit"
+        onclick="submitDeposit()">
+        Confirm Deposit
+      </button>
+
+      <button class="main-btn secondary" onclick="depositNext(2)">
+        ← Edit Details
+      </button>
+    </div>
+
+  </div>
+</div>
+
 
 <div class="modal" id="withdrawModal"><div class="modal-box"><div class="modal-head"><h3>Withdrawal Request</h3><button class="close-btn" onclick="closeModal('withdrawModal')">×</button></div>
 <label>Amount (UGX)</label><input id="withdrawAmount" type="number" min="1000" step="1" placeholder="Enter amount">
@@ -429,19 +572,99 @@ closeModal('purchaseModal');await refreshAccountData();alert('Package purchase c
 }catch(err){alert('Purchase failed: '+(err.message||'Please try again.'))}
 finally{setBusy('purchaseSubmit',false,'Confirm Package Purchase')}
 }
-async function submitDeposit(){
-if(currentProfile?.role!=='admin'&&currentProfile?.account_status!=='active'){alert('Your account is not active.');return;}
-const amount=Number($('depositAmount').value),method=$('depositMethod').value,reference=$('depositReference').value.trim();
-if(!Number.isFinite(amount)||amount<1000){alert('Minimum deposit request is UGX 1,000.');return}
-setBusy('depositSubmit',true);
-try{
-const {data,error}=await supabaseClient.rpc('submit_deposit_request',{p_amount:amount,p_payment_method:method,p_payment_reference:reference||null});
-if(error)throw error;
-$('depositAmount').value='';$('depositReference').value='';closeModal('depositModal');await refreshAccountData();
-alert('Deposit request submitted. It will remain pending until an administrator verifies and approves it.');
-}catch(err){alert('Deposit request failed: '+(err.message||'Please try again.'))}
-finally{setBusy('depositSubmit',false,'Submit Deposit Request')}
+  
+function depositNext(page){
+
+  const amount = Number($('depositAmount').value);
+  const method = $('depositMethod').value;
+  const phone = $('depositSenderPhone').value.trim();
+  const reference = $('depositReference').value.trim();
+
+  if(page === 2 && (!Number.isFinite(amount) || amount < 1000)){
+    alert('Minimum deposit is UGX 1,000.');
+    return;
+  }
+
+  if(page === 3){
+    if(!phone){
+      alert('Enter the sender phone number.');
+      return;
+    }
+
+    if(reference.length < 3){
+      alert('Enter a valid transaction reference.');
+      return;
+    }
+
+    $('depFinalAmount').textContent = money(amount);
+    $('depFinalMethod').textContent = method;
+    $('depFinalPhone').textContent = phone;
+    $('depFinalReference').textContent = reference;
+  }
+
+  if(page === 2){
+    $('depReviewAmount').textContent = money(amount);
+    $('depReviewMethod').textContent = method;
+    $('depRegisteredPhone').textContent =
+      currentProfile?.phone || 'Not registered';
+  }
+
+  [1,2,3].forEach(n=>{
+    $('depositPage'+n).style.display =
+      n === page ? 'block' : 'none';
+
+    $('depStep'+n).classList.toggle('active',n === page);
+  });
 }
+
+
+
+async function submitDeposit(){
+
+  if(currentProfile?.role!=='admin' &&
+     currentProfile?.account_status!=='active'){
+    alert('Your account is not active.');
+    return;
+  }
+
+  const amount = Number($('depositAmount').value);
+  const method = $('depositMethod').value;
+  const reference = $('depositReference').value.trim();
+  const senderPhone = $('depositSenderPhone').value.trim();
+
+  setBusy('depositSubmit',true);
+
+  try{
+    const {data,error} = await supabaseClient.rpc(
+      'submit_deposit_request',{
+        p_amount:amount,
+        p_payment_method:method,
+        p_payment_reference:reference,
+        p_sender_phone:senderPhone
+      }
+    );
+
+    if(error) throw error;
+
+    $('depositAmount').value='';
+    $('depositReference').value='';
+    $('depositSenderPhone').value='';
+
+    closeModal('depositModal');
+    depositNext(1);
+
+    await refreshAccountData();
+
+    alert('Deposit request submitted successfully. Awaiting admin verification.');
+
+  }catch(err){
+    alert('Deposit failed: '+(err.message || 'Please try again.'));
+  }finally{
+    setBusy('depositSubmit',false,'Confirm Deposit');
+  }
+}
+
+
 async function submitWithdrawal(){
 if(currentProfile?.role!=='admin'&&currentProfile?.account_status!=='active'){alert('Your account is not active.');return;}
 const amount=Number($('withdrawAmount').value),method=$('withdrawMethod').value,phone=$('withdrawPhone').value.trim();
