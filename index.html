@@ -1282,11 +1282,10 @@ async function loadWithdrawalBalance(){
 
 
 
-
 async function submitDeposit(){
 
-  if(currentProfile?.role!=='admin' &&
-     currentProfile?.account_status!=='active'){
+  if(currentProfile?.role !== 'admin' &&
+     currentProfile?.account_status !== 'active'){
     alert('Your account is not active.');
     return;
   }
@@ -1296,23 +1295,38 @@ async function submitDeposit(){
   const reference = $('depositReference').value.trim();
   const senderPhone = $('depositSenderPhone').value.trim();
 
-  setBusy('depositSubmit',true);
+  const accounts = getEligibleDepositAccounts();
 
-  try{
-    const {data,error} = await supabaseClient.rpc(
-      'submit_deposit_request',{
-        p_amount:amount,
-        p_payment_method:method,
-        p_payment_reference:reference,
-        p_sender_phone:senderPhone
+  const account = selectedDepositAccount ||
+    accounts[depositAccountIndex % accounts.length];
+
+  if (!account || account.network !== method) {
+    alert('Please select a valid receiving account.');
+    return;
+  }
+
+  setBusy('depositSubmit', true);
+
+  try {
+    const {data, error} = await supabaseClient.rpc(
+      'submit_deposit_request',
+      {
+        p_amount: amount,
+        p_payment_method: method,
+        p_payment_reference: reference,
+        p_sender_phone: senderPhone,
+        p_payment_account_name: account.name,
+        p_payment_account_number: account.number
       }
     );
 
     if(error) throw error;
 
-    $('depositAmount').value='';
-    $('depositReference').value='';
-    $('depositSenderPhone').value='';
+    selectedDepositAccount = null;
+
+    $('depositAmount').value = '';
+    $('depositReference').value = '';
+    $('depositSenderPhone').value = '';
 
     closeModal('depositModal');
     depositNext(1);
@@ -1321,12 +1335,15 @@ async function submitDeposit(){
 
     alert('Deposit request submitted successfully. Awaiting admin verification.');
 
-  }catch(err){
-    alert('Deposit failed: '+(err.message || 'Please try again.'));
-  }finally{
-    setBusy('depositSubmit',false,'Confirm Deposit');
+  } catch(err) {
+    alert('Deposit failed: ' + (err.message || 'Please try again.'));
+  } finally {
+    setBusy('depositSubmit', false, 'Confirm Deposit');
   }
 }
+
+
+
 
 
 async function submitWithdrawal(){
@@ -1692,42 +1709,83 @@ const depositAccounts = [
   }
 ];
 
+
 let depositAccountIndex = 0;
 let depositRotationTimer = null;
+let selectedDepositAccount = null;
+
+function getEligibleDepositAccounts() {
+  const method = $('depositMethod').value;
+
+  return depositAccounts.filter(account =>
+    account.network === method
+  );
+}
 
 function showDepositAccount() {
-  const account = depositAccounts[depositAccountIndex];
+  const accounts = getEligibleDepositAccounts();
 
-  document.getElementById("depositNetwork").textContent = account.network;
-  document.getElementById("depositAccountName").textContent = account.name;
-  document.getElementById("depositAccountNumber").textContent = account.number;
+  if (!accounts.length) {
+    $('depositNetwork').textContent = 'No account available';
+    $('depositAccountName').textContent = '';
+    $('depositAccountNumber').textContent = '';
+    return;
+  }
+
+  const account = selectedDepositAccount ||
+    accounts[depositAccountIndex % accounts.length];
+
+  $('depositNetwork').textContent = account.network;
+  $('depositAccountName').textContent = account.name;
+  $('depositAccountNumber').textContent = account.number;
 }
 
 function startDepositRotation() {
-  if (depositRotationTimer) return;
+  stopDepositRotation();
+  selectedDepositAccount = null;
+  depositAccountIndex = 0;
 
   showDepositAccount();
 
   depositRotationTimer = setInterval(() => {
+    if (selectedDepositAccount) return;
+
+    const accounts = getEligibleDepositAccounts();
+    if (!accounts.length) return;
+
     depositAccountIndex =
-      (depositAccountIndex + 1) % depositAccounts.length;
+      (depositAccountIndex + 1) % accounts.length;
 
     showDepositAccount();
   }, 5000);
 }
 
 function stopDepositRotation() {
-  clearInterval(depositRotationTimer);
-  depositRotationTimer = null;
+  if (depositRotationTimer) {
+    clearInterval(depositRotationTimer);
+    depositRotationTimer = null;
+  }
 }
 
 function copyDepositNumber() {
-  const account = depositAccounts[depositAccountIndex];
+  const accounts = getEligibleDepositAccounts();
 
-  navigator.clipboard.writeText(account.number)
-    .then(() => alert("Copied: " + account.number))
-    .catch(() => alert("Please copy this number manually: " + account.number));
+  if (!accounts.length) {
+    alert('No payment account available.');
+    return;
+  }
+
+  selectedDepositAccount =
+    accounts[depositAccountIndex % accounts.length];
+
+  showDepositAccount();
+  stopDepositRotation();
+
+  navigator.clipboard.writeText(selectedDepositAccount.number)
+    .then(() => alert('Copied: ' + selectedDepositAccount.number))
+    .catch(() => alert('Copy manually: ' + selectedDepositAccount.number));
 }
+
 
 </script>
 </body>
