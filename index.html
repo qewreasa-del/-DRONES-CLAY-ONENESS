@@ -1605,6 +1605,30 @@ async function recordFiveMillionRentalIncome() {
         'Pool balance: UGX ' + data
     );
 }
+  
+async function collectPepperReward(code) {
+  try {
+    const { data, error } = await supabaseClient.rpc(
+      'collect_pepper_reward',
+      { p_reward_code: code }
+    );
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    alert('Congratulations! UGX ' + Number(data).toLocaleString() +
+          ' reward credited to your wallet.');
+
+    await loadWalletData();
+    await updateDashboard();
+
+  } catch (err) {
+    alert('Reward collection failed: ' + err.message);
+  }
+}
+
 
 </script>
 </body>
