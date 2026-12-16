@@ -349,15 +349,26 @@ button:disabled{opacity:.6;cursor:not-allowed}
     </div>
 
     <div class="list-row">
-      <span>Team members</span>
-      <strong id="referralCount">0</strong>
-    </div>
+  <span>Team members</span>
+  <strong id="referralCount">0</strong>
+</div>
+
+<h3>My Invited Members</h3>
+<div id="referralTeamList">
+  <div class="empty">Loading team members...</div>
+</div>
 
     <div class="list-row">
-      <span>Referral earnings</span>
-      <strong id="referralEarnings">0 UGX</strong>
-    </div>
-  </div>
+  <span>Referral earnings</span>
+  <strong id="referralEarnings">0 UGX</strong>
+</div>
+
+<h3>Referral Commission History</h3>
+<div id="referralCommissionList">
+  <div class="empty">No paid commissions yet.</div>
+</div>
+
+</div>
 </section>
 
   
@@ -795,21 +806,49 @@ async function logout(){
   message('You have signed out.',true);
 }
 
+
 async function loadReferralCount(){
   if(!currentUser) return;
 
   const {data,error}=await supabaseClient
     .from('referrals')
-    .select('id')
+    .select('referred_id')
     .eq('referrer_id',currentUser.id);
 
   if(error){
     console.log('Referral error:',error);
     $('referralCount').textContent='Error';
+    $('referralTeamList').textContent='Could not load team members.';
     return;
   }
 
-  $('referralCount').textContent=data.length;
+  const referrals=data||[];
+  $('referralCount').textContent=referrals.length;
+
+  const memberIds=referrals.map(r=>r.referred_id);
+
+  if(memberIds.length===0){
+    $('referralTeamList').innerHTML=
+      '<div class="empty">No invited members yet.</div>';
+  }else{
+    const {data:members,error:memberError}=await supabaseClient
+      .from('profiles')
+      .select('id,username')
+      .in('id',memberIds);
+
+    if(memberError){
+      console.log('Team members error:',memberError);
+      $('referralTeamList').textContent='Could not load usernames.';
+    }else{
+      $('referralTeamList').innerHTML=(members||[])
+        .map(member=>`
+          <div class="list-row">
+            <span>${escapeHtml(member.username||'Member')}</span>
+            <strong>Invited</strong>
+          </div>
+        `).join('') || '<div class="empty">No members found.</div>';
+    }
+  }
 
   const {data:commissions,error:commissionError}=await supabaseClient
     .from('referral_commissions')
@@ -823,13 +862,14 @@ async function loadReferralCount(){
     return;
   }
 
-  const total=commissions.reduce(
+  const total=(commissions||[]).reduce(
     (sum,item)=>sum+Number(item.commission_amount),0
   );
 
   $('referralEarnings').textContent=
     total.toLocaleString('en-UG')+' UGX';
 }
+
 
 async function loadAccount(user){
 currentUser=user;
