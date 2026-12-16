@@ -454,6 +454,22 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <div class="glass hidden" id="adminPanel"><h3>Admin • Member Management</h3><p class="muted">View member accounts and change account status. Admin accounts cannot be changed here.</p><div class="admin-tools"><label>Search members</label><input id="adminMemberSearch" placeholder="Search username or phone" oninput="filterAdminMembers()"><button class="main-btn" id="adminRefresh" onclick="loadAdminMembers()">Refresh Members</button><div id="adminMemberList"><div class="empty">Loading members…</div></div></div>
 <div class="admin-tools"><h3>Deposit Requests</h3><button class="main-btn light" onclick="loadAdminQueues()">Refresh Deposit Requests</button><div id="adminDepositList"><div class="empty">Loading requests…</div></div></div>
 <div class="admin-tools"><h3>Withdrawal Requests</h3><button class="main-btn light" onclick="loadAdminQueues()">Refresh Withdrawal Requests</button><div id="adminWithdrawalList"><div class="empty">Loading requests…</div></div></div>
+  <div class="admin-tools">
+  <h3>Record Completed Business Sale</h3>
+  <label>Buyer username</label>
+  <input id="saleBuyerUsername" placeholder="Enter buyer username">
+
+  <label>Sale amount (UGX)</label>
+  <input id="saleAmount" type="number" min="1" placeholder="Enter amount">
+
+  <label>Sale reference</label>
+  <input id="saleReference" placeholder="Enter unique sale reference">
+
+  <button class="main-btn" onclick="recordBusinessSale()">
+    Record Sale & Pay Commission
+  </button>
+  <div id="saleMessage"></div>
+  </div>
 </div>
 </section>
 <footer>PCW PPP • Computing Node Rental</footer>
@@ -1151,6 +1167,56 @@ const byId=new Map(packages.map(x=>[String(x.id),x]));
 box.innerHTML=rows.map(r=>{const pkg=byId.get(String(r.package_id))||{};return `<div class="investment-card"><div class="admin-member-head"><strong>${escapeHtml(pkg.package_code||('Package #'+r.package_id))}</strong><span class="status">${escapeHtml(String(r.status||'unknown').toUpperCase())}</span></div><div class="muted">Series: ${escapeHtml(pkg.series||'—')}<br>Amount paid: ${money(r.amount_paid)}<br>Duration: ${pkg.duration_days?escapeHtml(pkg.duration_days)+' days':'—'}<br>Purchased: ${r.purchased_at?new Date(r.purchased_at).toLocaleString():'—'}</div></div>`}).join('');
 }catch(err){box.innerHTML='<div class="notice">Could not load investments: '+escapeHtml(err.message||'Unknown error')+'</div>';}
 }
+  async function recordBusinessSale(){
+  if(!currentProfile||currentProfile.role!=='admin'){
+    alert('Admin access required');
+    return;
+  }
+
+  const username=$('saleBuyerUsername').value.trim().toLowerCase();
+  const amount=Number($('saleAmount').value);
+  const reference=$('saleReference').value.trim();
+  const message=$('saleMessage');
+
+  if(!username||amount<=0||!reference){
+    message.textContent='Fill in all fields correctly.';
+    return;
+  }
+
+  message.textContent='Recording sale...';
+
+  const {data:buyer,error:buyerError}=await supabaseClient
+    .from('profiles')
+    .select('id')
+    .eq('username',username)
+    .maybeSingle();
+
+  if(buyerError||!buyer){
+    message.textContent='Buyer username not found.';
+    return;
+  }
+
+  const {data,error}=await supabaseClient.rpc(
+    'record_completed_business_sale',
+    {
+      p_buyer_id:buyer.id,
+      p_amount:amount,
+      p_reference:reference
+    }
+  );
+
+  if(error){
+    message.textContent='Error: '+error.message;
+    return;
+  }
+
+  message.textContent='Sale recorded. Referral commission: '+
+    Number(data).toLocaleString('en-UG')+' UGX';
+
+  $('saleBuyerUsername').value='';
+  $('saleAmount').value='';
+  $('saleReference').value='';
+  }
 async function loadAdminQueues(){
 if(!currentProfile||currentProfile.role!=='admin')return;
 const dbox=$('adminDepositList'),wbox=$('adminWithdrawalList');
