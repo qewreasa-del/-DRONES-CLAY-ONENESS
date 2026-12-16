@@ -514,6 +514,11 @@ button:disabled{opacity:.6;cursor:not-allowed}
 onclick="verifyPepperSale('064d3020-b90f-4b25-b028-0d89bd48bbbc')">
   Verify UGX 50,000 Sale
     </button>
+    
+<button onclick="recordFiveMillionRentalIncome()">
+    Record UGX 5,000,000 Rental Income
+</button>
+
   </div>
 </div>
 </section>
@@ -1580,6 +1585,37 @@ if(data.session){await loadAccount(data.session.user)}
 
   alert('Pepper Rewards funded: UGX ' + data);
   }
+  
+async function recordFiveMillionRentalIncome() {
+    const amount = 5000000;
+    const reference = '12wettty789998776655';
+
+    const confirmed = confirm(
+        'Record UGX 5,000,000 as genuine rental income?'
+    );
+
+    if (!confirmed) return;
+
+    const { data, error } = await supabaseClient.rpc(
+        'record_rental_income',
+        {
+            p_amount: amount,
+            p_reference: reference
+        }
+    );
+
+    if (error) {
+        alert('Recording failed: ' + error.message);
+        return;
+    }
+
+    alert(
+        'Rental income recorded successfully!\n' +
+        'Amount: UGX 5,000,000\n' +
+        'Pool balance: UGX ' + data
+    );
+}
+
 </script>
 </body>
 </html>
