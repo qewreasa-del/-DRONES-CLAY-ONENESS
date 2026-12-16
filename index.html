@@ -1017,15 +1017,71 @@ function openModal(id){
   }
 }
 
-function closeModal(id){$(id).classList.remove('show')}
-function renderPlans(filter='all'){
-const container=$('plansContainer');container.innerHTML='';
-plans.filter(p=>filter==='all'||p.series===filter).forEach((p,i)=>{
-const daily=p.profit/p.days,card=document.createElement('div');card.className='plan-card '+(i%2?'orange':'');
-card.innerHTML=`<div class="powerbank-box"><img src="${p.image}" alt="${p.id} computer node"></div><div class="plan-body"><div class="plan-top"><div class="plan-name">${p.id}</div><div class="roi-badge">Proposed figures</div></div><div class="plan-info"><div class="row"><span class="label">PRICE</span><span class="value">${money(p.price)}</span></div><div class="row"><span class="label">CYCLES</span><span class="value">${p.days} Days</span></div><div class="row"><span class="label">SERIES</span><span class="value">${p.series}</span></div></div><div class="income-row"><div class="income-box"><div class="title">▶ DAILY ILLUSTRATION</div><div class="amount">${money(daily)}</div></div><div class="income-box"><div class="title">▶ TOTAL ILLUSTRATION</div><div class="amount">${money(p.profit)}</div></div></div><button class="buy-btn" onclick="selectPlan('${p.id}')">View Package</button></div>`;
-container.appendChild(card);
-});
+
+function closeModal(id){
+    $(id).classList.remove('show');
 }
+
+function renderPlans(filter='all'){
+    const container = $('plansContainer');
+    container.innerHTML = '';
+
+    plans.filter(p => filter === 'all' || p.series === filter).forEach((p,i) => {
+        const daily = p.profit / p.days;
+        const card = document.createElement('div');
+
+        card.className = 'plan-card ' + (i % 2 ? 'orange' : '');
+
+        card.innerHTML = `
+            <div class="powerbank-box">
+                <img src="${p.image}" alt="${p.id} computer node">
+            </div>
+
+            <div class="plan-body">
+                <div class="plan-top">
+                    <div class="plan-name">${p.id}</div>
+                    <div class="roi-badge">Package Breakdown</div>
+                </div>
+
+                <div class="plan-info">
+                    <div class="row">
+                        <span class="label">PRICE</span>
+                        <span class="value">${money(p.price)}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">CYCLES</span>
+                        <span class="value">${p.days} Days</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">SERIES</span>
+                        <span class="value">${p.series}</span>
+                    </div>
+                </div>
+
+                <div class="income-row">
+                    <div class="income-box">
+                        <div class="title">▶ DAILY RENTAL VALUE</div>
+                        <div class="amount">${money(daily)}</div>
+                    </div>
+
+                    <div class="income-box">
+                        <div class="title">▶ TOTAL PACKAGE VALUE</div>
+                        <div class="amount">${money(p.profit)}</div>
+                    </div>
+                </div>
+
+                <button class="buy-btn" onclick="selectPlan('${p.id}')">
+                    View Package
+                </button>
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
 function filterPlans(filter,button){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));button.classList.add('active');renderPlans(filter)}
 function selectPlan(id){
     selectedPlan = plans.find(p => p.id === id);
