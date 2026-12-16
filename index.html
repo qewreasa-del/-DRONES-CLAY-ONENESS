@@ -951,7 +951,15 @@ $(page).classList.add('active');
 document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
 window.scrollTo({top:0,behavior:'smooth'});
 }
-function openModal(id){$(id).classList.add('show')}
+
+function openModal(id){
+  $(id).classList.add('show');
+
+  if(id === 'withdrawModal'){
+    loadWithdrawalBalance();
+  }
+}
+
 function closeModal(id){$(id).classList.remove('show')}
 function renderPlans(filter='all'){
 const container=$('plansContainer');container.innerHTML='';
@@ -1091,6 +1099,30 @@ async function withdrawNext(page){
     $('withStep'+n).classList.toggle('active',n === page);
   });
 }
+  
+async function loadWithdrawalBalance(){
+  if(!currentUser) return;
+
+  $('withdrawBalance').textContent = 'Loading...';
+
+  const {data,error} = await supabaseClient
+    .from('profiles')
+    .select('balance')
+    .eq('id',currentUser.id)
+    .single();
+
+  if(error){
+    console.log('Withdrawal balance error:',error);
+    $('withdrawBalance').textContent = 'Unable to load';
+    return;
+  }
+
+  balance = Number(data.balance || 0);
+  currentProfile.balance = balance;
+
+  $('withdrawBalance').textContent = money(balance);
+}
+
 
 
 
