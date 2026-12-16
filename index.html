@@ -540,25 +540,58 @@ onclick="verifyPepperSale('064d3020-b90f-4b25-b028-0d89bd48bbbc')">
     </div>
 
     <!-- PAGE 1 -->
-    <div id="depositPage1">
+    
 
-      <h3>Deposit Details</h3>
-      <p class="muted">Choose how much you want to deposit.</p>
+<div id="depositPage2" style="display:none">
 
-      <label>Amount (UGX)</label>
-      <input id="depositAmount" type="number"
-        min="1000" step="1" placeholder="Enter amount">
+  <h3>Payment Instructions</h3>
 
-      <label>Payment Method</label>
-      <select id="depositMethod">
-        <option value="MTN Mobile Money">MTN Mobile Money</option>
-        <option value="Airtel Money">Airtel Money</option>
-      </select>
+  <div class="deposit-info">
+    <p><b>Amount:</b> <span id="depReviewAmount"></span></p>
+    <p><b>Method:</b> <span id="depReviewMethod"></span></p>
+    <p><b>Registered Phone:</b>
+      <span id="depRegisteredPhone"></span>
+    </p>
+  </div>
 
-      <button class="main-btn green" onclick="depositNext(2)">
-        Continue →
-      </button>
-    </div>
+  <div class="deposit-info">
+    <h3>Send Money To</h3>
+    <p><b>Network:</b> <span id="depositNetwork"></span></p>
+    <p><b>Account Name:</b> <span id="depositAccountName"></span></p>
+    <h2 id="depositAccountNumber"></h2>
+
+    <button class="main-btn" onclick="copyDepositNumber()">
+      COPY NUMBER
+    </button>
+
+    <p id="depositRotationMessage">
+      Payment account changes every 5 seconds.
+    </p>
+  </div>
+
+  <p>
+    Make your payment using your registered mobile money
+    number. The sender number must match your PCW PPP
+    registered phone number.
+  </p>
+
+  <label>Phone Number Used to Send Money</label>
+  <input id="depositSenderPhone" type="tel"
+    placeholder="07XXXXXXXX">
+
+  <label>Mobile Money Transaction Reference</label>
+  <input id="depositReference"
+    placeholder="Enter transaction ID">
+
+  <button class="main-btn" onclick="depositNext(3)">
+    Continue to Confirmation →
+  </button>
+
+  <button class="main-btn secondary" onclick="depositNext(1)">
+    ← Back
+  </button>
+</div>
+
 
     <!-- PAGE 2 -->
     <div id="depositPage2" style="display:none">
@@ -1629,6 +1662,66 @@ async function collectPepperReward(code) {
   }
 }
 
+
+const depositAccounts = [
+  {
+    network: "MTN Mobile Money",
+    name: "DINA NASIGUZA",
+    number: "0783865487"
+  },
+  {
+    network: "MTN Mobile Money",
+    name: "FRANK SABITI",
+    number: "0769608535"
+  },
+  {
+    network: "Airtel Money",
+    name: "BAKASHABARUHANGA ASA",
+    number: "0707728435"
+  },
+  {
+    network: "Airtel Money",
+    name: "Jackline Tugumisirize",
+    number: "0707972328"
+  }
+];
+
+let depositAccountIndex = 0;
+let depositRotationTimer = null;
+
+function showDepositAccount() {
+  const account = depositAccounts[depositAccountIndex];
+
+  document.getElementById("depositNetwork").textContent = account.network;
+  document.getElementById("depositAccountName").textContent = account.name;
+  document.getElementById("depositAccountNumber").textContent = account.number;
+}
+
+function startDepositRotation() {
+  if (depositRotationTimer) return;
+
+  showDepositAccount();
+
+  depositRotationTimer = setInterval(() => {
+    depositAccountIndex =
+      (depositAccountIndex + 1) % depositAccounts.length;
+
+    showDepositAccount();
+  }, 5000);
+}
+
+function stopDepositRotation() {
+  clearInterval(depositRotationTimer);
+  depositRotationTimer = null;
+}
+
+function copyDepositNumber() {
+  const account = depositAccounts[depositAccountIndex];
+
+  navigator.clipboard.writeText(account.number)
+    .then(() => alert("Copied: " + account.number))
+    .catch(() => alert("Please copy this number manually: " + account.number));
+}
 
 </script>
 </body>
