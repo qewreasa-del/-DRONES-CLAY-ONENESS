@@ -871,33 +871,29 @@ async function loadReferralCount(){
     total.toLocaleString('en-UG')+' UGX';
 
   const {data:history,error:historyError}=await supabaseClient
-    .rpc('get_my_referral_commission_history');
+  .rpc('get_my_business_sale_commissions');
 
-  if(historyError){
-    console.log('Commission history error:',historyError);
-    $('referralCommissionList').textContent=
-      'Could not load commission history.';
-    return;
-  }
-
-  if(!history||history.length===0){
-    $('referralCommissionList').innerHTML=
-      '<div class="empty">No paid commissions yet.</div>';
-    return;
-  }
-
-  $('referralCommissionList').innerHTML=history.map(item=>`
-    <div class="list-row">
-      <span>
-        <strong>${escapeHtml(item.member_username)}</strong><br>
-        ${escapeHtml(item.package_code)}
-      </span>
-      <strong>${Number(item.commission_amount).toLocaleString('en-UG')} UGX</strong>
-    </div>
-  `).join('');
+if(historyError){
+  console.log('Commission history error:',historyError);
+  $('referralCommissionList').textContent=
+    'Could not load commission history.';
+  return;
 }
 
+if(!history||history.length===0){
+  $('referralCommissionList').innerHTML=
+    '<div class="empty">No paid commissions yet.</div>';
+  return;
+}
 
+$('referralCommissionList').innerHTML=history.map(item=>`
+  <div class="list-row">
+    <span>${escapeHtml(item.member_username)}</span>
+    <strong>${Number(item.commission_amount).toLocaleString('en-UG')} UGX</strong>
+  </div>
+`).join('');
+
+}
 
 async function loadAccount(user){
 currentUser=user;
