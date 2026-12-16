@@ -782,6 +782,24 @@ const {error}=await supabaseClient.auth.signOut();
 if(error){alert(error.message);return}
 currentUser=null;currentProfile=null;$('appShell').classList.add('hidden');$('authScreen').classList.remove('hidden');setAuthMode('login');message('You have signed out.',true);
 }
+  
+async function loadReferralCount(){
+  if(!currentUser) return;
+
+  const { count, error } = await supabaseClient
+    .from('referrals')
+    .select('id', { count: 'exact', head: true })
+    .eq('referrer_id', currentUser.id);
+
+  if(error){
+    console.error('Referral count error:', error);
+    $('referralCount').textContent = 'Error';
+    return;
+  }
+
+  $('referralCount').textContent = count ?? 0;
+}
+
 async function loadAccount(user){
 currentUser=user;
 const {data:profile,error}=await supabaseClient.from('profiles').select('id,username,phone,role,balance,created_at,account_status').eq('id',user.id).single();
@@ -795,7 +813,11 @@ $('profilePhone').value=profile.phone||'';$('profileCreated').value=profile.crea
 $('profileStatusBadge').textContent=profile.account_status||'active';
 $('adminPanel').classList.toggle('hidden',profile.role!=='admin');
 $('referralCode').value=profile.username||'';
-await Promise.all([loadWalletData(),loadPackages()]);
+await Promise.all([
+  loadWalletData(),
+  loadPackages(),
+  loadReferralCount()
+]);
 if(profile.role==='admin'){
   await Promise.all([
     loadAdminMembers(),
