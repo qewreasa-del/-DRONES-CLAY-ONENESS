@@ -798,20 +798,20 @@ async function logout(){
 async function loadReferralCount(){
   if(!currentUser) return;
 
-  const {count,error}=await supabaseClient
+  const {data,error}=await supabaseClient
     .from('referrals')
-    .select('id',{count:'exact',head:true})
+    .select('id')
     .eq('referrer_id',currentUser.id);
 
   if(error){
-    console.log('Referral error:',error);
-    $('referralCount').textContent=JSON.stringify(error);
+    console.log('Referral error details:',error);
+    $('referralCount').textContent =
+      error.message || error.code || 'Could not load referrals';
     return;
   }
 
-  $('referralCount').textContent=count ?? 0;
+  $('referralCount').textContent = data.length;
 }
-
 
 
 async function loadAccount(user){
