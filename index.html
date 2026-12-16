@@ -805,7 +805,7 @@ async function loadReferralCount(){
 
   if(error){
     console.log('Referral error:',error);
-    $('referralCount').textContent='Error: '+error.message;
+    $('referralCount').textContent=JSON.stringify(error);
     return;
   }
 
