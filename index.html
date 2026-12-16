@@ -779,10 +779,7 @@ return err&&err.message?err.message:'Unable to complete the request. Please try 
 }
 async function logout(){
 const {error}=await supabaseClient.auth.signOut();
-if(error){alert(error.message);return}
-currentUser=null;currentProfile=null;$('appShell').classList.add('hidden');$('authScreen').classList.remove('hidden');setAuthMode('login');message('You have signed out.',true);
-}
-  
+if(
 async function loadReferralCount(){
   if(!currentUser) return;
 
@@ -792,13 +789,18 @@ async function loadReferralCount(){
     .eq('referrer_id', currentUser.id);
 
   if(error){
-    console.error('Referral count error:', error);
-    $('referralCount').textContent = 'Error';
+    console.log('Referral error:', error);
+    $('referralCount').textContent = error.message;
     return;
   }
 
   $('referralCount').textContent = count ?? 0;
 }
+error){alert(error.message);return}
+currentUser=null;currentProfile=null;$('appShell').classList.add('hidden');$('authScreen').classList.remove('hidden');setAuthMode('login');message('You have signed out.',true);
+}
+  
+
 
 async function loadAccount(user){
 currentUser=user;
