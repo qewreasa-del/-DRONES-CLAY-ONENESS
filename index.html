@@ -1026,11 +1026,31 @@ function depositNext(page){
 }
   
 
-function withdrawNext(page){
+
+async function withdrawNext(page){
+
+  if(!currentUser) return;
+
+  // Fetch the latest wallet balance from Supabase
+  const {data,error} = await supabaseClient
+    .from('profiles')
+    .select('balance,phone')
+    .eq('id',currentUser.id)
+    .single();
+
+  if(error){
+    alert('Could not load wallet balance: '+error.message);
+    return;
+  }
+
+  balance = Number(data.balance || 0);
+  currentProfile.balance = balance;
+
+  // Show live available balance
+  $('withdrawBalance').textContent = money(balance);
 
   const amount = Number($('withdrawAmount').value);
-  const method = $('withdrawMethod').value;
-  const phone = currentProfile?.phone || '';
+  const phone = data.phone || '';
 
   if(page === 2){
 
@@ -1039,9 +1059,10 @@ function withdrawNext(page){
       return;
     }
 
-    $('withdrawBalance').textContent = money(
-      currentProfile?.balance || 0
-    );
+    if(amount > balance){
+      alert('Insufficient wallet balance.');
+      return;
+    }
 
     $('withdrawPhone').value = phone;
   }
@@ -1049,29 +1070,25 @@ function withdrawNext(page){
   if(page === 3){
 
     if(!phone){
-      alert('Your account has no registered phone number. Contact admin.');
+      alert('Your account has no registered phone number.');
       return;
     }
 
-    if(amount > Number(currentProfile?.balance || 0)){
-      alert('Insufficient wallet balance.');
+    if(amount > balance || amount < 1000){
+      alert('Invalid withdrawal amount or insufficient balance.');
       return;
     }
 
     $('withFinalAmount').textContent = money(amount);
-    $('withFinalMethod').textContent = method;
+    $('withFinalMethod').textContent = $('withdrawMethod').value;
     $('withFinalPhone').textContent = phone;
   }
 
   [1,2,3].forEach(n=>{
-
     $('withdrawPage'+n).style.display =
       n === page ? 'block' : 'none';
 
-    $('withStep'+n).classList.toggle(
-      'active', n === page
-    );
-
+    $('withStep'+n).classList.toggle('active',n === page);
   });
 }
 
