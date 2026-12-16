@@ -654,22 +654,74 @@ function setAuthMode(mode){
 $('loginForm').classList.toggle('hidden',mode!=='login');$('registerForm').classList.toggle('hidden',mode!=='register');
 $('loginTab').classList.toggle('active',mode==='login');$('registerTab').classList.toggle('active',mode==='register');message('');
 }
+
 async function register(event){
 event.preventDefault();
-const username=normalizeUsername($('registerUsername').value),phone=$('registerPhone').value.trim(),password=$('registerPassword').value,confirm=$('confirmPassword').value;
-if(!validUsername(username)){message('Username must be 3–24 characters and use only letters, numbers or underscores.');return}
-if(phone.replace(/\D/g,'').length<9){message('Enter a valid phone number.');return}
-if(password.length<8){message('Password must be at least 8 characters.');return}
-if(password!==confirm){message('The passwords do not match.');return}
-setBusy('registerButton',true);
-try{
-const {data,error}=await supabaseClient.auth.signUp({email:internalEmail(username),password,options:{data:{username,phone}}});
-if(error)throw error;
-if(data.session){message('Account created. Signing you in…',true);await loadAccount(data.session.user)}
-else{message('Registration submitted. If email confirmation is enabled in Supabase, turn Confirm email OFF; this site does not collect email addresses.')}
-}catch(err){message(authError(err))}
-finally{setBusy('registerButton',false,'Create Account')}
+
+const username=normalizeUsername($('registerUsername').value);
+const phone=$('registerPhone').value.trim();
+const password=$('registerPassword').value;
+const confirm=$('confirmPassword').value;
+
+// Get referral username from the website URL
+const referralUsername=new URLSearchParams(window.location.search).get('ref');
+const referrer_username=referralUsername
+  ? normalizeUsername(referralUsername)
+  : null;
+
+if(!validUsername(username)){
+message('Username must be 3–24 characters and use only letters, numbers or underscores.');
+return;
 }
+
+if(phone.replace(/\D/g,'').length<9){
+message('Enter a valid phone number.');
+return;
+}
+
+if(password.length<8){
+message('Password must be at least 8 characters.');
+return;
+}
+
+if(password!==confirm){
+message('The passwords do not match.');
+return;
+}
+
+setBusy('registerButton',true);
+
+try{
+const {data,error}=await supabaseClient.auth.signUp({
+email:internalEmail(username),
+password,
+options:{
+data:{
+username,
+phone,
+referrer_username
+}
+}
+});
+
+if(error)throw error;
+
+if(data.session){
+message('Account created. Signing you in…',true);
+await loadAccount(data.session.user);
+}
+else{
+message('Registration submitted. If email confirmation is enabled in Supabase, turn Confirm email OFF; this site does not collect email addresses.');
+}
+
+}catch(err){
+message(authError(err));
+}
+finally{
+setBusy('registerButton',false,'Create Account');
+}
+}
+
 async function login(event){
 event.preventDefault();
 const username=normalizeUsername($('loginUsername').value),password=$('loginPassword').value;
