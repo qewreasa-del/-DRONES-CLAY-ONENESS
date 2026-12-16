@@ -355,7 +355,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
     <div class="list-row">
       <span>Referral earnings</span>
-      <strong>0 UGX</strong>
+      <strong id="referralEarnings">0 UGX</strong>
     </div>
   </div>
 </section>
@@ -804,15 +804,32 @@ async function loadReferralCount(){
     .eq('referrer_id',currentUser.id);
 
   if(error){
-    console.log('Referral error details:',error);
-    $('referralCount').textContent =
-      error.message || error.code || 'Could not load referrals';
+    console.log('Referral error:',error);
+    $('referralCount').textContent='Error';
     return;
   }
 
-  $('referralCount').textContent = data.length;
-}
+  $('referralCount').textContent=data.length;
 
+  const {data:commissions,error:commissionError}=await supabaseClient
+    .from('referral_commissions')
+    .select('commission_amount')
+    .eq('referrer_id',currentUser.id)
+    .eq('status','paid');
+
+  if(commissionError){
+    console.log('Commission error:',commissionError);
+    $('referralEarnings').textContent='Error';
+    return;
+  }
+
+  const total=commissions.reduce(
+    (sum,item)=>sum+Number(item.commission_amount),0
+  );
+
+  $('referralEarnings').textContent=
+    total.toLocaleString('en-UG')+' UGX';
+}
 
 async function loadAccount(user){
 currentUser=user;
