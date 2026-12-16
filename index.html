@@ -541,6 +541,31 @@ onclick="verifyPepperSale('064d3020-b90f-4b25-b028-0d89bd48bbbc')">
 
     <!-- PAGE 1 -->
     
+<div id="depositPage1">
+
+  <h3>Deposit Details</h3>
+
+  <label>Deposit Amount (UGX)</label>
+  <input
+    id="depositAmount"
+    type="number"
+    min="1000"
+    placeholder="Enter deposit amount"
+  >
+
+  <label>Select Payment Method</label>
+  <select id="depositMethod">
+    <option value="MTN Mobile Money">MTN Mobile Money</option>
+    <option value="Airtel Money">Airtel Money</option>
+  </select>
+
+  <button class="main-btn" onclick="depositNext(2)">
+    Continue to Payment →
+  </button>
+
+</div>
+
+    
 
 <div id="depositPage2" style="display:none">
 
