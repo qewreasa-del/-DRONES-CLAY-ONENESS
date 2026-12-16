@@ -462,8 +462,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <label>Sale amount (UGX)</label>
   <input id="saleAmount" type="number" min="1" placeholder="Enter amount">
 
-  <label>Sale reference</label>
-  <input id="saleReference" placeholder="Enter unique sale reference">
+  
 
   <button class="main-btn" onclick="recordBusinessSale()">
     Record Sale & Pay Commission
@@ -1175,11 +1174,11 @@ box.innerHTML=rows.map(r=>{const pkg=byId.get(String(r.package_id))||{};return `
 
   const username=$('saleBuyerUsername').value.trim().toLowerCase();
   const amount=Number($('saleAmount').value);
-  const reference=$('saleReference').value.trim();
+  const reference='SALE-'+crypto.randomUUID();
   const message=$('saleMessage');
 
-  if(!username||amount<=0||!reference){
-    message.textContent='Fill in all fields correctly.';
+  if(!username||amount<=0){
+    message.textContent='Enter buyer username and valid amount.';
     return;
   }
 
@@ -1210,12 +1209,11 @@ box.innerHTML=rows.map(r=>{const pkg=byId.get(String(r.package_id))||{};return `
     return;
   }
 
-  message.textContent='Sale recorded. Referral commission: '+
+  message.textContent='Sale recorded. Commission: '+
     Number(data).toLocaleString('en-UG')+' UGX';
 
   $('saleBuyerUsername').value='';
   $('saleAmount').value='';
-  $('saleReference').value='';
   }
 async function loadAdminQueues(){
 if(!currentProfile||currentProfile.role!=='admin')return;
