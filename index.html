@@ -1028,9 +1028,19 @@ container.appendChild(card);
 }
 function filterPlans(filter,button){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));button.classList.add('active');renderPlans(filter)}
 function selectPlan(id){
-selectedPlan=plans.find(p=>p.id===id);
-$('purchaseDetails').innerHTML=`<h2>${selectedPlan.id}</h2><p>Package price: <strong>${money(selectedPlan.price)}</strong></p><p>Duration: <strong>${selectedPlan.days} days</strong></p><p class="muted">Illustrative earnings are not guaranteed. Purchasing a package does not create rental income.</p>`;
-openModal('purchaseModal');
+    selectedPlan = plans.find(p => p.id === id);
+
+    $('purchaseDetails').innerHTML = `
+        <h2>${selectedPlan.id}</h2>
+        <p>Package value: <strong>${money(selectedPlan.price)}</strong></p>
+        <p>Rental duration: <strong>${selectedPlan.days} days</strong></p>
+        <p class="muted">
+            Illustrative rental values are not guaranteed.
+            Purchasing a package does not guarantee rental income.
+        </p>
+    `;
+
+    openModal('purchaseModal');
 }
 async function confirmPurchase(){
 if(!selectedPlan||!currentUser)return;
