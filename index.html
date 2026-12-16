@@ -431,8 +431,38 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <section class="page" id="profile"><h3 class="section-title">My Account</h3>
 <div class="glass" style="text-align:center"><div class="profile-icon">👤</div><h2 id="profileDisplay">PCW PPP Member</h2><p class="muted" id="profileStatus">Signed in</p></div>
 <div class="glass"><label>Username</label><input id="profileUsername" readonly><label>Phone number</label><input id="profilePhone" readonly><label>Account created</label><input id="profileCreated" readonly></div>
-<div class="glass"><div class="list-row"><span>Account status</span><span class="status" id="profileStatusBadge">Active</span></div><div class="list-row"><span>Platform</span><strong>PCW PPP</strong></div><button class="main-btn light" onclick="showPage('support')">Contact Support</button><button class="main-btn orange" onclick="logout()">Logout</button></div>
-  <div class="admin-tools">
+
+<div class="glass">
+
+  <div class="list-row">
+    <span>Account status</span>
+    <span class="status" id="profileStatusBadge">Active</span>
+  </div>
+
+  <div class="list-row">
+    <span>Platform</span>
+    <strong>PCW PPP</strong>
+  </div>
+
+  <button
+    type="button"
+    class="main-btn light"
+    onclick="showPage('support')">
+    Contact Support
+  </button>
+
+  <button
+  type="button"
+  class="main-btn orange"
+  id="logoutButton"
+  onclick="logout()">
+  Logout
+</button>
+
+</div>
+
+<div class="admin-tools">
+
   <h3>Admin Overview</h3>
   <div class="admin-stats">
     <div class="admin-stat">
@@ -805,21 +835,31 @@ return err&&err.message?err.message:'Unable to complete the request. Please try 
 }
 
 
+
 async function logout(){
-  const {error}=await supabaseClient.auth.signOut();
+  try {
+    const {error} = await supabaseClient.auth.signOut();
 
-  if(error){
-    alert(error.message);
-    return;
+    if(error) throw error;
+
+    currentUser = null;
+    currentProfile = null;
+    balance = 0;
+    transactions = [];
+    purchases = [];
+
+    $('appShell').classList.add('hidden');
+    $('authScreen').classList.remove('hidden');
+
+    setAuthMode('login');
+
+    message('You have signed out successfully.',true);
+
+  } catch(err) {
+    alert('Logout failed: '+err.message);
   }
-
-  currentUser=null;
-  currentProfile=null;
-  $('appShell').classList.add('hidden');
-  $('authScreen').classList.remove('hidden');
-  setAuthMode('login');
-  message('You have signed out.',true);
 }
+
 
 
 
