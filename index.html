@@ -324,9 +324,42 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <div class="list-row"><div><strong>Wallet services</strong><div class="muted">Deposit and withdrawal requests are submitted for review; submission does not mean payment has been completed.</div></div><span class="status">Info</span></div>
 </div></section>
 
-<section class="page" id="referrals"><h3 class="section-title">Referral Team</h3><div class="glass"><div style="text-align:center"><div style="font-size:2.5rem">👥</div><h2>Invite Friends</h2><p class="muted">Referral tracking is not yet enabled for this account.</p></div>
-<label>Your username</label><input id="referralCode" readonly><button class="main-btn" onclick="copyReferral()">Copy Username</button><div class="notice">Referral links, team members and commissions are not connected yet.</div>
-<div class="list-row"><span>Team members</span><strong>Not available</strong></div><div class="list-row"><span>Referral earnings</span><strong>0 UGX</strong></div></div></section>
+
+<section class="page" id="referrals">
+  <h3 class="section-title">Referral Team</h3>
+  <div class="glass">
+    <div style="text-align:center">
+      <div style="font-size:2.5rem">👥</div>
+      <h2>Invite Friends</h2>
+      <p class="muted">Invite friends using your personal referral link.</p>
+    </div>
+
+    <label>Your username</label>
+    <input id="referralCode" readonly>
+
+    <label>Your referral link</label>
+    <input id="referralLink" readonly>
+
+    <button class="main-btn" onclick="copyReferral()">
+      Copy Referral Link
+    </button>
+
+    <div class="notice">
+      Share your link with friends so their registrations can be linked to your account.
+    </div>
+
+    <div class="list-row">
+      <span>Team members</span>
+      <strong id="referralCount">0</strong>
+    </div>
+
+    <div class="list-row">
+      <span>Referral earnings</span>
+      <strong>0 UGX</strong>
+    </div>
+  </div>
+</section>
+
   
 <section class="page" id="pepperRewards">
   <h3 class="section-title">🌶️ PCW PEPPER REWARDS</h3>
