@@ -1140,6 +1140,8 @@ closeModal('purchaseModal');await refreshAccountData();alert('Package purchase c
 finally{setBusy('purchaseSubmit',false,'Confirm Package Purchase')}
 }
   
+
+  
 function depositNext(page){
 
   const amount = Number($('depositAmount').value);
@@ -1174,6 +1176,10 @@ function depositNext(page){
     $('depReviewMethod').textContent = method;
     $('depRegisteredPhone').textContent =
       currentProfile?.phone || 'Not registered';
+
+    startDepositRotation();
+  } else {
+    stopDepositRotation();
   }
 
   [1,2,3].forEach(n=>{
@@ -1183,7 +1189,7 @@ function depositNext(page){
     $('depStep'+n).classList.toggle('active',n === page);
   });
 }
-  
+
 
 
 async function withdrawNext(page){
