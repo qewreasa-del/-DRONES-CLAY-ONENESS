@@ -1468,6 +1468,27 @@ const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;
 if(data.session){await loadAccount(data.session.user)}
 }catch(err){console.error(err);message('Could not load your account: '+(err.message||'Please refresh.'))}
 })();
+  async function verifyPepperSale(saleId) {
+  if (!currentUser || currentProfile?.role !== 'admin') {
+    alert('Admin access required');
+    return;
+  }
+
+  const { data, error } = await supabaseClient.rpc(
+    'verify_pepper_sale',
+    { p_sale_id: saleId }
+  );
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert(data ? 'Sale verified successfully!' : 'Verification failed');
+}
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
