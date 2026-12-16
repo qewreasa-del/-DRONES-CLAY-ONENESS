@@ -851,34 +851,23 @@ async function loadReferralCount(){
     }
   }
 
-  const {data:commissions,error:commissionError}=await supabaseClient
-    .from('referral_commissions')
-    .select('commission_amount')
-    .eq('referrer_id',currentUser.id)
-    .eq('status','paid');
-
-  if(commissionError){
-    console.log('Commission error:',commissionError);
-    $('referralEarnings').textContent='Error';
-    return;
-  }
-
-  const total=(commissions||[]).reduce(
-    (sum,item)=>sum+Number(item.commission_amount),0
-  );
-
-  $('referralEarnings').textContent=
-    total.toLocaleString('en-UG')+' UGX';
-
   const {data:history,error:historyError}=await supabaseClient
   .rpc('get_my_business_sale_commissions');
 
 if(historyError){
   console.log('Commission history error:',historyError);
+  $('referralEarnings').textContent='Error';
   $('referralCommissionList').textContent=
     'Could not load commission history.';
   return;
 }
+
+const total=(history||[]).reduce(
+  (sum,item)=>sum+Number(item.commission_amount),0
+);
+
+$('referralEarnings').textContent=
+  total.toLocaleString('en-UG')+' UGX';
 
 if(!history||history.length===0){
   $('referralCommissionList').innerHTML=
@@ -892,9 +881,7 @@ $('referralCommissionList').innerHTML=history.map(item=>`
     <strong>${Number(item.commission_amount).toLocaleString('en-UG')} UGX</strong>
   </div>
 `).join('');
-
 }
-
 async function loadAccount(user){
 currentUser=user;
 const {data:profile,error}=await supabaseClient.from('profiles').select('id,username,phone,role,balance,created_at,account_status').eq('id',user.id).single();
