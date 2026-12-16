@@ -1156,10 +1156,27 @@ alert('Member status updated to '+status+'.');
 }
 
 function copyReferral(){
-const text=$('referralCode').value;
-if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>alert('Username copied. Referral tracking is not enabled yet.')).catch(()=>alert('Your username is '+text));
-else alert('Your username is '+text);
+  const username = $('referralCode').value.trim();
+
+  if(!username){
+    alert('Your username is not available yet.');
+    return;
+  }
+
+  const link = 'https://pcw-ppp.pages.dev/?ref=' + encodeURIComponent(username);
+
+  $('referralLink').value = link;
+
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link)
+      .then(() => alert('Referral link copied successfully!'))
+      .catch(() => alert('Your referral link is: ' + link));
+  }else{
+    alert('Your referral link is: ' + link);
+  }
 }
+
+
 function sendSupport(){
 const name=$('supportName').value.trim(),contact=$('supportContact').value.trim(),msg=$('supportMessage').value.trim();
 if(!name||!contact||!msg){alert('Please complete all support fields.');return}
