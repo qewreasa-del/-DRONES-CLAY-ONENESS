@@ -1490,6 +1490,27 @@ if(data.session){await loadAccount(data.session.user)}
 
   alert(data ? 'Sale verified successfully!' : 'Verification failed');
 }
+  async function creditPepperRewards(){
+  if(!currentUser || currentProfile?.role !== 'admin'){
+    alert('Admin access required');
+    return;
+  }
+
+  const {data,error} = await supabaseClient.rpc(
+    'fund_pepper_rewards',
+    {
+      p_amount: 5000000,
+      p_reference: 'PCW-PEPPER-FUND-20261216-5000000'
+    }
+  );
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  alert('Pepper Rewards funded: UGX ' + data);
+  }
 </script>
 </body>
 </html>
