@@ -777,9 +777,25 @@ if(m.includes('username is required')||m.includes('phone number is required'))re
 if(m.includes('duplicate key')||m.includes('unique constraint'))return 'That username or phone number is already in use.';
 return err&&err.message?err.message:'Unable to complete the request. Please try again.';
 }
+
 async function logout(){
-const {error}=await supabaseClient.auth.signOut();
-if(
+  const {error}=await supabaseClient.auth.signOut();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  currentUser=null;
+  currentProfile=null;
+
+  $('appShell').classList.add('hidden');
+  $('authScreen').classList.remove('hidden');
+
+  setAuthMode('login');
+  message('You have signed out.',true);
+}
+
 async function loadReferralCount(){
   if(!currentUser) return;
 
