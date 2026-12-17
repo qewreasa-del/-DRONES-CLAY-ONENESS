@@ -1,0 +1,11 @@
+{
+  "name": "PCW PPP",
+  "short_name": "PCW PPP",
+  "description": "PCW PPP Computing Node Rental Platform",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#DCEEFF",
+  "theme_color": "#75BFFF",
+  "orientation": "portrait"
+}
