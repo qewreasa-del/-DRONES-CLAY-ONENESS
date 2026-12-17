@@ -1207,6 +1207,7 @@ totalWithdrawals=transactions.filter(t=>t.rawType==='withdrawal'&&(t.status==='c
 }
 function transactionLabel(type){return ({deposit:'Deposit',withdrawal:'Withdrawal',purchase:'Package purchase',rental_income:'Rental income',refund:'Refund',commission:'Commission'})[type]||type}
 
+
 async function loadPackages() {
     const { data, error } = await supabaseClient
         .from('packages')
@@ -1226,7 +1227,30 @@ async function loadPackages() {
     if (error) throw error;
 
     packageRows = data || [];
+
+    // Connect Supabase package data to the website plans.
+    plans.forEach(plan => {
+        const dbPackage = packageRows.find(
+            row => row.package_code === plan.id
+        );
+
+        if (!dbPackage) return;
+
+        Object.assign(plan, {
+            price: Number(dbPackage.price),
+            days: Number(dbPackage.duration_days),
+            profit: Number(dbPackage.profit),
+            active: dbPackage.active,
+            countdown_hours: dbPackage.countdown_hours,
+            countdown_started_at: dbPackage.countdown_started_at,
+            countdown_expires_at: dbPackage.countdown_expires_at
+        });
+    });
+
+    // Refresh package cards with their Supabase countdown values.
+    renderPlans();
 }
+
 
 
 
