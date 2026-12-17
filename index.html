@@ -1282,15 +1282,64 @@ function closeModal(id){
 
 
 
+
+let mSeriesCountdownInterval = null;
+
+function updateMSeriesCountdowns() {
+    document.querySelectorAll('.m-countdown').forEach(timer => {
+        const expiry = Number(timer.dataset.expiry);
+        const button = timer.closest('.plan-card')?.querySelector('.buy-btn');
+
+        if (!expiry || Number.isNaN(expiry)) {
+            timer.textContent = 'Countdown unavailable';
+            if (button) button.disabled = true;
+            return;
+        }
+
+        const remaining = expiry - Date.now();
+
+        if (remaining <= 0) {
+            timer.textContent = 'EXPIRED';
+            if (button) {
+                button.disabled = true;
+                button.textContent = 'Expired';
+            }
+            return;
+        }
+
+        const totalSeconds = Math.floor(remaining / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        timer.textContent =
+            `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    });
+}
+
 function renderPlans(filter = 'all') {
     const container = $('plansContainer');
     container.innerHTML = '';
+
+    if (mSeriesCountdownInterval) {
+        clearInterval(mSeriesCountdownInterval);
+    }
 
     plans
       .filter(p => filter === 'all' || p.series === filter)
       .forEach((p, i) => {
         const daily = p.profit / p.days;
         const totalReceived = p.price + p.profit;
+        const isMSeries = p.series === 'M-Series';
+
+        const expiry = p.countdown_expires_at
+            ? new Date(p.countdown_expires_at).getTime()
+            : 0;
+
+        const expired = isMSeries &&
+            (!expiry || Date.now() >= expiry);
+
         const card = document.createElement('div');
 
         card.className = 'plan-card ' + (i % 2 ? 'orange' : '');
@@ -1321,6 +1370,16 @@ function renderPlans(filter = 'all') {
                         <span class="label">SERIES</span>
                         <span class="value">${p.series}</span>
                     </div>
+
+                    ${isMSeries ? `
+                    <div class="row">
+                        <span class="label">TIME REMAINING</span>
+                        <span class="value m-countdown"
+                              data-expiry="${expiry}">
+                            Loading...
+                        </span>
+                    </div>
+                    ` : ''}
                 </div>
 
                 <div class="income-row">
@@ -1339,14 +1398,22 @@ function renderPlans(filter = 'all') {
                 </div>
 
                 <button class="buy-btn"
+                    ${expired ? 'disabled' : ''}
                     onclick="selectPlan('${p.id}')">
-                    Rent Now
+                    ${expired ? 'Expired' : 'Rent Now'}
                 </button>
             </div>
         `;
 
         container.appendChild(card);
       });
+
+    updateMSeriesCountdowns();
+
+    mSeriesCountdownInterval = setInterval(
+        updateMSeriesCountdowns,
+        1000
+    );
 }
 
 
