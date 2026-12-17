@@ -375,7 +375,12 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </section>
 
 <section class="page" id="products"><h3 class="section-title">Available Computing Nodes</h3>
-<div class="tabs"><button class="active" onclick="filterPlans('all',this)">All</button><button onclick="filterPlans('A-Series',this)">A-Series</button><button onclick="filterPlans('K-Series',this)">K-Series</button></div>
+<div class="tabs">
+  <button onclick="filterPlans('all',this)">All</button>
+  <button onclick="filterPlans('A-Series',this)">A-Series</button>
+  <button onclick="filterPlans('K-Series',this)">K-Series</button>
+  <button onclick="filterPlans('M-Series',this)">M-Series</button>
+</div>
 <div id="plansContainer"></div><div class="notice">A Note About Your Investment
 
 Our package figures are provided as projections to help members understand the potential of the platform. Actual earnings depend on business performance, rental income and operating costs. All payments are subject to available funds and verified revenue. While we strive for sustainable growth.</div>
