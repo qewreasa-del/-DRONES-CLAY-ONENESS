@@ -1206,10 +1206,28 @@ totalDeposits=transactions.filter(t=>t.rawType==='deposit'&&t.status==='complete
 totalWithdrawals=transactions.filter(t=>t.rawType==='withdrawal'&&(t.status==='completed'||t.status==='pending')).reduce((s,t)=>s+t.amount,0);
 }
 function transactionLabel(type){return ({deposit:'Deposit',withdrawal:'Withdrawal',purchase:'Package purchase',rental_income:'Rental income',refund:'Refund',commission:'Commission'})[type]||type}
-async function loadPackages(){
-const {data,error}=await supabaseClient.from('packages').select('id,package_code,series,price,duration_days,active').eq('active',true);
-if(error)throw error;packageRows=data||[];
+
+async function loadPackages() {
+    const { data, error } = await supabaseClient
+        .from('packages')
+        .select(`
+            id,
+            package_code,
+            series,
+            price,
+            duration_days,
+            active,
+            profit,
+            countdown_hours,
+            countdown_started_at,
+            countdown_expires_at
+        `);
+
+    if (error) throw error;
+
+    packageRows = data || [];
 }
+
 
 
 function showPage(page) {
