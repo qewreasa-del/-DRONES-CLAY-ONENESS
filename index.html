@@ -1166,12 +1166,16 @@ function closeModal(id){
     $(id).classList.remove('show');
 }
 
-function renderPlans(filter='all'){
+
+function renderPlans(filter = 'all') {
     const container = $('plansContainer');
     container.innerHTML = '';
 
-    plans.filter(p => filter === 'all' || p.series === filter).forEach((p,i) => {
+    plans
+      .filter(p => filter === 'all' || p.series === filter)
+      .forEach((p, i) => {
         const daily = p.profit / p.days;
+        const totalProjectedPayout = p.price + p.profit;
         const card = document.createElement('div');
 
         card.className = 'plan-card ' + (i % 2 ? 'orange' : '');
@@ -1189,12 +1193,12 @@ function renderPlans(filter='all'){
 
                 <div class="plan-info">
                     <div class="row">
-                        <span class="label">PRICE</span>
+                        <span class="label">INVESTMENT</span>
                         <span class="value">${money(p.price)}</span>
                     </div>
 
                     <div class="row">
-                        <span class="label">CYCLES</span>
+                        <span class="label">CYCLE</span>
                         <span class="value">${p.days} Days</span>
                     </div>
 
@@ -1206,13 +1210,13 @@ function renderPlans(filter='all'){
 
                 <div class="income-row">
                     <div class="income-box">
-                        <div class="title">▶ DAILY RENTAL VALUE</div>
+                        <div class="title">▶ DAILY PROJECTED PROFIT</div>
                         <div class="amount">${money(daily)}</div>
                     </div>
 
                     <div class="income-box">
-                        <div class="title">▶ TOTAL PACKAGE VALUE</div>
-                        <div class="amount">${money(p.profit)}</div>
+                        <div class="title">▶ TOTAL PROJECTED PAYOUT</div>
+                        <div class="amount">${money(totalProjectedPayout)}</div>
                     </div>
                 </div>
 
@@ -1223,25 +1227,52 @@ function renderPlans(filter='all'){
         `;
 
         container.appendChild(card);
-    });
+      });
 }
 
+
 function filterPlans(filter,button){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));button.classList.add('active');renderPlans(filter)}
-function selectPlan(id){
+
+function selectPlan(id) {
     selectedPlan = plans.find(p => p.id === id);
+
+    if (!selectedPlan) {
+        alert('Package not found.');
+        return;
+    }
+
+    const totalProjectedPayout =
+        selectedPlan.price + selectedPlan.profit;
 
     $('purchaseDetails').innerHTML = `
         <h2>${selectedPlan.id}</h2>
-        <p>Package value: <strong>${money(selectedPlan.price)}</strong></p>
-        <p>Rental duration: <strong>${selectedPlan.days} days</strong></p>
+
+        <p>Investment:
+            <strong>${money(selectedPlan.price)}</strong>
+        </p>
+
+        <p>Rental duration:
+            <strong>${selectedPlan.days} days</strong>
+        </p>
+
+        <p>Projected profit:
+            <strong>${money(selectedPlan.profit)}</strong>
+        </p>
+
+        <p>Total projected payout:
+            <strong>${money(totalProjectedPayout)}</strong>
+        </p>
+
         <p class="muted">
-            package rental values are  guaranteed.
-            Purchasing a package  guarantees rental income.
+            These figures are projections, not guaranteed returns.
+            Any payment depends on verified business revenue,
+            operating costs and available funds.
         </p>
     `;
 
     openModal('purchaseModal');
 }
+
 async function confirmPurchase(){
 if(!selectedPlan||!currentUser)return;
 if(currentProfile?.role!=='admin'&&currentProfile?.account_status!=='active'){alert('Your account is not active.');return;}
