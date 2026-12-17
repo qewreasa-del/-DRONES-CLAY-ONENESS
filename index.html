@@ -1263,6 +1263,7 @@ function closeModal(id){
 
 
 
+
 function renderPlans(filter = 'all') {
     const container = $('plansContainer');
     container.innerHTML = '';
@@ -1272,7 +1273,6 @@ function renderPlans(filter = 'all') {
       .forEach((p, i) => {
         const daily = p.profit / p.days;
         const totalReceived = p.price + p.profit;
-        const isActive = p.active !== false;
         const card = document.createElement('div');
 
         card.className = 'plan-card ' + (i % 2 ? 'orange' : '');
@@ -1286,13 +1286,13 @@ function renderPlans(filter = 'all') {
                 <div class="plan-top">
                     <div class="plan-name">${p.id}</div>
                     <div class="roi-badge">
-                      ${isActive ? 'Package Breakdown' : 'Coming Soon'}
+                      Package Breakdown
                     </div>
                 </div>
 
                 <div class="plan-info">
                     <div class="row">
-                        <span class="label">INVESTMENT</span>
+                        <span class="label">RENTAL PRICE</span>
                         <span class="value">${money(p.price)}</span>
                     </div>
                     <div class="row">
@@ -1321,9 +1321,8 @@ function renderPlans(filter = 'all') {
                 </div>
 
                 <button class="buy-btn"
-                    ${isActive ? '' : 'disabled'}
                     onclick="selectPlan('${p.id}')">
-                    ${isActive ? 'View Package' : 'Coming Soon'}
+                    Rent Now
                 </button>
             </div>
         `;
