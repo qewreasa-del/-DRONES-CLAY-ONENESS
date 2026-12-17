@@ -1186,6 +1186,7 @@ function closeModal(id){
 
 
 
+
 function renderPlans(filter = 'all') {
     const container = $('plansContainer');
     container.innerHTML = '';
@@ -1194,7 +1195,7 @@ function renderPlans(filter = 'all') {
       .filter(p => filter === 'all' || p.series === filter)
       .forEach((p, i) => {
         const daily = p.profit / p.days;
-        const totalProjectedPayout = p.price + p.profit;
+        const totalReceived = p.price + p.profit;
         const isActive = p.active !== false;
         const card = document.createElement('div');
 
@@ -1219,7 +1220,7 @@ function renderPlans(filter = 'all') {
                         <span class="value">${money(p.price)}</span>
                     </div>
                     <div class="row">
-                        <span class="label">DURATION</span>
+                        <span class="label">CYCLE</span>
                         <span class="value">${p.days} Days</span>
                     </div>
                     <div class="row">
@@ -1230,16 +1231,18 @@ function renderPlans(filter = 'all') {
 
                 <div class="income-row">
                     <div class="income-box">
-                        <div class="title">DAILY PROJECTED PROFIT</div>
+                        <div class="title">DAILY PROFIT</div>
                         <div class="amount">${money(daily)}</div>
                     </div>
                     <div class="income-box">
-                        <div class="title">PROJECTED PROFIT OVER 100 DAYS / FULL CYCLE</div>
+                        <div class="title">TOTAL PROFIT</div>
                         <div class="amount">${money(p.profit)}</div>
                     </div>
+                    <div class="income-box">
+                        <div class="title">TOTAL RECEIVED</div>
+                        <div class="amount">${money(totalReceived)}</div>
+                    </div>
                 </div>
-
-                
 
                 <button class="buy-btn"
                     ${isActive ? '' : 'disabled'}
@@ -1252,6 +1255,7 @@ function renderPlans(filter = 'all') {
         container.appendChild(card);
       });
 }
+
 
 
 
