@@ -855,14 +855,27 @@ const SUPABASE_URL = 'https://iiarcgbjsiygvmisiubd.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_6Pa8tNOltgjkf2us-Ab2pw_JSYEObxy';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+
 const plans=[
 {id:'P1',series:'A-Series',price:5000,days:3,profit:5000,image:'node-01.png'},
 {id:'P2',series:'A-Series',price:12000,days:7,profit:12000,image:'node-03.png'},
 {id:'P3',series:'A-Series',price:20000,days:15,profit:20000,image:'node-01.png'},
 {id:'P4',series:'K-Series',price:30000,days:20,profit:30000,image:'node-03.png'},
 {id:'P5',series:'K-Series',price:50000,days:30,profit:50000,image:'node-01.png'},
-{id:'P6',series:'K-Series',price:100000,days:45,profit:100000,image:'node-03.png'}
+{id:'P6',series:'K-Series',price:100000,days:45,profit:100000,image:'node-03.png'},
+
+{id:'M1',series:'M-Series',price:30000,days:100,profit:240000,image:'node-01.png',active:false},
+{id:'M2',series:'M-Series',price:50000,days:100,profit:350000,image:'node-03.png',active:false},
+{id:'M3',series:'M-Series',price:100000,days:100,profit:550000,image:'node-01.png',active:false},
+{id:'M4',series:'M-Series',price:150000,days:100,profit:750000,image:'node-03.png',active:false},
+{id:'M5',series:'M-Series',price:200000,days:100,profit:950000,image:'node-01.png',active:false},
+{id:'M6',series:'M-Series',price:300000,days:100,profit:1250000,image:'node-03.png',active:false},
+{id:'M7',series:'M-Series',price:400000,days:100,profit:1550000,image:'node-01.png',active:false},
+{id:'M8',series:'M-Series',price:500000,days:100,profit:1750000,image:'node-03.png',active:false},
+{id:'M9',series:'M-Series',price:700000,days:100,profit:2450000,image:'node-01.png',active:false},
+{id:'M10',series:'M-Series',price:1000000,days:100,profit:5000000,image:'node-03.png',active:false}
 ];
+
 let currentUser=null,currentProfile=null,balance=0,transactions=[],purchases=[],selectedPlan=null,packageRows=[],totalDeposits=0,totalWithdrawals=0,adminMembers=[],adminDeposits=[],adminWithdrawals=[];
 const money=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})+' UGX';
 const $=id=>document.getElementById(id);
@@ -1167,6 +1180,7 @@ function closeModal(id){
 }
 
 
+
 function renderPlans(filter = 'all') {
     const container = $('plansContainer');
     container.innerHTML = '';
@@ -1176,6 +1190,7 @@ function renderPlans(filter = 'all') {
       .forEach((p, i) => {
         const daily = p.profit / p.days;
         const totalProjectedPayout = p.price + p.profit;
+        const isActive = p.active !== false;
         const card = document.createElement('div');
 
         card.className = 'plan-card ' + (i % 2 ? 'orange' : '');
@@ -1188,7 +1203,9 @@ function renderPlans(filter = 'all') {
             <div class="plan-body">
                 <div class="plan-top">
                     <div class="plan-name">${p.id}</div>
-                    <div class="roi-badge">Package Breakdown</div>
+                    <div class="roi-badge">
+                      ${isActive ? 'Package Breakdown' : 'Coming Soon'}
+                    </div>
                 </div>
 
                 <div class="plan-info">
@@ -1196,12 +1213,10 @@ function renderPlans(filter = 'all') {
                         <span class="label">INVESTMENT</span>
                         <span class="value">${money(p.price)}</span>
                     </div>
-
                     <div class="row">
-                        <span class="label">CYCLE</span>
+                        <span class="label">DURATION</span>
                         <span class="value">${p.days} Days</span>
                     </div>
-
                     <div class="row">
                         <span class="label">SERIES</span>
                         <span class="value">${p.series}</span>
@@ -1210,18 +1225,25 @@ function renderPlans(filter = 'all') {
 
                 <div class="income-row">
                     <div class="income-box">
-                        <div class="title">▶ DAILY PROJECTED PROFIT</div>
+                        <div class="title">DAILY PROJECTED PROFIT</div>
                         <div class="amount">${money(daily)}</div>
                     </div>
-
                     <div class="income-box">
-                        <div class="title">▶ TOTAL PROJECTED PAYOUT</div>
-                        <div class="amount">${money(totalProjectedPayout)}</div>
+                        <div class="title">PROJECTED PROFIT OVER 100 DAYS / FULL CYCLE</div>
+                        <div class="amount">${money(p.profit)}</div>
                     </div>
                 </div>
 
-                <button class="buy-btn" onclick="selectPlan('${p.id}')">
-                    View Package
+                <p class="muted">
+                  All earnings are projections, not guaranteed payments.
+                  Actual distributions depend on verified business revenue
+                  and available funds.
+                </p>
+
+                <button class="buy-btn"
+                    ${isActive ? '' : 'disabled'}
+                    onclick="selectPlan('${p.id}')">
+                    ${isActive ? 'View Package' : 'Coming Soon'}
                 </button>
             </div>
         `;
@@ -1231,15 +1253,18 @@ function renderPlans(filter = 'all') {
 }
 
 
+
 function filterPlans(filter,button){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));button.classList.add('active');renderPlans(filter)}
 
 function selectPlan(id) {
     selectedPlan = plans.find(p => p.id === id);
 
-    if (!selectedPlan) {
-        alert('Package not found.');
+    if (!selectedPlan || selectedPlan.active === false) {
+        alert('This package is not currently available.');
         return;
     }
+
+    // Keep the rest of your existing selectPlan function.
 
     const totalProjectedPayout =
         selectedPlan.price + selectedPlan.profit;
@@ -1942,10 +1967,10 @@ async function loadActivityTicker() {
     const [profilesResult, transactionsResult, purchasesResult] =
       await Promise.all([
         supabaseClient
-          .from('profiles')
-          .select('id,full_name,created_at,role')
-          .order('created_at', { ascending: false })
-          .limit(30),
+  .from('profiles')
+  .select('id,username,created_at,role')
+  .order('created_at', { ascending: false })
+  .limit(30),
 
         supabaseClient
           .from('wallet_transactions')
@@ -1973,7 +1998,7 @@ async function loadActivityTicker() {
 
     const names = {};
     profiles.forEach(p => {
-      names[p.id] = (p.full_name || 'A member').trim().split(/\s+/)[0];
+      names[p.id] = (p.username || 'A member').trim().split(/\s+/)[0];
     });
 
     const events = [];
