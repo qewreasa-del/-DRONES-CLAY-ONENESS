@@ -1116,14 +1116,42 @@ async function loadPackages(){
 const {data,error}=await supabaseClient.from('packages').select('id,package_code,series,price,duration_days,active').eq('active',true);
 if(error)throw error;packageRows=data||[];
 }
-function showPage(page){
-if(page==='investments'&&currentUser)loadMyInvestments();
-if(page==='profile'&&currentProfile?.role==='admin')loadAdminQueues();
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-$(page).classList.add('active');
-document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
-window.scrollTo({top:0,behavior:'smooth'});
+
+
+function showPage(page) {
+  const target = document.getElementById(page);
+
+  if (!target || !target.classList.contains('page')) {
+    console.error('Dashboard page not found:', page);
+    return;
+  }
+
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  target.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.toggle('active', item.dataset.page === page);
+  });
+
+  if (page === 'investments' && currentUser) {
+    loadMyInvestments();
+  }
+
+  if (page === 'referrals' && currentUser) {
+    loadReferralCount();
+  }
+
+  if (page === 'profile' && currentProfile?.role === 'admin') {
+    loadAdminQueues();
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+window.showPage = showPage;
 
 function openModal(id){
   $(id).classList.add('show');
@@ -1998,9 +2026,7 @@ loadActivityTicker();
 setInterval(loadActivityTicker, 60000);
 
 </script>
-</body>
-</html>
-</script>
+
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -2009,6 +2035,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
 <div style="text-align:center; margin:20px;">
   <a href="/downloads/pcw-ppp.apk"
      style="display:inline-block; background:#75BFFF; color:white;
@@ -2017,6 +2044,7 @@ if ('serviceWorker' in navigator) {
     Download PCW PPP APK
   </a>
 </div>
+
 </body>
 </html>
 
